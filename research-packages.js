@@ -48,10 +48,10 @@
       return {
         id:definition.id,name:definition.name+' — research pack',category:'research-packages',
         path:'/research-package-deals.html#'+definition.id,
-        amount:'2 separate vials · amounts listed per component',form:'Separate lyophilized materials',
-        aka:'5% package savings · '+contents,shortDesc:contents+'. '+detail,
+        amount:'1 + 1 or 5 + 5 separate vials',form:'Separate lyophilized materials',
+        aka:'5% package savings · '+contents,shortDesc:'Choose one or five vials of each material. '+detail,
         comparison:definition.comparison,
-        description:contents+'. '+(definition.comparison ? detail+' ' : '')+'This package contains one vial of each named material. The price includes 5% savings compared with the current individual single-vial prices. In stock. Review the lot documentation of each component before payment. A shared purchase does not establish compatibility or suitability for combined use. No solvent or administration supplies are included.',
+        description:contents+'. '+(definition.comparison ? detail+' ' : '')+'Choose one vial of each material or a 5 + 5 kit. The two-vial package saves 5% on individual vial prices. The ten-vial kit uses the bulk price for each component. In stock. Review the lot documentation of each component before payment. A shared purchase does not establish compatibility or suitability for combined use. No solvent or administration supplies are included.',
         badge:'In stock · Save 5%',availabilityNote:'In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.',tags:['Separate vials','5% package savings'],protocols:[],benefits:[],sideEffects:[],suggestedCompanions:[],
         warnings:'Qualified laboratory research only. Not for human or veterinary use. Confirm each component and its lot documentation before payment.',
         purity:'Refer to each component’s lot-specific report',storage:'Request handling documentation for each component.',

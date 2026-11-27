@@ -28,10 +28,18 @@ test('all 310 material pack choices agree between browser pricing, generated pag
    const originalSale=normalizeOrder([{key:p.id+'::'+i,qty:1}],'shipping','2026-11-20-new-years-sale');
    assert.equal(originalSale.subtotalCents,Math.round(previous.subtotalCents*0.75),p.id+'::'+i);
    const quantity=i+1;
-   const tierCents=Math.round(p.options[0].cents*quantity*(100-options[i].discountPercent)/100);
-   assert.equal(order.subtotalCents,Math.min(originalSale.subtotalCents,tierCents),p.id+'::'+i);
+   const oldRate = [0,2,5,5,8,8,8,8,8,12][i];
+   const oldTier = Math.min(originalSale.subtotalCents, Math.round(p.options[0].cents*quantity*(100-oldRate)/100));
+   const archived = normalizeOrder([{key:p.id+'::'+i,qty:1}],'shipping','2026-11-20-comparison-packs');
+   assert.equal(archived.subtotalCents, oldTier, p.id);
    assert.equal(order.subtotalCents,p.options[i].cents);
-   assert.equal(options[i].discountPercent,[0,2,5,5,8,8,8,8,8,12][i]);
+   if (quantity === 10) {
+    assert.equal(options[i].label,'10 Vials · Kit price');
+    assert.ok(order.subtotalCents <= oldTier && order.subtotalCents >= p.options[0].cents*5, p.id);
+   } else {
+    assert.equal(order.subtotalCents,oldTier);
+    assert.equal(options[i].discountPercent,oldRate);
+   }
   }
  }
 });
@@ -42,11 +50,11 @@ test('research packages preserve exact component amounts and never stack quantit
  for(const p of packs){
   assert.equal(buildQuantityPricing(p).length,1);
   assert.equal(p.packageCents,Math.round(p.singlesCents*.95));
-  assert.throws(()=>normalizeOrder([{key:p.id+'::1',qty:1}],'shipping'),/invalid/);
+  assert.throws(()=>normalizeOrder([{key:p.id+'::2',qty:1}],'shipping'),/invalid/);
  }
 });
 test('previous signed quotes reconcile against previous prices and fulfillment fees',()=>{
- for (const [index, previousCents, currentCents] of [[0,1900,900],[4,8740,4140],[9,16720,7920]]) {
+ for (const [index, previousCents, currentCents] of [[0,1900,900],[4,8740,4140],[9,16720,6000]]) {
   const items=[{key:'bac-water-10ml::'+index,qty:1}];
   const previous=normalizeOrder(items,'pickup','2026-11-02-pricing');
   const current=normalizeOrder(items,'shipping');

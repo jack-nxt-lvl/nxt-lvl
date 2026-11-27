@@ -56,7 +56,14 @@ test('trusted checkout ignores spoofed prices and retains package fulfillment co
   assert.equal(order.normalizedItems[0].unitCents,saleCents);
   assert.equal(order.normalizedItems[0].components.length,2);
   assert.ok(order.normalizedItems[0].components.every(c=>c.quantity===2));
-  assert.throws(()=>normalizeOrder([{key:id+'::1',qty:1}],'shipping'),/invalid/);
+  assert.throws(()=>normalizeOrder([{key:id+'::1',qty:1}],'shipping','2026-11-20-comparison-packs'),/invalid/);
+  const mixed = normalizeOrder([{key:id+'::1',qty:2,price:0.01}],'shipping');
+  const componentTotal = mixed.normalizedItems[0].components.reduce((sum, part) => {
+   assert.equal(part.quantity,10);
+   return sum + normalizeOrder([{key:part.productId+'::9',qty:1}],'shipping').subtotalCents;
+  }, 0);
+  assert.equal(mixed.subtotalCents, 2*Math.round(componentTotal/2));
+  assert.throws(()=>normalizeOrder([{key:id+'::2',qty:1}],'shipping'),/invalid/);
  }
 });
 
@@ -124,6 +131,9 @@ test('browser registration preserves materials, is idempotent and matches truste
   assert.equal(p.pricing[0].price,saleCents/100);
   const order=normalizeOrder([{key:id+'::0',qty:1}],'shipping');
   assert.equal(order.subtotalCents,saleCents);
+  assert.equal(p.pricing.length,2);
+  const split=normalizeOrder([{key:id+'::1',qty:1}],'shipping');
+  assert.equal(Math.round(p.pricing[1].price*100),split.subtotalCents);
   assert.deepEqual(order.normalizedItems[0].components.map(c=>[c.productId,c.amount]),Array.from(p.components,c=>[c.productId,c.amount]));
  }
  const home=read('index.html');
@@ -179,4 +189,27 @@ test('each new comparison package shows its rationale and fulfills its named com
  }
  const existing = [{key:'pack-mt2-ghk-cu-100::0',qty:1},{key:'tirzepatide::0',qty:1}];
  assert.deepEqual(normalizeOrder(existing,'shipping'),normalizeOrder(existing,'shipping','2026-11-20-mt2-bundle'));
+});
+
+test('each kit category card selects the exact priced pack in the cart', () => {
+ const html = read('10-pack-kits.html');
+ const sources = [...catalog(), ...buildResearchPackages(catalog())];
+ const cards = [...html.matchAll(/<article class="kit-card" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+ assert.equal(cards.length, sources.length);
+ const ids = new Set();
+ for (const [,id,card] of cards) {
+  assert.ok(!ids.has(id));
+  ids.add(id);
+  const index = Number(card.match(/data-kit-index="(\d+)"/)[1]);
+  assert.ok(card.includes('name="product" value="'+id+'"'));
+  assert.ok(card.includes('name="qty" value="10"'));
+  const order = normalizeOrder([{key:id+'::'+index,qty:1}],'shipping');
+  assert.ok(card.includes('<strong>$'+(order.subtotalCents/100).toFixed(2)+'</strong>'));
+  const parts = order.normalizedItems[0].components;
+  if (parts) {
+   assert.equal(index,1);
+   for (const part of parts) assert.ok(card.includes('<li>5 × '+part.name+'</li>'));
+  } else assert.equal(index,9);
+ }
+ assert.deepEqual(ids, new Set(sources.map(p=>p.id)));
 });
