@@ -171,7 +171,7 @@ function build() {
  // Keep canonical content in the initial HTML for visitors and crawlers alike.
  const htmlFiles = [...fs.readdirSync(root).filter(file=>file.endsWith('.html')), ...fs.readdirSync(path.join(root,'research')).filter(file=>file.endsWith('.html')).map(file=>'research/'+file)];
  for (const file of new Set([...htmlFiles, ...output.keys()])) {
-   if (file === 'entry.html' || file === '404.html') continue;
+   if (file === 'entry.html' || file === '404.html' || file === 'approved-checkout.html') continue;
    const html = output.get(file) || read(file);
    if (/<meta[^>]+http-equiv="refresh"/i.test(html)) continue;
    output.set(file,visitorEntry.enhance(html));

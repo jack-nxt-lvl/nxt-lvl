@@ -1,0 +1,22 @@
+:root { color-scheme: dark; font: 1rem/1.55 system-ui, sans-serif; color: #f8f6ff; background: #101018; }
+body { margin: 0; }
+main { max-width: 42rem; margin: auto; padding: 2rem 1.25rem; }
+h1, h2 { line-height: 1.2; }
+.brand, a { color: #d5c5ff; }
+.brand { font-weight: 750; }
+#approved-order { padding: 1.25rem; border: 1px solid #665584; border-radius: 1rem; background: #181522; }
+#order-total { font-weight: 750; font-size: 1.2rem; }
+label { display: block; }
+input, select, button { font: inherit; }
+input, select { width: 100%; min-height: 2.75rem; padding: .5rem; box-sizing: border-box; border: 1px solid #8b79aa; border-radius: .5rem; background: #221d31; }
+#payment-terms { display: block; width: auto; margin-top: .5rem; }
+button { min-height: 2.75rem; padding: .55rem 1rem; border: 0; border-radius: .55rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+.nxt-checkout-continue { background: #d5c5ff; color: #1c1034; font-weight: 750; }
+.nxt-checkout-cancel { background: #332946; color: #f8f6ff; }
+:focus-visible { outline: 3px solid #d7f9df; outline-offset: 3px; }
+.nxt-checkout-overlay { position: fixed; inset: 0; display: grid; align-items: center; justify-items: center; padding: 1rem; background: #08050de6; z-index: 1; }
+.nxt-checkout-card { width: min(100%, 42rem); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; padding: 1.25rem; background: #181522; border: 1px solid #665584; border-radius: 1rem; }
+.nxt-checkout-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+#terms-error, .nxt-checkout-error { color: #ffc4c4; }
+.nxt-bank-payment-recovery { display: block; margin: 0 1.25rem 1.25rem auto; }

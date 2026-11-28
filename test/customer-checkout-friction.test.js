@@ -169,7 +169,7 @@ async function fill(overlay, {application = false, consent = true, researchValue
   for (const [key, id] of Object.entries(customerFields)) await set(overlay, id, customer[key]);
   if (application) {
     await set(overlay, 'nxtPaymentMethod', 'ach', 'change');
-    await set(overlay, 'nxtBankReview', 'apply', 'change');
+    await set(overlay, 'nxtReviewTerms', consent ? 'yes' : 'no', 'change');
     for (const [key, id] of Object.entries(researchFields)) await set(overlay, id, researchValues[key]);
   }
   overlay.querySelector('#nxtResearchAttestation').checked = consent;
@@ -206,10 +206,10 @@ test('a data-free checkout-start event fires before asynchronous setup, once per
 test('reopening restores ACH and non-secret application text without approval code or accepted consent', async () => {
   const privateCode = 'a'.repeat(64), f = fixture(), current = await open(f);
   await fill(current.overlay, {application:true});
-  await set(current.overlay, 'nxtBankCode', privateCode);
+  assert.equal(current.overlay.querySelector('#nxtBankCode'), null);
   await current.overlay.querySelector('#nxtResearchAttestation').fire('input');
   const saved = JSON.parse(f.store.get(draftKey));
-  assert.equal(saved.paymentMethod, 'ach'); assert.deepEqual(saved.research, {mode:'apply', ...research});
+  assert.equal(saved.paymentMethod, 'ach'); assert.deepEqual(saved.research, research);
   assert.deepEqual(saved.customer, customer);
   assert.deepEqual(Object.keys(saved).sort(), ['customer','fulfillment','paymentAsset','paymentMethod','research']);
   for (const write of f.writes) {
@@ -219,21 +219,20 @@ test('reopening restores ACH and non-secret application text without approval co
   await cancel(current);
   const reopened = await open(f);
   assert.equal(reopened.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
-  assert.equal(reopened.overlay.querySelector('#nxtBankReview').value, 'apply');
-  assert.equal(reopened.overlay.querySelector('#nxtBankApplication').hidden, false);
+  assert.equal(reopened.overlay.querySelector('#nxtBankFields').hidden, false);
   for (const [key, id] of Object.entries(researchFields)) assert.equal(reopened.overlay.querySelector('#' + id).value, research[key]);
-  assert.equal(reopened.overlay.querySelector('#nxtBankCode').value, '');
+  assert.notEqual(reopened.overlay.querySelector('#nxtReviewTerms').value, 'yes');
   assert.equal(reopened.overlay.querySelector('#nxtResearchAttestation').checked, false);
   await cancel(reopened);
 });
 
 test('a saved payment method is restored only while that method remains available', async () => {
-  const f = fixture({draft:{paymentMethod:'ach',research:{mode:'apply',...research}},config:{achAvailable:false}});
+  const f = fixture({draft:{paymentMethod:'ach',research:research},config:{achAvailable:false}});
   const current = await open(f);
   assert.equal(current.overlay.querySelector('#nxtBankFields'), null);
   await cancel(current);
   assert.equal(JSON.parse(f.store.get(draftKey)).paymentMethod, 'crypto');
-  assert.deepEqual(JSON.parse(f.store.get(draftKey)).research, {mode:'apply', ...research});
+  assert.deepEqual(JSON.parse(f.store.get(draftKey)).research, research);
   const ach = fixture({draft:{paymentMethod:'crypto'},config:{cryptoAvailable:false}}), next = await open(ach);
   assert.equal(next.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
   assert.equal(next.overlay.querySelector('#nxtWalletFields').hidden, true);
@@ -250,7 +249,7 @@ test('research field errors match server requirements and stay inline without su
   ];
   for (const [field, value] of cases) await t.test(field + ': ' + value.slice(0,35), async () => {
     const values = {...research, [field]:value};
-    assert.throws(() => normalizeApplication({research:{...values,attestation:true,policyVersion:'2026-10-16'}}));
+    assert.throws(() => normalizeApplication({research:{...values,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'}}));
     const f = fixture(), current = await open(f); await fill(current.overlay, {application:true,researchValues:values});
     await current.overlay.querySelector('.nxt-checkout-continue').click();
     assert.equal(current.overlay.isConnected, true);
@@ -263,18 +262,17 @@ test('research field errors match server requirements and stay inline without su
   });
 });
 
-test('a valid review request continues once and existing approval-code checks remain required', async () => {
-  normalizeApplication({research:{...research,attestation:true,policyVersion:'2026-10-16'}});
+test('a valid review request continues once and a No answer blocks submission', async () => {
+  normalizeApplication({research:{...research,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'}});
   const f = fixture(), current = await open(f); await fill(current.overlay, {application:true});
   const button = current.overlay.querySelector('.nxt-checkout-continue');
   await Promise.all([button.onclick(), button.onclick(), current.completion]);
   assert.equal(f.payments.length, 1); assert.equal(f.payments[0].method, 'ach');
-  assert.deepEqual(JSON.parse(JSON.stringify(f.payments[0].details.achReview)), {...research,attestation:true,policyVersion:'2026-10-16'});
+  assert.deepEqual(JSON.parse(JSON.stringify(f.payments[0].details.achReview)), {...research,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'});
   assert.equal(f.payments[0].details.researchConsent.attestation, true);
-  const second = fixture(), approved = await open(second); await fill(approved.overlay);
-  await set(approved.overlay, 'nxtPaymentMethod', 'ach', 'change');
+  const second = fixture(), approved = await open(second); await fill(approved.overlay, {application:true, consent:false});
   await approved.overlay.querySelector('.nxt-checkout-continue').click();
-  assert.equal(second.document.activeElement.id, 'nxtBankCode'); assert.equal(second.payments.length, 0);
+  assert.equal(second.document.activeElement.id, 'nxtReviewTerms'); assert.equal(second.payments.length, 0);
   await cancel(approved);
 });
 

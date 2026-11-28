@@ -224,17 +224,25 @@ repository, client JavaScript, URLs or logs.
 
 `GMS_ACH_ENABLED=true` enables the GMS option when the other prerequisites are
 healthy. `RESEARCH_COMMERCE_ENABLED=true` opens the existing independently reviewed
-order workflow. Each ACH order still needs its own active private approval code,
-matching buyer, materials, quantities, total and fulfillment; an attestation is
-not approval. The research review is rechecked immediately before submission.
-The private operator workflow remains `scripts/research-review.cjs`; do not create
-an approval without its independent evidence. Stripe and Plaid remain separately
-gated. Existing crypto checkout is unchanged. Changing Vercel variables requires
-redeployment.
+order workflow. Buyers confirm the attestations in one Yes/No question and provide the organization, role,
+website, and intended-use details needed for independent review. The attestations
+record applicant statements. Operators verify the purchaser, organization, exact
+order and product eligibility before approving.
+
+Run `node scripts/research-review.cjs approve RR-reference private-evidence.json private-checkout-link.txt`
+only after independent review. Send the link privately to the verified purchaser
+after the command succeeds. It expires in seven days and is bound to the approved
+buyer, delivery details, materials, quantities, fulfillment, and total. The browser
+removes its fragment after opening and keeps the token in memory. Reopen the original
+message after a reload. Use `node scripts/research-review.cjs reissue RR-reference private-checkout-link.txt`
+to replace a prior credential for an active, unchanged approval. Reissuing preserves
+the order number and expiration. If a legacy discounted order can no longer be
+repriced from the stored record, request a fresh review. Stripe, Plaid, and crypto retain their existing
+payment gates. Changing Vercel variables requires redeployment.
 
 ### Payment and recovery behavior
 
-- `/api/gms-ach` accepts `prepare`, `submit`, and receipt-authenticated `status`
+- `/api/gms-ach` accepts link-authenticated `review`, `prepare`, `submit`, and receipt-authenticated `status`
   requests. The server calculates the price from the trusted catalog and existing
   email discount, and binds it to the approved order. Preparation expires after
   30 minutes; an expired order requires a new review before payment.

@@ -15,7 +15,7 @@ const reference='RR-'+'b'.repeat(32);
 const code='a'.repeat(64);
 function approved(){return {reference,status:'approved',policyVersion:access.POLICY_VERSION,expiresAt:Date.now()+60000,customerDigest:customerDigest(customer),itemDigest:order.itemDigest,totalCents:order.totalCents,fulfillment:order.mode,orderId:'NXT-REVIEW-TEST-123'};}
 function res(){return {headers:{},status(n){this.code=n;return this;},setHeader(k,v){this.headers[k]=v;return this;},end(s){this.body=s?JSON.parse(s):null;return this;}};}
-function request(extra={}){return {method:'POST',headers:{origin:'https://www.nxtlvl-research.com','x-forwarded-for':'203.0.113.1'},body:{items,customer,fulfillment:'shipping',research:{organization:'Example Research Lab',role:'Research purchaser',website:'https://lab.example',purpose:'Analytical identity comparison in an institutional laboratory.',attestation:true,policyVersion:access.POLICY_VERSION},...extra}};}
+function request(extra={}){return {method:'POST',headers:{origin:'https://www.nxtlvl-research.com','x-forwarded-for':'203.0.113.1'},body:{items,customer,fulfillment:'shipping',research:{organization:'Example Research Lab',role:'Research purchaser',website:'https://lab.example',purpose:'Analytical identity comparison in an institutional laboratory.',authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:access.POLICY_VERSION},...extra}};}
 async function withRedis(run,record=approved()){
  const old=global.fetch;const values=new Map([[access.PREFIX+'code:'+access.hash(code),reference],[access.key(reference),JSON.stringify(record)]]);const emails=[];
  global.fetch=async(url,options)=>{

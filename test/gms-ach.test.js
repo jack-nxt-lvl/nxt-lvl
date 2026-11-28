@@ -95,7 +95,8 @@ function fixture({ normalize = () => ({ ...order }) } = {}) {
   const ledger = { redisCommand: redis, ledgerConfigured: () => state.ledger };
   const accessModule = { exports: {} };
   new Function('module', 'require', 'process', accessSource)(accessModule,
-    name => name === './payment-ledger' ? ledger : name === './direct-payment' ? { customerDigest } : native(name), { env });
+    name => name === './payment-ledger' ? ledger : name === './direct-payment' ? { customerDigest, normalizeOrder: normalize, cleanCustomer: () => ({ ...buyer }) } :
+      name === './email-offer' ? { priceForEmail: async value => value } : native(name), { env });
   const access = accessModule.exports;
   const approved = { reference, orderId: id, status: 'approved', policyVersion: access.POLICY_VERSION,
     expiresAt: Date.now() + 3600000, customerDigest: customerDigest(buyer), itemDigest: order.itemDigest,
@@ -223,6 +224,41 @@ test('prepare binds the server total and independent approval to the distinct GM
   assert.match(first.authorization.text, /one-time debit entry/);
   assert.match(f.saved().merchantReference, /^\d{10}$/);
   assert.equal(f.requests.length, 0, 'Preparing a form must not contact GMS');
+});
+
+test('private links load only the exact approved order and replay cannot start a second debit', async () => {
+  const f = fixture();
+  const token = 'd'.repeat(64);
+  const checkoutLink = reference + '.' + token;
+  const body = { checkoutLink, researchConsent: prepareBody.researchConsent, confirmedTotalCents: order.totalCents };
+  const linkApproval = { checkoutLinkDigest: f.access.hash(token), customer: buyer, items: prepareBody.items };
+  for (const changes of [{ status: 'pending' }, { status: 'revoked' }, { expiresAt: Date.now() - 1 }]) {
+    f.alterApproval({ ...linkApproval, ...changes });
+    await assert.rejects(f.ach.reviewCheckout(body), /invalid or has expired/);
+  }
+  for (const changes of [{ itemDigest: 'changed' }, { customerDigest: 'changed' }, { totalCents: 1 }]) {
+    f.alterApproval({ ...linkApproval, ...changes });
+    await assert.rejects(f.ach.prepare(body), /differ from the reviewed request/);
+  }
+  f.alterApproval(linkApproval);
+  await assert.rejects(f.ach.reviewCheckout({ checkoutLink: reference + '.' + 'e'.repeat(64) }), /invalid or has expired/);
+  await assert.rejects(f.ach.prepare(prepareBody), /private checkout link/);
+  await assert.rejects(f.ach.prepare({ ...body, confirmedTotalCents: 1 }), /order total changed/);
+  await assert.rejects(f.ach.prepare({ ...body, researchConsent: {} }), /Accept the research-use/);
+  const summary = await f.ach.reviewCheckout(body);
+  assert.equal(summary.orderId, id);
+  assert.equal(summary.totalCents, order.totalCents);
+  assert.deepEqual(Object.keys(summary).sort(), ['discountCents', 'items', 'mode', 'orderId', 'shippingCents', 'totalCents']);
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.cache.has(f.ach.key('order:' + id)), false);
+
+  const [first, second] = await Promise.all([f.ach.prepare(body), f.ach.prepare(body)]);
+  assert.equal(first.receipt, second.receipt);
+  assert.equal(first.orderId, id);
+  assert.equal(f.requests.length, 0);
+  await Promise.all([f.ach.submit(f.submission(first), request), f.ach.submit(f.submission(second), request)]);
+  assert.equal(f.requests.filter(call => call.endpoint === 'InstantResponseACH').length, 1);
+  assert.equal((await f.ach.prepare(body)).status, 'pending');
 });
 
 test('consent, bank validation, expiry, and revoked approval are checked before a debit claim', async () => {

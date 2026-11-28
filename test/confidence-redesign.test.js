@@ -20,7 +20,8 @@ test('supporting pages load the confidence redesign; homepage keeps its neon the
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
     const references = html.match(/confidence-redesign\.css\?v=20261016-review/g) || [];
-    assert.equal(references.length, path.relative(root, page) === 'index.html' ? 0 : 1, path.relative(root, page));
+    const standalone = ['index.html', 'approved-checkout.html'].includes(path.relative(root, page));
+    assert.equal(references.length, standalone ? 0 : 1, path.relative(root, page));
     assert.ok(fs.existsSync(path.join(root, 'confidence-redesign.css')));
   }
 });

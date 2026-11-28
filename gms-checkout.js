@@ -180,7 +180,7 @@
       const current = checkedStatus(data, receipt);
       const status = current?.status || 'needs_review';
       const messages = {
-        awaiting_authorization:['Awaiting bank authorization', 'No bank payment has been submitted for this order. Reopen checkout with the same approval code to review and authorize it.'],
+        awaiting_authorization:['Awaiting bank authorization', 'No bank payment has been submitted for this order. Reopen your private checkout link to review and authorize it.'],
         submitting:['Bank payment processing', 'Your bank payment is being processed. Keep this order number and check its status before taking any further payment action.'],
         pending:['Bank payment pending', 'Your payment request is pending with GMS. This is not a confirmation of settled funds. Do not submit another payment for this order.'],
         approved:['Bank payment approved by GMS', 'GMS reports this payment as approved. Payment and fulfillment review still apply; this is not a guarantee of final settlement. Contact support before paying again.'],
@@ -419,7 +419,7 @@
           (typeof data.reference === 'string' ? ' Reference: ' + data.reference + '.' : '') + ' No payment has been taken.');
         return;
       }
-      const prepared = await post('/api/gms-ach', {...common, action:'prepare', researchApprovalCode:details.researchApprovalCode,
+      const prepared = await post('/api/gms-ach', {action:'prepare', checkoutLink:details.checkoutLink,
         researchConsent:details.researchConsent, confirmedTotalCents:Math.round(details.total * 100)});
       const receipt = validReceipt(prepared);
       if (!receipt || !Number.isSafeInteger(prepared.totalCents) || prepared.totalCents <= 0 || prepared.totalCents !== Math.round(details.total * 100)) {

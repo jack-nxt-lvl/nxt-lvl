@@ -30,9 +30,10 @@ module.exports = async function handler(req, res) {
   try {
     if (!ach.configured()) return json(res, 503, { error: 'Bank payments are not configured.' });
     const body = await readBody(req);
-    if (!body || Array.isArray(body) || !['prepare', 'submit', 'status'].includes(body.action)) return json(res, 400, { error: 'Invalid bank-payment request.' });
+    if (!body || Array.isArray(body) || !['review', 'prepare', 'submit', 'status'].includes(body.action)) return json(res, 400, { error: 'Invalid bank-payment request.' });
     await ach.rateLimit(req, body.action);
-    const result = body.action === 'prepare' ? await ach.prepare(body) : body.action === 'submit' ? await ach.submit(body, req) : await ach.receiptStatus(body);
+    const actions = { review: ach.reviewCheckout, prepare: ach.prepare, submit: ach.submit, status: ach.receiptStatus };
+    const result = await actions[body.action](body, req);
     return json(res, 200, result);
   } catch (error) {
     const code = Number.isInteger(error.httpStatus) ? error.httpStatus : 503;

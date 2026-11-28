@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
       });
       notified = true;
     } catch (_) { console.error('Research review notification unavailable; pending record retained.'); }
-    return json(res, 202, { reference: record.reference, status: 'pending', notified, message: notified ? 'Your research request was saved for manual review. This is not approval or an order. No payment was taken.' : 'Your request was saved, but the support notification could not be delivered. Call 754-290-7210 and quote this reference. No payment was taken.' });
+    return json(res, 202, { reference: record.reference, status: 'pending', notified, message: notified ? 'Your request is pending independent review. If approved, we’ll send a private checkout link to the verified purchaser.' : 'Your request was saved, but the support notification could not be delivered. Call 754-290-7210 and quote this reference. No payment was taken.' });
   } catch (error) {
     // Do not expose applicant data, ledger details, or environment configuration.
     return json(res, error.httpStatus || 400, { error: error.httpStatus === 503 ? 'Research requests are temporarily unavailable. Please call 754-290-7210. No payment was taken.' : error.message || 'Unable to save the research request.' });

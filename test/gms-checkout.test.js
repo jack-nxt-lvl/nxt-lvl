@@ -5,10 +5,12 @@ const {join} = require('node:path');
 const vm = require('node:vm');
 
 const source = readFileSync(join(__dirname, '..', 'gms-checkout.js'), 'utf8');
+const linkPage = readFileSync(join(__dirname, '..', 'approved-checkout.js'), 'utf8');
+const checkoutLink = 'RR-' + 'a'.repeat(32) + '.' + 'b'.repeat(64);
 const receipt = {orderId:'NXT-ABC123-ABCDEF', receipt:'a'.repeat(64)};
 const prepared = {...receipt, totalCents:12345, status:'awaiting_authorization',
   authorization:{version:'test-authorization-v1', text:'I authorize a one-time debit of $123.45 USD for this order.'}};
-const details = {total:123.45, fulfillment:'shipping', researchApprovalCode:'b'.repeat(64),
+const details = {total:123.45, fulfillment:'shipping', checkoutLink,
   researchConsent:{attestation:true, policyVersion:'2026-10-17-final-sale'},
   customer:{name:'Example Research Buyer', email:'buyer@example.com', phone:'5555550100',
     address:'100 Test Avenue', unit:'Suite 2', city:'Miami', state:'FL', zip:'33137'}};
@@ -129,6 +131,53 @@ function fill(form, overrides = {}) {
 function close(f) {
   f.document.body.querySelectorAll('button').find(button => ['Cancel', 'Close'].includes(button.textContent)).onclick();
 }
+
+test('opening a private link shows the approved order and requires Yes before requesting ACH preparation', async () => {
+  const f = fixture({fetchImpl:async ({body}) => {
+    assert.equal(body.action, 'prepare');
+    return prepared;
+  }});
+  const elements = {};
+  for (const [id, tag] of Object.entries({
+    'link-status':'p', 'approved-order':'section', 'order-number':'p', 'order-items':'ul',
+    fulfillment:'p', discount:'p', 'order-total':'p', 'approved-payment':'form', 'payment-terms':'select', 'terms-error':'p'
+  })) {
+    const el = f.document.createElement(tag);
+    el.id = id;
+    elements[id] = el;
+    f.document.body.append(el);
+  }
+  const form = elements['approved-payment'];
+  const continueButton = f.document.createElement('button');
+  form.append(continueButton);
+  const historyChanges = [];
+  f.window.NxtFulfillment = {label:() => 'Standard shipping'};
+  const fetch = async (url, options) => {
+    const body = JSON.parse(options.body);
+    f.calls.push({path:url, body});
+    return { ok:true, json:async () => ({ orderId:receipt.orderId, totalCents:12345,
+      items:[{ name:'Reference material', label:'1 vial', quantity:2 }], mode:'shipping', shippingCents:1200 }) };
+  };
+  await vm.runInNewContext(linkPage, {window:f.window, document:f.document, fetch, AbortSignal, Intl,
+    location:{hash:'#' + checkoutLink, pathname:'/approved-checkout.html'},
+    history:{replaceState:(_, __, url) => historyChanges.push(url)}});
+  assert.deepEqual(historyChanges, ['/approved-checkout.html']);
+  assert.deepEqual(f.calls.map(call => call.body), [{ action:'review', checkoutLink }]);
+  assert.match(elements['order-items'].textContent, /2 × Reference material/);
+  assert.match(elements['order-total'].textContent, /123\.45/);
+  elements['payment-terms'].value = 'no';
+  await form.fire('submit');
+  assert.equal(f.calls.length, 1);
+  elements['payment-terms'].value = 'yes';
+  const completion = form.fire('submit');
+  await new Promise(setImmediate);
+  assert.deepEqual(f.calls[1].body, { action:'prepare', checkoutLink,
+    researchConsent:{ attestation:true, policyVersion:'2026-10-17-final-sale' }, confirmedTotalCents:12345 });
+  assert.equal(f.document.body.querySelector('input[type="checkbox"]').checked, false);
+  assert.equal(f.writes.some(write => write.value.includes(checkoutLink)), false);
+  close(f);
+  await completion;
+});
 
 test('bank authorization starts unchecked, shows the server total, and requires explicit consent', async () => {
   const f = fixture();
