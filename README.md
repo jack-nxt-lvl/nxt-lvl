@@ -265,6 +265,11 @@ redeployment.
 
 ### Operations and verification limits
 
+With the same cron bearer credential, a GET to `/api/gms-ach-reconcile?check=ledger`
+checks the exact atomic claim script, duplicate rejection and queue permissions
+using isolated temporary probe keys. It does not call GMS, create a customer order,
+or send an email. The probe removes its keys before returning.
+
 Approval reported by GMS is not a guarantee of irreversible settlement. Fulfillment
 remains a manual eligibility and payment review. The plugin supplies no webhook,
 sandbox, or comprehensive later-return contract. Continue checking GMS reporting
