@@ -103,7 +103,7 @@ function fixture({initial, fetchImpl, storageAvailable = true} = {}) {
     calls.push(call);
     const result = fetchImpl ? await fetchImpl(call, {store, writes, calls}) :
       (call.body.action === 'prepare' ? prepared : {...receipt, totalCents:12345, status:'pending', authorization:accepted});
-    return {ok:result?.ok !== false, json:async () => result};
+    return {ok:result?.ok !== false, status:result?.httpStatus || (result?.ok === false ? 400 : 200), json:async () => result};
   };
   vm.runInNewContext(source, {window, document, sessionStorage, fetch, AbortSignal, Intl});
   return {window, document, store, writes, calls};
@@ -146,6 +146,109 @@ test('bank authorization starts unchecked, shows the server total, and requires 
   assert.equal(f.document.activeElement, consent);
   close(f); await completion;
   assert.equal(form.querySelector('[name="accountNumber"]').value, '');
+});
+
+test('prefilled buyer details remain editable and focus starts on the first incomplete bank field', async () => {
+  for (const accountHolder of ['Reviewed Buyer', '', 'A', 'A'.repeat(121), 'Buyer\u0000Name']) {
+    const f = fixture({fetchImpl:async () => ({...prepared, accountHolder})});
+    const {form, completion} = await openForm(f, {...details, customer:{...details.customer, name:accountHolder}});
+    const holder = form.querySelector('[name="accountHolder"]');
+    assert.equal(holder.value, accountHolder);
+    assert.equal(f.document.activeElement.name, accountHolder === 'Reviewed Buyer' ? 'accountType' : 'accountHolder');
+    assert.equal(form.querySelector('[name="accountType"]').value, '');
+    assert.equal(form.querySelector('input[type="checkbox"]').checked, false);
+    for (const name of ['address','city','state','zip']) assert.equal(form.querySelector('[name="' + name + '"]').value, bank[name]);
+    assert.deepEqual(f.calls.map(call => call.body.action), ['prepare']);
+    close(f); await completion;
+  }
+});
+
+test('cancel and receipt close restore the connected checkout launcher across intermediate dialogs', async () => {
+  for (const outcome of ['cancel','submitted']) {
+    const f = fixture();
+    const launcher = f.document.createElement('button'); launcher.textContent = 'Checkout';
+    f.document.body.append(launcher); launcher.focus();
+    const {form, completion} = await openForm(f);
+    if (outcome === 'submitted') { fill(form); await form.fire('submit'); await completion; }
+    close(f); await completion;
+    assert.equal(f.document.activeElement, launcher);
+    assert.equal(f.document.activeElement.isConnected, true);
+    assert.deepEqual(f.calls.map(call => call.body.action), outcome === 'cancel' ? ['prepare'] : ['prepare','submit']);
+  }
+});
+
+test('dialog close uses the recovery control when the original checkout launcher was removed', async () => {
+  const f = fixture(), launcher = f.document.createElement('button');
+  f.document.body.append(launcher); launcher.focus();
+  const {completion} = await openForm(f); launcher.remove();
+  close(f); await completion;
+  assert.equal(f.document.activeElement, f.document.getElementById('nxtGmsPaymentRecovery'));
+});
+
+test('the removed customer Continue button and disabled checkout button in a closed cart are not focus targets', async () => {
+  for (const hideRecovery of [false, true]) {
+    const f = fixture(), continueButton = f.document.createElement('button');
+    f.document.body.append(continueButton); continueButton.focus(); continueButton.remove();
+    const closedCart = f.document.createElement('div'); closedCart.hidden = true;
+    const checkout = f.document.createElement('button'); checkout.id = 'cartCheckoutBtn'; checkout.disabled = true;
+    closedCart.append(checkout); f.document.body.append(closedCart);
+    const opener = f.document.createElement('button'); opener.id = 'cartToggle'; f.document.body.append(opener);
+    const {completion} = await openForm(f);
+    const recovery = f.document.getElementById('nxtGmsPaymentRecovery'); recovery.hidden = hideRecovery;
+    close(f); await completion;
+    assert.equal(f.document.activeElement, hideRecovery ? opener : recovery);
+    assert.notEqual(f.document.activeElement, checkout);
+    assert.equal(f.document.activeElement.disabled, false);
+    assert.equal(f.document.activeElement.isConnected, true);
+  }
+});
+
+test('preparation failure with no receipt restores the visible cart opener instead of body or disabled checkout', async () => {
+  const f = fixture({fetchImpl:async () => ({ok:false,httpStatus:503,error:'Temporarily unavailable.'})});
+  f.document.body.focus();
+  const checkout = f.document.createElement('button'); checkout.id = 'cartCheckoutBtn'; checkout.disabled = true;
+  const opener = f.document.createElement('button'); opener.id = 'cartToggle';
+  f.document.body.append(checkout, opener);
+  await f.window.NxtGmsCheckout.start(details, [{key:'material::0',qty:1}]);
+  assert.equal(f.document.getElementById('nxtGmsPaymentRecovery'), null);
+  close(f);
+  assert.equal(f.document.activeElement, opener);
+});
+
+test('consent validation retains the full authorization association and clears only temporary error descriptions', async () => {
+  const f = fixture(), {form, completion} = await openForm(f);
+  fill(form);
+  const consent = form.querySelector('input[type="checkbox"]');
+  const authorizationId = form.querySelector('.nxt-gms-authorization').id;
+  const errorId = form.querySelector('.nxt-checkout-error').id;
+  consent.checked = false;
+  await form.fire('submit');
+  assert.deepEqual(consent.getAttribute('aria-describedby').split(/\s+/), [authorizationId, errorId]);
+  consent.checked = true;
+  const routing = form.querySelector('[name="routingNumber"]'); routing.value = 'invalid';
+  await form.fire('submit');
+  assert.equal(consent.getAttribute('aria-describedby'), authorizationId);
+  assert.equal(consent.getAttribute('aria-invalid'), null);
+  assert.equal(routing.getAttribute('aria-describedby'), errorId);
+  assert.deepEqual(f.calls.map(call => call.body.action), ['prepare']);
+  close(f); await completion;
+});
+
+test('a preparation validation rejection offers Review cart without retrying or deleting an existing receipt', async () => {
+  for (const httpStatus of [400, 409, 403, 503]) {
+    const f = fixture({initial:receipt, fetchImpl:async () => ({ok:false,httpStatus,
+      error:'An item in this order is no longer available. Review the cart.'})});
+    let opened = 0; f.window.openCart = () => { opened++; };
+    const saved = f.store.get('nxtGmsOrderV1');
+    await f.window.NxtGmsCheckout.start(details, [{key:'retired-material::0',qty:1}]);
+    assert.equal(f.document.body.querySelector('form'), null);
+    const reviewCart = f.document.body.querySelectorAll('button').find(button => button.textContent === 'Review cart');
+    if (httpStatus === 400 || httpStatus === 409) { assert.ok(reviewCart); reviewCart.onclick(); assert.equal(opened, 1); }
+    else { assert.equal(reviewCart, undefined); assert.equal(opened, 0); }
+    assert.deepEqual(f.calls.map(call => call.body.action), ['prepare']);
+    assert.equal(f.store.get('nxtGmsOrderV1'), saved);
+    assert.equal(f.writes.length, 0);
+  }
 });
 
 test('a mismatched prepared amount never requests bank authorization or submits a debit', async () => {

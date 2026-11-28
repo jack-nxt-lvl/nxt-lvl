@@ -7,6 +7,7 @@
   const states = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI'.split(' '));
   let starting = false;
   let activeView = null;
+  let returnFocus = null;
   let viewNumber = 0;
 
   const style = document.createElement('style');
@@ -60,14 +61,27 @@
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !data || typeof data !== 'object') {
-      throw new Error(typeof data?.error === 'string' ? data.error : 'The bank-payment service did not return a confirmed result.');
+      const failure = new Error(typeof data?.error === 'string' ? data.error : 'The bank-payment service did not return a confirmed result.');
+      failure.httpStatus = response.status;
+      throw failure;
     }
     return data;
   }
 
+  function canRestoreFocus(node) {
+    if (!node?.isConnected || node === document.body || node.disabled || node.hidden ||
+        node.getAttribute('aria-disabled') === 'true' || !node.getClientRects().length) return false;
+    const visibility = window.getComputedStyle?.(node)?.visibility;
+    return visibility !== 'hidden' && visibility !== 'collapse';
+  }
+
   function dialog(title, message) {
     if (activeView) activeView.close(false);
-    const previousFocus = document.activeElement;
+    // Keep the checkout launcher through progress, bank-entry and receipt views.
+    if (!canRestoreFocus(returnFocus)) {
+      const focused = document.activeElement;
+      returnFocus = canRestoreFocus(focused) ? focused : null;
+    }
     const overlay = element('div', 'nxt-checkout-overlay');
     const card = element('div', 'nxt-checkout-card');
     card.setAttribute('role', 'dialog');
@@ -95,7 +109,12 @@
       close(restoreFocus = true) {
         view.remove();
         if (view.onClose) view.onClose();
-        if (restoreFocus && previousFocus?.isConnected) previousFocus.focus();
+        if (restoreFocus) {
+          const target = [returnFocus, document.getElementById('nxtGmsPaymentRecovery'),
+            document.getElementById('cartToggle'), document.getElementById('cartCheckoutBtn')].find(canRestoreFocus);
+          returnFocus = null;
+          target?.focus();
+        }
       }
     };
     closeButton.onclick = () => view.close();
@@ -323,19 +342,26 @@
         error.hidden = false;
         error.classList.add('show');
         input.setAttribute('aria-invalid', 'true');
-        input.setAttribute('aria-describedby', error.id);
+        const descriptions = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+        descriptions.add(error.id);
+        input.setAttribute('aria-describedby', [...descriptions].join(' '));
         input.focus();
         input.scrollIntoView({block:'center', behavior:'smooth'});
       }
 
+      const safeText = (value, min, max) => value.length >= min && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
       form.addEventListener('submit', async event => {
         event.preventDefault();
         if (submitted) return;
         error.hidden = true;
-        [...Object.values(fields), consent].forEach(input => input.removeAttribute('aria-invalid'));
+        [...Object.values(fields), consent].forEach(input => {
+          input.removeAttribute('aria-invalid');
+          const descriptions = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== error.id);
+          if (descriptions.length) input.setAttribute('aria-describedby', descriptions.join(' '));
+          else input.removeAttribute('aria-describedby');
+        });
         const bank = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.value.trim()]));
         bank.state = bank.state.toUpperCase();
-        const safeText = (value, min, max) => value.length >= min && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
         if (!safeText(bank.accountHolder, 2, 120)) return invalid('Enter a valid account holder name (2–120 characters).', fields.accountHolder);
         if (!['C', 'S'].includes(bank.accountType)) return invalid('Select checking or savings.', fields.accountType);
         if (!/^\d{9}$/.test(bank.routingNumber) || /^0+$/.test(bank.routingNumber) ||
@@ -373,7 +399,8 @@
         await showStatus(result || {orderId:receipt.orderId, totalCents:prepared.totalCents, status:'needs_review'}, receipt);
         resolve();
       });
-      fields.accountHolder.focus();
+      // Account type starts unselected; avoid focusing the already-complete name.
+      (safeText(fields.accountHolder.value.trim(), 2, 120) ? fields.accountType : fields.accountHolder).focus();
     });
   }
 
@@ -408,9 +435,15 @@
       await bankForm(prepared, details, receipt);
     } catch (failure) {
       progress.remove();
-      dialog('Bank checkout unavailable', failure?.name === 'TimeoutError' || failure?.name === 'AbortError'
+      const unavailable = dialog('Bank checkout unavailable', failure?.name === 'TimeoutError' || failure?.name === 'AbortError'
         ? 'The bank checkout request timed out before bank authorization. No bank details were submitted. Check any existing bank payment before trying again.'
         : String(failure?.message || 'Unable to prepare the bank checkout. Contact support before continuing.'));
+      if (!details.achReview && [400, 409].includes(failure?.httpStatus) && typeof window.openCart === 'function') {
+        const reviewCart = element('button', 'nxt-checkout-continue', 'Review cart');
+        reviewCart.type = 'button';
+        reviewCart.onclick = () => { unavailable.close(); window.openCart(); };
+        unavailable.actions.append(reviewCart);
+      }
     } finally { starting = false; }
   }
 

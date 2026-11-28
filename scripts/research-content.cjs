@@ -184,7 +184,7 @@ const records = {
   topic:'Bacteriostatic water 10mL', meta:'Bacteriostatic water 10mL laboratory supply prices. Review preservative composition, volume and documentation; compare single-vial and quantity packs.',
   overview:'Bacteriostatic water refers to preserved water; a manufacturer example on DailyMed describes benzyl alcohol as the preservative. That reference label is not the specification or certification for this catalog item. Preservative identity and concentration must be confirmed for the actual supplied product.',
   checks:['Request the manufacturer label, preservative composition, lot number and expiry information for this 10mL supply.','Review any sterility or endotoxin evidence separately. Neither the name nor a generic reference label establishes the offered product’s test results or compatibility.'],
-  question:'Is bacteriostatic water automatically included with research vials?', answer:'No. It is sold separately, and the checkout reminder is optional. Confirm that the supplied water specification meets your laboratory requirements before adding it; no solvent compatibility is assumed.', sources:['water'], related:[]
+  question:'Is bacteriostatic water automatically included with research vials?', answer:'No. It is sold separately. Confirm that the supplied water specification meets your laboratory requirements before adding it; no solvent compatibility is assumed.', sources:['water'], related:[]
  },
  'glutathione-1500': {
   topic:'Glutathione 1.5g', meta:'Glutathione 1.5g (1500mg) research vial prices and tripeptide-reference information. Review oxidation state, supplied format and material documentation.',

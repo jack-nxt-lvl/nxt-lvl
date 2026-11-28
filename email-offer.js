@@ -12,19 +12,30 @@
     <small>By requesting a code, you agree that we can save your email and send it to you. <a href="/privacy.html">Privacy notice</a></small></form>
     <p class="offer-status" role="status" aria-live="polite"></p>`;
   const storageKey = 'nxt-email-offer-v1';
+  const checkoutKey = 'nxt-checkout-started-v1';
   const week = 7*24*60*60*1000;
   const status = dialog.querySelector('.offer-status');
   const form = dialog.querySelector('form');
   const submit = dialog.querySelector('button[type="submit"]');
   let succeeded = false;
+  let checkoutStarted = false;
+  try { checkoutStarted = sessionStorage.getItem(checkoutKey) === '1'; } catch (_) {}
+  function checkoutVisible() {
+    return Boolean(document.querySelector('#cartCheckoutBtn[aria-busy="true"],#cartOverlay.active,.nxt-checkout-overlay,.nxt-wallet-overlay,.nxt-wallet-loading,.nxt-gms-overlay,[role="dialog"][aria-modal="true"]:not([hidden])'));
+  }
+  window.addEventListener('nxt:checkout-start', () => {
+    checkoutStarted = true;
+    try { sessionStorage.setItem(checkoutKey, '1'); } catch (_) {}
+    if (dialog.open) dialog.close();
+  });
   function remember(until) {
     try { localStorage.setItem(storageKey,String(until)); } catch (_) {}
   }
   function deferred() {
     try { return Number(localStorage.getItem(storageKey))>Date.now(); } catch (_) { return false; }
   }
-  function open() {
-    if (dialog.open) return;
+  function open(automatic = false) {
+    if (dialog.open || checkoutVisible() || (automatic && checkoutStarted)) return;
     if (!dialog.isConnected) document.body.appendChild(dialog);
     dialog.showModal();
   }
@@ -54,13 +65,13 @@
   });
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='offer-trigger';trigger.textContent='Get a 10% email code';
-  trigger.addEventListener('click',open);
+  trigger.addEventListener('click',()=>open());
   document.querySelector('footer')?.prepend(trigger);
   const params=new URLSearchParams(location.search);
-  if (params.has('cart')||params.has('product')||params.has('card_payment')||location.hash||deferred()) return;
+  if (params.has('cart')||params.has('product')||params.has('card_payment')||location.hash||deferred()||checkoutStarted) return;
   setTimeout(()=>{
     if (deferred()||document.hidden||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')) return;
     if (document.querySelector('dialog[open],#cartOverlay.active,#modalOverlay.active,.nxt-checkout-overlay,.nxt-wallet-overlay,[role="dialog"][aria-modal="true"]:not([hidden])') || document.body.style.overflow==='hidden') return;
-    open();
+    open(true);
   },8000);
 })();
