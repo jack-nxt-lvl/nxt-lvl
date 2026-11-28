@@ -413,3 +413,19 @@ body.miami-shipping .shipping{background:#12201f!important;border-color:#304942!
 body.miami-site .doc-kicker,body.miami-site .doc-row span,body.miami-site .doc-open small{color:#acbebb!important}
 body.miami-site .doc-row,body.miami-site .doc-top{border-color:#36514b!important}
 body.miami-site .actions .open{color:#061b17!important}
+
+/* Carry the waterfront monogram through the shared interior navigation. */
+.miami-site nav :is(.brand,.ru-brand,.report-brand),
+.miami-site .local-nav a:first-child {
+  display:inline-flex;
+  align-items:center;
+}
+.miami-site nav :is(.brand,.ru-brand,.report-brand)::before,
+.miami-site .local-nav a:first-child::before {
+  content:"";
+  width:34px;
+  height:19px;
+  flex:none;
+  margin-inline-end:5px;
+  background:url('/assets/nxt-lvl-bay-mark.png') center/contain no-repeat;
+}
