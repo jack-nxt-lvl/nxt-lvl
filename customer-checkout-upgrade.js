@@ -100,7 +100,7 @@
 
   async function ensureDirectWallet(){
     await loadCheckoutDependency({
-      src:'/direct-wallet-checkout.js?v=20261109-email-offer',
+      src:'/direct-wallet-checkout.js?v=20261128-catalog-retirement',
       selector:'script[data-nxt-direct-wallet],script[src*="direct-wallet-checkout.js"]',
       marker:'data-nxt-direct-wallet',
       ready:()=>typeof window.startDirectWalletCheckout==='function',
@@ -179,7 +179,7 @@
   }
 
   async function collectCheckoutDetails(cardConfig){
-    await loadCheckoutDependency({src:'/fulfillment-rates.js?v=20261120-pairs',selector:'script[data-nxt-fulfillment]',marker:'data-nxt-fulfillment',ready:()=>Boolean(window.NxtFulfillment),label:'Fulfillment rates'});
+    await loadCheckoutDependency({src:'/fulfillment-rates.js?v=20261128-catalog-retirement',selector:'script[data-nxt-fulfillment]',marker:'data-nxt-fulfillment',ready:()=>Boolean(window.NxtFulfillment),label:'Fulfillment rates'});
     const rates=window.NxtFulfillment;
     return new Promise(resolve=>{
       const draft=readCheckoutDraft();

@@ -17,8 +17,10 @@ test('standard shipping is free strictly over $200 after discounts; premium fulf
  assert.equal(singles.subtotalCents,10800);assert.equal(singles.shippingCents,1200);
  assert.equal(pack.subtotalCents,10305);assert.equal(pack.shippingCents,1200);
 });
-test('all 310 material pack choices agree between browser pricing, generated pages and trusted checkout',()=>{
- for(const p of catalog()){
+test('all 270 remaining material pack choices agree between browser pricing, generated pages and trusted checkout',()=>{
+ const products=catalog();
+ assert.equal(products.length,27);
+ for(const p of products){
   const options=applyQuantityPricing([{...p}])[0].pricing;
   assert.equal(options.length,10,p.id);
   for(let i=0;i<10;i++){

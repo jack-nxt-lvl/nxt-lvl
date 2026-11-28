@@ -157,11 +157,13 @@ test('public deals match server totals and are discoverable without false stock 
  assert.doesNotMatch(html,/aggregateRating|reviewCount|"availability"|guaranteed results|weight.loss|recovery stack|anti.aging/i);
 });
 
-test('changing the bundle and Tirzepatide price preserves already-issued quotes',()=>{
+test('retiring Tirzepatide and changing the bundle preserve already-issued quotes',()=>{
  const line=(key,version)=>normalizeOrder([{key:key+'::0',qty:1}],'shipping',version).normalizedItems[0];
  const oldMarket='2026-11-20-market-pricing';
  assert.equal(line('tirzepatide',oldMarket).unitCents,6800);
- assert.equal(line('tirzepatide').unitCents,9000);
+ assert.equal(line('tirzepatide','2026-11-20-mt2-bundle').unitCents,9000);
+ assert.equal(line('tirzepatide','2026-11-27-ten-vial-kits').unitCents,9000);
+ assert.throws(()=>line('tirzepatide'),/invalid/);
  const oldBundle=line('pack-copper-materials',oldMarket);
  assert.equal(oldBundle.unitCents,8408);
  assert.deepEqual(oldBundle.components.map(c=>c.productId),['ghk-cu-50','ghk-cu-100']);
@@ -187,7 +189,7 @@ test('each new comparison package shows its rationale and fulfills its named com
    assert.throws(()=>normalizeOrder(lines,'shipping',version),/invalid/);
   }
  }
- const existing = [{key:'pack-mt2-ghk-cu-100::0',qty:1},{key:'tirzepatide::0',qty:1}];
+ const existing = [{key:'pack-mt2-ghk-cu-100::0',qty:1},{key:'bpc157-10::0',qty:1}];
  assert.deepEqual(normalizeOrder(existing,'shipping'),normalizeOrder(existing,'shipping','2026-11-20-mt2-bundle'));
 });
 

@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const ids = new Set(['bpc157-10','tb500-10','tb500-bpc157','tesamorelin-10','sermorelin','ipamorelin','mela2-10','mela1-10','nad-500','ghk-cu-50','ghk-cu-100','glow-70','mots-c','retatrutide-10','retatrutide-20','hcg-5000','hcg-10000','semaglutide','tirzepatide','selank','semax','dsip','aod-9604','igf1-lr3','slu-pp-332-10','cjc1295-dac-10','cjc1295-no-dac-10','pt141-10','bac-water-10ml','glutathione-1500','kpv-10']);
+  const ids = new Set(['bpc157-10','tb500-10','tb500-bpc157','tesamorelin-10','sermorelin','ipamorelin','mela2-10','mela1-10','nad-500','ghk-cu-50','ghk-cu-100','glow-70','mots-c','hcg-5000','hcg-10000','selank','semax','dsip','aod-9604','igf1-lr3','slu-pp-332-10','cjc1295-dac-10','cjc1295-no-dac-10','pt141-10','bac-water-10ml','glutathione-1500','kpv-10']);
   const comboIds = new Set(['pack-bpc157-tb500','pack-cjc-no-dac-ipamorelin','pack-tesamorelin-ipamorelin','pack-sermorelin-ipamorelin']);
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function url(id, size = 480) { return (ids.has(id) || comboIds.has(id)) ? '/assets/products/' + id + '-' + size + '-v1.webp' : ''; }

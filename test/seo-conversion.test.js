@@ -30,7 +30,7 @@ test('each product has one truthful offer matching the trusted single-vial check
 });
 
 test('category lists describe exactly the products linked on each generated collection',()=>{
- const expected={'research-peptides.html':26,'freeze-dried-research-powders.html':30,'research-supplies.html':1};
+ const expected={'research-peptides.html':22,'freeze-dried-research-powders.html':26,'research-supplies.html':1};
  for(const [file,count] of Object.entries(expected)){
   const html=read(file), list=graph(html).find(n=>n['@type']==='ItemList');
   assert.equal(list.numberOfItems,count,file);
@@ -57,7 +57,8 @@ test('sitemap contains only existing canonical indexable pages and real product 
  const xml=read('sitemap.xml');
  const urls=[...xml.matchAll(/<url><loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  assert.equal(new Set(urls).size,urls.length);
- assert.ok(urls.length>=50);
+ assert.equal(urls.length,48);
+ assert.deepEqual(urls.filter(url=>new URL(url).pathname.startsWith('/research/')).sort(),catalog().map(p=>'https://www.nxtlvl-research.com'+p.path).sort());
  for(const url of urls){
   const pathname=new URL(url).pathname;
   const html=read(pathname==='/'?'index.html':pathname.slice(1));
@@ -110,7 +111,7 @@ test('every catalog material renders its own reference content and working liter
 
 test('published sample reports are linked only to the matching labeled presentations',()=>{
  const linked=catalog().filter(p=>/verify\.btlabtesting\.com\/view-pdf/.test(read(p.path.slice(1)))).map(p=>p.id).sort();
- assert.deepEqual(linked,['retatrutide-20','tb500-10']);
+ assert.deepEqual(linked,['tb500-10']);
  for(const p of catalog()){
   const html=read(p.path.slice(1));
   for(const r of Object.values(research.reports)){
@@ -118,7 +119,9 @@ test('published sample reports are linked only to the matching labeled presentat
    assert.equal(html.includes('href="'+r.url.replace(/&/g,'&amp;')+'"'),expected,p.id+' '+r.id);
   }
  }
- assert.match(read('research/retatrutide-10mg.html'),/20mg samples/);
+ for(const file of ['research/retatrutide-10mg.html','research/retatrutide-20mg.html']){
+  assert.equal(fs.existsSync(path.join(root,file)),false,'Retired product page must be removed: '+file);
+ }
  assert.match(read('research/glow-70mg.html'),/does not publish a component-by-component formula/);
  assert.match(read('research/tb-500-bpc-157.html'),/does not specify the mass of each component/);
  assert.match(read('.vercelignore'),/!scripts\/research-content\.cjs/);

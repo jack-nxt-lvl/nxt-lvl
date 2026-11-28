@@ -1,0 +1,1832 @@
+{
+  "retiredOn": "2026-11-28",
+  "ids": [
+    "semaglutide",
+    "tirzepatide",
+    "retatrutide-10",
+    "retatrutide-20"
+  ],
+  "catalogs": {
+    "regular": [
+      {
+        "id": "semaglutide",
+        "name": "Semaglutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₈₇H₂₉₁N₄₅O₅₉",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 119,
+            "quantity": 1,
+            "discountPercent": 0
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 233.24,
+            "quantity": 2,
+            "discountPercent": 2
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 339.15,
+            "quantity": 3,
+            "discountPercent": 5
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 452.2,
+            "quantity": 4,
+            "discountPercent": 5
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 547.4,
+            "quantity": 5,
+            "discountPercent": 8
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 656.88,
+            "quantity": 6,
+            "discountPercent": 8
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 766.36,
+            "quantity": 7,
+            "discountPercent": 8
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 875.84,
+            "quantity": 8,
+            "discountPercent": 8
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 985.32,
+            "quantity": 9,
+            "discountPercent": 8
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1047.2,
+            "quantity": 10,
+            "discountPercent": 12
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Semaglutide — 10mg reference material for laboratory research only.",
+        "description": "Semaglutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "tirzepatide",
+        "name": "Tirzepatide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₂₂₅H₃₄₈N₄₈O₆₈",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 139,
+            "quantity": 1,
+            "discountPercent": 0
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 272.44,
+            "quantity": 2,
+            "discountPercent": 2
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 396.15,
+            "quantity": 3,
+            "discountPercent": 5
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 528.2,
+            "quantity": 4,
+            "discountPercent": 5
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 639.4,
+            "quantity": 5,
+            "discountPercent": 8
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 767.28,
+            "quantity": 6,
+            "discountPercent": 8
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 895.16,
+            "quantity": 7,
+            "discountPercent": 8
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 1023.04,
+            "quantity": 8,
+            "discountPercent": 8
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 1150.92,
+            "quantity": 9,
+            "discountPercent": 8
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1223.2,
+            "quantity": 10,
+            "discountPercent": 12
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Tirzepatide — 10mg reference material for laboratory research only.",
+        "description": "Tirzepatide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-10",
+        "name": "Retatrutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 149,
+            "quantity": 1,
+            "discountPercent": 0
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 292.04,
+            "quantity": 2,
+            "discountPercent": 2
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 424.65,
+            "quantity": 3,
+            "discountPercent": 5
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 566.2,
+            "quantity": 4,
+            "discountPercent": 5
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 685.4,
+            "quantity": 5,
+            "discountPercent": 8
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 822.48,
+            "quantity": 6,
+            "discountPercent": 8
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 959.56,
+            "quantity": 7,
+            "discountPercent": 8
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 1096.64,
+            "quantity": 8,
+            "discountPercent": 8
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 1233.72,
+            "quantity": 9,
+            "discountPercent": 8
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1311.2,
+            "quantity": 10,
+            "discountPercent": 12
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 10mg reference material for laboratory research only.",
+        "description": "Retatrutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-20",
+        "name": "Retatrutide — 20mg",
+        "category": "freeze-dried",
+        "amount": "20mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 229,
+            "quantity": 1,
+            "discountPercent": 0
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 448.84,
+            "quantity": 2,
+            "discountPercent": 2
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 652.65,
+            "quantity": 3,
+            "discountPercent": 5
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 870.2,
+            "quantity": 4,
+            "discountPercent": 5
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 1053.4,
+            "quantity": 5,
+            "discountPercent": 8
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 1264.08,
+            "quantity": 6,
+            "discountPercent": 8
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 1474.76,
+            "quantity": 7,
+            "discountPercent": 8
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 1685.44,
+            "quantity": 8,
+            "discountPercent": 8
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 1896.12,
+            "quantity": 9,
+            "discountPercent": 8
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 2015.2,
+            "quantity": 10,
+            "discountPercent": 12
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 20mg reference material for laboratory research only.",
+        "description": "Retatrutide — 20mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      }
+    ],
+    "originalSale": [
+      {
+        "id": "semaglutide",
+        "name": "Semaglutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₈₇H₂₉₁N₄₅O₅₉",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 89.25,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 119
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 174.93,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 233.24
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 254.36,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 339.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 339.15,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 452.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 410.55,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 547.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 492.66,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 656.88
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 574.77,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 766.36
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 656.88,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 875.84
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 738.99,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 985.32
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 785.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1047.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Semaglutide — 10mg reference material for laboratory research only.",
+        "description": "Semaglutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "tirzepatide",
+        "name": "Tirzepatide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₂₂₅H₃₄₈N₄₈O₆₈",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 104.25,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 139
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 204.33,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 272.44
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 297.11,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 396.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 396.15,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 528.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 479.55,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 639.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 575.46,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 767.28
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 671.37,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 895.16
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 767.28,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1023.04
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 863.19,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1150.92
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 917.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1223.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Tirzepatide — 10mg reference material for laboratory research only.",
+        "description": "Tirzepatide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-10",
+        "name": "Retatrutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 111.75,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 149
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 219.03,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 292.04
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 318.49,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 424.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 424.65,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 566.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 514.05,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 685.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 616.86,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 822.48
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 719.67,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 959.56
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 822.48,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1096.64
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 925.29,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1233.72
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 983.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1311.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 10mg reference material for laboratory research only.",
+        "description": "Retatrutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-20",
+        "name": "Retatrutide — 20mg",
+        "category": "freeze-dried",
+        "amount": "20mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 171.75,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 229
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 336.63,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 448.84
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 489.49,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 652.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 652.65,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 870.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 790.05,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 1053.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 948.06,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 1264.08
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 1106.07,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 1474.76
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 1264.08,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1685.44
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 1422.09,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1896.12
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1511.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 2015.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 20mg reference material for laboratory research only.",
+        "description": "Retatrutide — 20mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      }
+    ],
+    "sale": [
+      {
+        "id": "semaglutide",
+        "name": "Semaglutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₈₇H₂₉₁N₄₅O₅₉",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 68,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 119
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 133.28,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 233.24
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 193.8,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 339.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 258.4,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 452.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 312.8,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 547.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 375.36,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 656.88
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 437.92,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 766.36
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 500.48,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 875.84
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 563.04,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 985.32
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 598.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1047.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Semaglutide — 10mg reference material for laboratory research only.",
+        "description": "Semaglutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "tirzepatide",
+        "name": "Tirzepatide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₂₂₅H₃₄₈N₄₈O₆₈",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 90,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 139
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 176.4,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 272.44
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 256.5,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 396.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 342,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 528.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 414,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 639.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 496.8,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 767.28
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 579.6,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 895.16
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 662.4,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1023.04
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 745.2,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1150.92
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 792,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1223.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Tirzepatide — 10mg reference material for laboratory research only.",
+        "description": "Tirzepatide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-10",
+        "name": "Retatrutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 75,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 149
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 147,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 292.04
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 213.75,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 424.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 285,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 566.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 345,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 685.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 414,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 822.48
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 483,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 959.56
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 552,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1096.64
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 621,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1233.72
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 660,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1311.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 10mg reference material for laboratory research only.",
+        "description": "Retatrutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-20",
+        "name": "Retatrutide — 20mg",
+        "category": "freeze-dried",
+        "amount": "20mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 119,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 229
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 233.24,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 448.84
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 339.15,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 652.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 452.2,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 870.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 547.4,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 1053.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 656.88,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 1264.08
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 766.36,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 1474.76
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 875.84,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1685.44
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 985.32,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1896.12
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1047.2,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 2015.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 20mg reference material for laboratory research only.",
+        "description": "Retatrutide — 20mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      }
+    ],
+    "market": [
+      {
+        "id": "semaglutide",
+        "name": "Semaglutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₈₇H₂₉₁N₄₅O₅₉",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 68,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 119
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 133.28,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 233.24
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 193.8,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 339.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 258.4,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 452.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 312.8,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 547.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 375.36,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 656.88
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 437.92,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 766.36
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 500.48,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 875.84
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 563.04,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 985.32
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 598.4,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1047.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Semaglutide — 10mg reference material for laboratory research only.",
+        "description": "Semaglutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "tirzepatide",
+        "name": "Tirzepatide — 10mg",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 68
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 133.28
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 193.8
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 258.4
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 312.8
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 375.36
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 437.92
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 500.48
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 563.04
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 598.4
+          }
+        ]
+      },
+      {
+        "id": "retatrutide-10",
+        "name": "Retatrutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 75,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 149
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 147,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 292.04
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 213.75,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 424.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 285,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 566.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 345,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 685.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 414,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 822.48
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 483,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 959.56
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 552,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1096.64
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 621,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1233.72
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 660,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 1311.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 10mg reference material for laboratory research only.",
+        "description": "Retatrutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-20",
+        "name": "Retatrutide — 20mg",
+        "category": "freeze-dried",
+        "amount": "20mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 119,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 229
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 233.24,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 448.84
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 339.15,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 652.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 452.2,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 870.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 547.4,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 1053.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 656.88,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 1264.08
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 766.36,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 1474.76
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 875.84,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1685.44
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 985.32,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1896.12
+          },
+          {
+            "label": "10 Vials · Save 12%",
+            "price": 1047.2,
+            "quantity": 10,
+            "discountPercent": 12,
+            "regularPrice": 2015.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 20mg reference material for laboratory research only.",
+        "description": "Retatrutide — 20mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      }
+    ],
+    "kits": [
+      {
+        "id": "semaglutide",
+        "name": "Semaglutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₈₇H₂₉₁N₄₅O₅₉",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 68,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 119
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 133.28,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 233.24
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 193.8,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 339.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 258.4,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 452.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 312.8,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 547.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 375.36,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 656.88
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 437.92,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 766.36
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 500.48,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 875.84
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 563.04,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 985.32
+          },
+          {
+            "label": "10 Vials · Kit price",
+            "price": 340,
+            "quantity": 10,
+            "discountPercent": 50,
+            "regularPrice": 1047.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Semaglutide — 10mg reference material for laboratory research only.",
+        "description": "Semaglutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "tirzepatide",
+        "name": "Tirzepatide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₂₂₅H₃₄₈N₄₈O₆₈",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 90,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 139
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 176.4,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 272.44
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 256.5,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 396.15
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 342,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 528.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 414,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 639.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 496.8,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 767.28
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 579.6,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 895.16
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 662.4,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1023.04
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 745.2,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1150.92
+          },
+          {
+            "label": "10 Vials · Kit price",
+            "price": 450,
+            "quantity": 10,
+            "discountPercent": 50,
+            "regularPrice": 1223.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Tirzepatide — 10mg reference material for laboratory research only.",
+        "description": "Tirzepatide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-10",
+        "name": "Retatrutide — 10mg",
+        "category": "freeze-dried",
+        "amount": "10mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 75,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 149
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 147,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 292.04
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 213.75,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 424.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 285,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 566.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 345,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 685.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 414,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 822.48
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 483,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 959.56
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 552,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1096.64
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 621,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1233.72
+          },
+          {
+            "label": "10 Vials · Kit price",
+            "price": 375,
+            "quantity": 10,
+            "discountPercent": 50,
+            "regularPrice": 1311.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 10mg reference material for laboratory research only.",
+        "description": "Retatrutide — 10mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      },
+      {
+        "id": "retatrutide-20",
+        "name": "Retatrutide — 20mg",
+        "category": "freeze-dried",
+        "amount": "20mg per vial",
+        "form": "Lyophilized Powder",
+        "appearance": "White / Off-White Powder",
+        "molecularFormula": "C₁₉₀H₂₈₂N₄₈O₆₀",
+        "pricing": [
+          {
+            "label": "1 Vial",
+            "price": 119,
+            "quantity": 1,
+            "discountPercent": 0,
+            "regularPrice": 229
+          },
+          {
+            "label": "2 Vials · Save 2%",
+            "price": 233.24,
+            "quantity": 2,
+            "discountPercent": 2,
+            "regularPrice": 448.84
+          },
+          {
+            "label": "3 Vials · Save 5%",
+            "price": 339.15,
+            "quantity": 3,
+            "discountPercent": 5,
+            "regularPrice": 652.65
+          },
+          {
+            "label": "4 Vials · Save 5%",
+            "price": 452.2,
+            "quantity": 4,
+            "discountPercent": 5,
+            "regularPrice": 870.2
+          },
+          {
+            "label": "5 Vials · Save 8%",
+            "price": 547.4,
+            "quantity": 5,
+            "discountPercent": 8,
+            "regularPrice": 1053.4
+          },
+          {
+            "label": "6 Vials · Save 8%",
+            "price": 656.88,
+            "quantity": 6,
+            "discountPercent": 8,
+            "regularPrice": 1264.08
+          },
+          {
+            "label": "7 Vials · Save 8%",
+            "price": 766.36,
+            "quantity": 7,
+            "discountPercent": 8,
+            "regularPrice": 1474.76
+          },
+          {
+            "label": "8 Vials · Save 8%",
+            "price": 875.84,
+            "quantity": 8,
+            "discountPercent": 8,
+            "regularPrice": 1685.44
+          },
+          {
+            "label": "9 Vials · Save 8%",
+            "price": 985.32,
+            "quantity": 9,
+            "discountPercent": 8,
+            "regularPrice": 1896.12
+          },
+          {
+            "label": "10 Vials · Kit price",
+            "price": 595,
+            "quantity": 10,
+            "discountPercent": 50,
+            "regularPrice": 2015.2
+          }
+        ],
+        "aka": "Laboratory reference material",
+        "badge": "In stock",
+        "availabilityNote": "In stock · Ready to ship. Dispatch in 1–2 business days after acceptance and payment; transit is additional. Review lot documentation before ordering.",
+        "protocols": [],
+        "tags": [
+          "Laboratory research"
+        ],
+        "shortDesc": "Retatrutide — 20mg reference material for laboratory research only.",
+        "description": "Retatrutide — 20mg is listed as lyophilized powder. The labeled amount identifies the supplied material; it is not a dose or instruction for use. Consult batch-specific documentation before laboratory work.",
+        "benefits": [],
+        "purity": "Refer to batch-specific COA",
+        "storage": "Follow batch-specific documentation and your laboratory handling procedures.",
+        "warnings": "For laboratory research only. Not for human consumption, medical, veterinary, or diagnostic use. No human dosing or administration guidance is provided.",
+        "suggestedCompanions": []
+      }
+    ]
+  }
+}

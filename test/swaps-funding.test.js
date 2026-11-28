@@ -60,7 +60,7 @@ test('loads optional Paybis help on the homepage without making it a direct-paym
   const homepage = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
   const checkoutUpgrade = readFileSync(join(__dirname, '..', 'customer-checkout-upgrade.js'), 'utf8');
   const fundingVersion = 'lib/paybis-funding.js?v=20260825-paybis-match-1';
-  const checkoutVersion = 'direct-wallet-checkout.js?v=20261109-email-offer';
+  const checkoutVersion = 'direct-wallet-checkout.js?v=20261128-catalog-retirement';
 
   assert.match(homepage, /data-nxt-paybis-funding="1"/);
   assert.match(homepage, /data-nxt-direct-wallet="1"/);

@@ -11,7 +11,7 @@ const source = fs.readFileSync(file, 'utf8');
 const accessFile = path.join(__dirname, '../lib/research-access.js');
 const accessSource = fs.readFileSync(accessFile, 'utf8');
 const native = createRequire(file);
-const { customerDigest } = native('./direct-payment');
+const { customerDigest, assertAvailableProducts, normalizeOrder } = native('./direct-payment');
 const { escapeHtml } = native('./email');
 
 const id = 'NXT-TESTORDER-ABC123';
@@ -20,7 +20,7 @@ const approvalCode = 'a'.repeat(64);
 const buyer = { name: 'Example Lab Buyer', email: 'buyer@lab.example', phone: '5555550100',
   address: '100 Laboratory Street', city: 'Miami', state: 'FL', zip: '33101' };
 const order = { mode: 'shipping', totalCents: 10200, itemDigest: 'server-catalog-digest',
-  normalizedItems: [{ quantity: 1, name: 'Example reference material', label: '1 vial' }], shippingCents: 1200 };
+  normalizedItems: [{ productId: 'bpc157-10', quantity: 1, name: 'Example reference material', label: '1 vial' }], shippingCents: 1200 };
 const prepareBody = { items: [{ key: 'example::0', qty: 1 }], fulfillment: 'shipping', customer: buyer,
   confirmedTotalCents: 10200, researchApprovalCode: approvalCode,
   researchConsent: { attestation: true, policyVersion: 'test-research-consent' } };
@@ -38,7 +38,7 @@ function transactionXml({ state = 'Pending', providerId = 'GMS-TEST-001', mercha
     '<transaction_type>ACH</transaction_type><state_reason>' + reason + '</state_reason></OneTimeTransaction>';
 }
 
-function fixture() {
+function fixture({ normalize = () => ({ ...order }) } = {}) {
   const cache = new Map(), sorted = new Map(), commands = [], requests = [], emails = [];
   const state = { ledger: true, ping: 'PONG', originationState: 'Pending', pollState: 'Pending',
     providerId: 'GMS-TEST-001', overrideReference: null, overrideAmount: null, failOrigination: null,
@@ -103,7 +103,7 @@ function fixture() {
   cache.set(access.PREFIX + 'code:' + access.hash(approvalCode), reference);
   cache.set(access.key(reference), JSON.stringify(approved));
   const deps = { './payment-ledger': ledger, './research-access': access,
-    './direct-payment': { normalizeOrder: () => ({ ...order }), cleanCustomer: () => ({ ...buyer }) },
+    './direct-payment': { normalizeOrder: normalize, cleanCustomer: () => ({ ...buyer }), assertAvailableProducts },
     './crypto-checkout-access': { POLICY_VERSION: 'test-research-consent' },
     './email-offer': { priceForEmail: async value => value },
     './email': { escapeHtml, sendEmail: async message => {
@@ -162,6 +162,32 @@ test('GMS fails closed without the production secrets, active switches, TLS, and
   f.state.ledger = false; assert.equal(await f.ach.available(), false); f.state.ledger = true;
   f.state.ping = 'not-ready'; assert.equal(await f.ach.available(), false);
   assert.equal(f.requests.length, 0);
+});
+
+test('a retired new cart returns HTTP400 before approval lookup, order writes, or provider calls', async () => {
+  const apiFile = path.join(__dirname, '../api/gms-ach.js');
+  const apiSource = fs.readFileSync(apiFile, 'utf8');
+  const apiRequire = createRequire(apiFile);
+  for (const productId of ['semaglutide', 'tirzepatide', 'retatrutide-10', 'retatrutide-20']) {
+    const f = fixture({ normalize: normalizeOrder });
+    const mod = { exports: {} };
+    new Function('module', 'require', apiSource)(mod,
+      name => name === '../lib/gms-ach' ? f.ach : apiRequire(name));
+    const res = { statusCode: 0, body: null,
+      setHeader() {}, status(value) { this.statusCode = value; return this; },
+      end(value) { this.body = JSON.parse(value); return this; } };
+    await mod.exports({ method: 'POST', headers: { ...request.headers,
+      origin: 'https://www.nxtlvl-research.com', 'content-type': 'application/json' },
+      body: { ...prepareBody, action: 'prepare', items: [{ key: `${productId}::0`, qty: 1 }] } }, res);
+    assert.equal(res.statusCode, 400, productId);
+    assert.match(res.body.error, /invalid product/);
+    assert.doesNotMatch(res.body.error, /uncertain/i);
+    assert.equal(f.commands.some(([operation, key]) => operation === 'GET' && key.startsWith(f.access.PREFIX)), false);
+    assert.equal(f.commands.some(([operation]) => ['SET', 'EVAL'].includes(operation)), false);
+    assert.equal(f.cache.has(f.ach.key('order:' + id)), false);
+    assert.equal(f.requests.length, 0);
+    assert.equal(f.emails.length, 0);
+  }
 });
 
 test('submission requires approval for this exact order and the authorization version actually displayed', async () => {
@@ -265,6 +291,35 @@ test('simultaneous and repeated submit requests originate at most one bank debit
   assert.equal((await f.ach.submit(f.submission(receipt), request)).status, 'pending');
   assert.equal(f.requests.filter(r => r.endpoint === 'InstantResponseACH').length, 1);
   assert.equal(f.cache.get(f.ach.key('attempt:' + id)), f.saved().merchantReference);
+});
+
+test('a previously prepared authorization cannot originate a debit for a retired product', async () => {
+  for (const productId of ['semaglutide', 'tirzepatide', 'retatrutide-10', 'retatrutide-20']) {
+    const f = fixture(), receipt = await f.ach.prepare(prepareBody);
+    f.setSaved({ ...f.saved(), items: [{ ...order.normalizedItems[0], productId }] });
+    await assert.rejects(f.ach.submit(f.submission(receipt), request), error =>
+      error.httpStatus === 409 && /no longer available/.test(error.message));
+    assert.equal(f.requests.length, 0); assert.equal(f.emails.length, 0);
+    assert.equal(f.cache.has(f.ach.key('attempt:' + id)), false);
+    assert.equal((await f.ach.receiptStatus(receipt)).status, 'awaiting_authorization');
+
+    // An existing durable attempt remains readable; retirement must never cause a new submission.
+    f.cache.set(f.ach.key('attempt:' + id), f.saved().merchantReference);
+    assert.equal((await f.ach.submit(f.submission(receipt), request)).status, 'awaiting_authorization');
+    assert.equal(f.requests.length, 0);
+  }
+});
+
+test('retired items do not block receipts or reconciliation of a payment already submitted', async () => {
+  const f = fixture(), receipt = await f.ach.prepare(prepareBody);
+  await f.ach.submit(f.submission(receipt), request);
+  f.setSaved({ ...f.saved(), items: [{ ...order.normalizedItems[0], productId: 'semaglutide' }] });
+  assert.equal((await f.ach.submit(f.submission(receipt), request)).status, 'pending');
+  assert.equal((await f.ach.receiptStatus(receipt)).status, 'pending');
+  f.state.pollState = 'Approved';
+  assert.equal((await f.ach.reconcileOrder(id, true)).status, 'approved');
+  assert.equal((await f.ach.receiptStatus(receipt)).status, 'approved');
+  assert.equal(f.requests.filter(r => r.endpoint === 'InstantResponseACH').length, 1);
 });
 
 test('an ambiguous timeout enters review and can never be automatically resubmitted', async () => {
