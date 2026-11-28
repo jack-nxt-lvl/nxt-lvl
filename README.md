@@ -206,33 +206,91 @@ payment verification, research eligibility and quote recovery remain in place.
 
 Material-specific notes, original literature links, comparison questions and the explicit sample-report mapping are maintained in `scripts/research-content.cjs`. Literature is context, not evidence for a stock lot. Keep report links restricted to the correct labeled presentation and disclose BTLabs verification. Update source-check dates only after reviewing the relevant sources. Regenerate with `node scripts/build-catalog-pages.cjs`; the material-reference tests check catalog coverage, citations, unique sections and report assignment.
 
-## Plaid ACH checkout
+## GMS ACH checkout
 
-Use Plaid Transfer as the originator for one-time U.S. bank debits. Disclose the storefront and research catalog in the Transfer application. Complete the production onboarding and confirm the approved debit limits before enabling checkout.
+New bank payments use Gulf Management Systems (GMS). The server implementation
+adapts the merchant-supplied `GMS_Plugin_Wordpress 2.0.5.zip` for this custom Vercel
+site; WordPress and WooCommerce are not required. The authoritative source for
+request fields and status mapping is the supplied plugin's `includes/class.php`.
+The vendor ZIP is not published or executed by the site.
 
-1. Create a Plaid Link customization with Account Select set to Single select. Set its name in `PLAID_LINK_CUSTOMIZATION`. Set up the merchant funding account in Plaid. Use `PLAID_FUNDING_ACCOUNT_ID` for a specific funding account if needed.
-2. Set the Transfer events webhook URL in the Plaid Transfer Dashboard to `https://www.nxtlvl-research.com/api/plaid-ach`. For sandbox, use the corresponding preview URL and set `PLAID_SANDBOX_SITE_URL` to that same preview origin. Configure the hosted Link completion destination if your dashboard requires an allowlist.
-3. Store `PLAID_CLIENT_ID`, `PLAID_SECRET`, and `PLAID_ENV` in Vercel for the matching environment. Previews use sandbox only, production uses production only. Keep the order ledger and Resend configured. Set `RESEARCH_COMMERCE_ENABLED=true` for the existing reviewed-order workflow and `PLAID_ACH_ENABLED=true` when ready. Redeploy after environment changes.
-4. In a sandbox preview, submit a research review, approve it through the existing private operator workflow and return to the exact cart using the approval code. Test personal (WEB) and business (CCD) selections with the corresponding account holder. Complete a sandbox bank payment. Use Plaid Sandbox Transfer simulation and fire a transfer webhook for posted, settled, funds available and returned states. Confirm totals, notifications and duplicate delivery handling.
-5. Customers authorize an exact amount in Plaid. The return screen looks up the intent and transfer server-side. Pending, posted and settled orders remain on hold. A funds-available notification prompts fulfillment review, and a later return prompts a hold. If delivery fails, replay the Transfer events notification in Plaid. Keep the webhook credentials and ledger available for returns even if new bank checkouts are disabled. Confirm test receipts and webhook delivery before enabling production.
+### Production configuration
 
-### Production verification still required
+Keep `GMS_API_ID`, `GMS_ID`, and `GMS_API_KEY` as production-only sensitive Vercel
+variables. The existing private Redis REST ledger, `CRYPTO_QUOTE_SECRET` (at least
+32 characters), and Resend are also required. Configure a random production
+`CRON_SECRET` of at least 32 characters. No credential belongs in this public
+repository, client JavaScript, URLs or logs.
 
-The deployed feature is inactive until its account and server prerequisites are
-configured. A Mercury account's Plaid connection does not establish a Plaid
-Transfer contract, approved processing limits, or the intended funding account.
-Confirm that the selected/default Plaid funding account is the intended account.
-Store API secrets directly in Vercel; never commit them or send them in chat.
+`GMS_ACH_ENABLED=true` enables the GMS option when the other prerequisites are
+healthy. `RESEARCH_COMMERCE_ENABLED=true` opens the existing independently reviewed
+order workflow. Each ACH order still needs its own active private approval code,
+matching buyer, materials, quantities, total and fulfillment; an attestation is
+not approval. The research review is rechecked immediately before submission.
+The private operator workflow remains `scripts/research-review.cjs`; do not create
+an approval without its independent evidence. Stripe and Plaid remain separately
+gated. Existing crypto checkout is unchanged. Changing Vercel variables requires
+redeployment.
 
-Reconciliation currently runs inside the signed webhook handler and sends order
-notifications before responding. Plaid expects a response within 10 seconds and
-retries failed delivery for up to 24 hours. Before enabling unattended production
-processing, test realistic webhook latency and bursts in sandbox, and establish
-a reliable catch-up process for missed events. There is no independent scheduled
-reconciliation worker in this version. Do not interpret passing mocked tests as
-verification of external authorization, webhook delivery, or settlement.
+### Payment and recovery behavior
 
-Official setup and operating requirements:
-[Transfer application](https://plaid.com/docs/transfer/application/),
-[Transfer UI](https://plaid.com/docs/transfer/using-transfer-ui/), and
-[webhook delivery](https://plaid.com/docs/api/webhooks/).
+- `/api/gms-ach` accepts `prepare`, `submit`, and receipt-authenticated `status`
+  requests. The server calculates the price from the trusted catalog and existing
+  email discount, and binds it to the approved order. Preparation expires after
+  30 minutes; an expired order requires a new review before payment.
+- The customer enters checking/savings details and a billing address, then accepts
+  the versioned authorization for the exact USD total. The checkbox is unchecked
+  initially. Bank credentials pass to GMS over verified TLS through the server.
+  Full routing/account numbers are not saved in the ledger or browser storage.
+- Before contacting GMS, a Redis Lua transaction durably records the authorization
+  and a permanent one-attempt claim. Only that claimant may originate the debit.
+  `InstantResponseACH` uses a unique numeric merchant reference. Request timeouts,
+  ambiguous responses, restarts and duplicate requests never trigger another debit.
+- The vendor's initial `Pending` response is shown as pending. It is not a paid or
+  settled order. `InstantTransactionResponseByID` checks the provider transaction
+  ID; each response must match the merchant reference, provider ID and amount.
+  Unknown states, identity mismatches and unexpected state regressions require
+  manual review. A later apparently successful response cannot erase that hold.
+- Customers can reopen **Check bank payment** in the same browser tab. Only the
+  order ID and private receipt token are stored there. A copy of the accepted
+  authorization, with masked account details, is shown on the receipt and sent
+  by email. Buyer and merchant deliveries are tracked separately and retried
+  independently; email failure never causes another debit.
+- A protected Vercel cron runs `/api/gms-ach-reconcile` every five minutes on the
+  current Pro plan and drains due work in bounded batches. Pending payments are
+  normally due hourly, approved payments daily, and review/email failures every
+  15 minutes. Customer status requests also refresh eligible records. Check cron
+  responses for failures or a persistent backlog; the schedule alone does not
+  guarantee provider availability.
+
+### Operations and verification limits
+
+Approval reported by GMS is not a guarantee of irreversible settlement. Fulfillment
+remains a manual eligibility and payment review. The plugin supplies no webhook,
+sandbox, or comprehensive later-return contract. Continue checking GMS reporting
+for ACH returns/reversals and handling them with the processor. Do not automatically
+fulfill or refund on an initial response. A lost origination response may have no
+provider ID; use its saved merchant reference to locate the transaction in GMS
+reporting before taking any further payment action. A timeout is not permission
+to submit a replacement debit.
+
+Authorization/order records expire three years after their last update. Permanent
+attempt/reference markers prevent a previously attempted order from being reused.
+The automated monitor continues for up to two years plus 95 days after submission;
+that polling period is a conservative operating choice, not proof that this GMS
+endpoint reports every late return. Protect the private ledger, limit operator
+access, and retain required records under the merchant's actual obligations.
+
+`npm test` includes mocked protocol, approval, duplicate submission, timeout, ledger
+failure, mail recovery, status, API and browser-form tests. Mocked tests do not
+originate funds or establish real bank settlement. The merchant-supplied package
+points at production, so never use invented or third-party bank details for a
+live test. Any first real payment must be explicitly authorized by its account
+holder and reconciled against GMS reporting.
+
+### Legacy Plaid receipts
+
+The old Plaid module and return handler remain only for recovery of any prior
+payments. New checkout loads `gms-checkout.js` and never starts Plaid. Keep legacy
+reconciliation available if a prior transfer exists, but do not configure or
+enable new Plaid payments for this GMS setup.

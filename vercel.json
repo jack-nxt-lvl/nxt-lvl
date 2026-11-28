@@ -21,8 +21,17 @@
     },
     "api/plaid-ach.js": {
       "maxDuration": 60
+    },
+    "api/gms-ach.js": {
+      "maxDuration": 60
+    },
+    "api/gms-ach-reconcile.js": {
+      "maxDuration": 60
     }
   },
+  "crons": [
+    { "path": "/api/gms-ach-reconcile", "schedule": "*/5 * * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

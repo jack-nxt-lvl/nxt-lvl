@@ -109,7 +109,11 @@
   }
 
   function loadBankCheckout(){
-    return loadCheckoutDependency({src:'/plaid-checkout.js?v=20261120-recovery',selector:'script[data-nxt-ach]',marker:'data-nxt-ach',ready:()=>Boolean(window.NxtPlaidCheckout),label:'Bank checkout'});
+    return loadCheckoutDependency({src:'/gms-checkout.js?v=20261128-gms',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
+  }
+
+  function loadPreviousBankCheckout(){
+    return loadCheckoutDependency({src:'/plaid-checkout.js?v=20261120-recovery',selector:'script[data-nxt-ach]',marker:'data-nxt-ach',ready:()=>Boolean(window.NxtPlaidCheckout),label:'Previous bank payment'});
   }
 
   function loadCardLinkConfig(){
@@ -117,7 +121,7 @@
       const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
       cardLinkConfigPromise=fetch('/api/card-payment-link-config',{headers:{Accept:'application/json'},signal:controller.signal})
         .then(response=>response.ok?response.json():Promise.reject(new Error('Unavailable')))
-        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
+        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true&&data.achProvider==='gms',achProvider:data.achProvider,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
         .catch(()=>({cryptoAvailable:false,available:false,email:false,sms:false,both:false}))
         .finally(()=>clearTimeout(timeout));
     }
@@ -200,9 +204,9 @@
         <div class="nxt-address-fields"><div class="nxt-field-grid" style="margin-top:8px"><input id="nxtAddress" class="wide" autocomplete="street-address" placeholder="Street address *"><input id="nxtUnit" autocomplete="address-line2" placeholder="Apt / Unit"><input id="nxtCity" autocomplete="address-level2" placeholder="City *"><input id="nxtState" autocomplete="address-level1" autocapitalize="characters" maxlength="2" placeholder="U.S. state code (FL, NY…) *"><input id="nxtZip" autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="U.S. ZIP code *"></div></div>
         <div class="nxt-coupon"><label for="nxtPromo">Discount code</label><div class="coupon-controls"><input id="nxtPromo" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Code from your email"><button type="button" id="nxtPromoApply">Apply</button></div><p class="coupon-status" role="status"></p></div>
         <div class="nxt-order-summary"><div class="nxt-summary-row"><span>Subtotal</span><span>$${base.toFixed(2)}</span></div><div class="nxt-summary-row"><span>Email discount (10%)</span><span id="nxtSavings"></span></div><div class="nxt-summary-row"><span id="nxtShippingLabel">Shipping</span><span id="nxtShipping">$${feeFor(fulfillment).toFixed(2)}</span></div><div class="nxt-summary-row total"><span>Total</span><span id="nxtTotal">$${(base+feeFor(fulfillment)).toFixed(2)}</span></div><div class="nxt-no-tax">Amounts are in USD. Confirm fulfillment and any applicable tax with support before payment. This checkout does not calculate sales tax.</div></div>
-        ${cardConfig.achAvailable ? `<div class="nxt-payment-choice"><label for="nxtPaymentMethod"><strong>Payment method</strong></label><select id="nxtPaymentMethod">${cardConfig.cryptoAvailable ? '<option value="crypto">Crypto wallet</option>' : ''}<option value="ach">U.S. bank account (ACH) · Plaid</option></select></div>
-        <div class="nxt-payment-choice" id="nxtBankFields" hidden><p>Authorize the exact order total securely through Plaid.</p><label for="nxtBankReview">Research order review</label><select id="nxtBankReview"><option value="code">I have an approval code</option><option value="apply">Request a review for this order</option></select>
-        <div id="nxtBankApproved"><label for="nxtBankCode">Private approval code</label><input id="nxtBankCode" type="password" autocomplete="off" maxlength="64"><label for="nxtBankClass">Account to debit</label><select id="nxtBankClass"><option value="ccd">Business account in the approved organization’s name</option><option value="web">Personal account in the purchaser’s name</option></select></div>
+        ${cardConfig.achAvailable ? `<div class="nxt-payment-choice"><label for="nxtPaymentMethod"><strong>Payment method</strong></label><select id="nxtPaymentMethod">${cardConfig.cryptoAvailable ? '<option value="crypto">Crypto wallet</option>' : ''}<option value="ach">U.S. bank account (ACH) · GMS</option></select></div>
+        <div class="nxt-payment-choice" id="nxtBankFields" hidden><p>Review and authorize a one-time bank payment for the exact order total through Gulf Management Systems (GMS).</p><label for="nxtBankReview">Research order review</label><select id="nxtBankReview"><option value="code">I have an approval code</option><option value="apply">Request a review for this order</option></select>
+        <div id="nxtBankApproved"><label for="nxtBankCode">Private approval code</label><input id="nxtBankCode" type="password" autocomplete="off" maxlength="64"></div>
         <div id="nxtBankApplication" hidden><label for="nxtBankOrg">Organization legal name</label><input id="nxtBankOrg" maxlength="160"><label for="nxtBankRole">Purchaser role</label><input id="nxtBankRole" maxlength="120"><label for="nxtBankWebsite">Organization website</label><input id="nxtBankWebsite" type="url" placeholder="https://" maxlength="240"><label for="nxtBankPurpose">Intended laboratory use (at least 30 characters)</label><textarea id="nxtBankPurpose" maxlength="1200"></textarea></div></div>` : ''}
         <div class="nxt-payment-choice" id="nxtWalletFields"><label for="nxtPaymentAsset"><strong>Pay directly to our wallet</strong></label><select id="nxtPaymentAsset" aria-describedby="nxtAssetNote"><option value="USDT">USDT · Ethereum (ERC-20)</option><option value="BTC">Bitcoin · Bitcoin Mainnet</option><option value="ETH">Ethereum · Ethereum Mainnet</option></select><p id="nxtAssetNote" class="nxt-checkout-intro">Next: your exact amount, receiving address and QR code. Your wallet asks you to confirm before sending.</p></div>
         <div class="nxt-checkout-intro nxt-final-sale"><strong>All sales final once an order is placed.</strong> No change-of-mind cancellations, returns, exchanges or refunds. Applicable legal rights remain. <a href="/ordering-policy.html#refunds" target="_blank" rel="noopener">Read the final-sale policy and required exceptions</a>.</div>
@@ -258,7 +262,7 @@
           const apply=overlay.querySelector('#nxtBankReview').value==='apply';
           overlay.querySelector('#nxtBankApproved').hidden=apply;
           overlay.querySelector('#nxtBankApplication').hidden=!apply;
-          continueButton.textContent=bank ? (apply?'Submit review request':'Continue to Plaid') : 'Pay now with '+paymentAsset+' →';
+          continueButton.textContent=bank ? (apply?'Submit review request':'Continue to bank payment') : 'Pay now with '+paymentAsset+' →';
         } else continueButton.textContent='Pay now with '+paymentAsset+' →';
       };
       const promo=overlay.querySelector('#nxtPromo');
@@ -326,7 +330,7 @@
         }
         const shipping=feeFor(fulfillment);
         writeCheckoutDraft({fulfillment,paymentAsset,customer});
-        overlay.remove();resolve({achReview,researchApprovalCode,accountClass:val('#nxtBankClass'),fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
+        overlay.remove();resolve({achReview,researchApprovalCode,fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
       };
       const previousFocus=document.activeElement;
       overlay.querySelectorAll('.nxt-field-grid > input').forEach(input=>{const label=document.createElement('label');label.className=input.classList.contains('wide')?'wide':'';label.textContent=input.placeholder;input.before(label);label.appendChild(input);});
@@ -360,7 +364,7 @@
     catch(err){alert(err.message||'Unable to open checkout. Please try again.');return;}
     if(!details)return;
     if(details.paymentMethod==='ach'){
-      try {await loadBankCheckout();await window.NxtPlaidCheckout.start(details,compactCart());}
+      try {await loadBankCheckout();await window.NxtGmsCheckout.start(details,compactCart());}
       catch(error){showCardLinkError(error.message || 'Unable to open bank checkout.');}
       return;
     }
@@ -393,16 +397,23 @@
   if(reviewUrl.searchParams.get('ach_return')==='1'){
     reviewUrl.searchParams.delete('ach_return');
     window.history.replaceState(null,'',reviewUrl.pathname+reviewUrl.search+reviewUrl.hash);
-    loadBankCheckout().then(()=>window.NxtPlaidCheckout.showStatus()).catch(()=>alert('Contact support with your bank payment order number.'));
+    loadPreviousBankCheckout().then(()=>window.NxtPlaidCheckout.showStatus()).catch(()=>alert('Contact support with your bank payment order number.'));
   } else {
     // Recover existing payments independently of the new-payment feature gate.
     try{
       const saved=JSON.parse(sessionStorage.getItem('nxtPlaidOrderV1'));
       if(saved && /^NXT-[A-Z0-9]+-[A-F0-9]{6}$/.test(saved.orderId || '') && typeof saved.receipt==='string' && /^[a-f0-9]{64}$/.test(saved.receipt)){
-        loadBankCheckout().catch(()=>{});
+        loadPreviousBankCheckout().catch(()=>{});
       }
     }catch(_){}
   }
+  // A saved GMS receipt remains recoverable when new bank payments are disabled.
+  try{
+    const saved=JSON.parse(sessionStorage.getItem('nxtGmsOrderV1'));
+    if(saved && /^NXT-[A-Z0-9]+-[A-F0-9]{6}$/.test(saved.orderId || '') && typeof saved.receipt==='string' && /^[a-f0-9]{64}$/.test(saved.receipt)){
+      loadBankCheckout().catch(()=>{});
+    }
+  }catch(_){}
   if(reviewUrl.searchParams.get('cart')==='review'){
     reviewUrl.searchParams.delete('cart');
     window.history.replaceState(null,'',reviewUrl.pathname+reviewUrl.search+reviewUrl.hash);
