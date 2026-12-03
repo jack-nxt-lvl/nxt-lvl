@@ -12,7 +12,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .nxt-gms-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.nxt-gms-fields>.wide{grid-column:1/-1}.nxt-gms-fields label{min-width:0}.nxt-gms-fields input,.nxt-gms-fields select{display:block;margin-top:5px;box-sizing:border-box}.nxt-gms-total{font-size:24px;font-weight:800;color:#e7dcff;margin:16px 0}.nxt-gms-order{font-size:13px;color:#c4b5fd;overflow-wrap:anywhere}.nxt-gms-authorization{white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.6;padding:15px;border:1px solid #65517c;border-radius:12px;background:#17131f}.nxt-checkout-card .nxt-gms-consent{display:flex;align-items:flex-start;gap:12px;margin:18px 0;font-size:14px}.nxt-checkout-card .nxt-gms-consent input{width:20px;min-width:20px;height:20px;min-height:20px;flex-shrink:0;margin-top:3px;padding:0}.nxt-gms-help{font-size:12px;line-height:1.6;color:#b8b2c4}.nxt-gms-status{font-size:14px;line-height:1.6;color:#d8d1e4}.nxt-gms-reference{font-size:12px;overflow-wrap:anywhere}.nxt-gms-support{display:inline-block;margin-top:12px;font-size:14px}.nxt-gms-form h3{font-size:17px;margin:22px 0 8px}.nxt-gms-form [aria-invalid=true]{border-color:#fca5a5}.nxt-gms-form .nxt-checkout-error{font-size:14px;line-height:1.5}.nxt-gms-form [hidden]{display:none!important}body:has(#nxtBankPaymentRecovery) .nxt-gms-recovery{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px)}
+    .nxt-gms-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.nxt-gms-fields>.wide{grid-column:1/-1}.nxt-gms-fields label{min-width:0}.nxt-gms-fields input,.nxt-gms-fields select{display:block;margin-top:5px;box-sizing:border-box}.nxt-gms-total{font-size:24px;font-weight:800;color:#e7dcff;margin:16px 0}.nxt-gms-order{font-size:13px;color:#c4b5fd;overflow-wrap:anywhere}.nxt-gms-authorization{white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.6;padding:15px;border:1px solid #65517c;border-radius:12px;background:#17131f}.nxt-checkout-card .nxt-gms-consent{display:flex;align-items:flex-start;gap:12px;margin:18px 0;font-size:14px}.nxt-checkout-card .nxt-gms-consent input{width:20px;min-width:20px;height:20px;min-height:20px;flex-shrink:0;margin-top:3px;padding:0}.nxt-gms-help{font-size:12px;line-height:1.6;color:#b8b2c4}.nxt-gms-status{font-size:14px;line-height:1.6;color:#d8d1e4}.nxt-gms-reference{font-size:12px;overflow-wrap:anywhere}.nxt-gms-support{display:inline-block;margin-top:12px;font-size:14px}.nxt-gms-billing{margin:12px 0 20px;border:1px solid #494053;border-radius:12px;padding:2px 12px}.nxt-gms-billing summary{cursor:pointer;padding:12px 0;min-height:44px;line-height:1.4;font-size:13px;font-weight:700;color:#eee}.nxt-gms-billing[open] summary{border-bottom:1px solid #494053;margin-bottom:10px}.nxt-gms-billing .nxt-gms-fields{margin:10px 0}.nxt-gms-form h3{font-size:17px;margin:22px 0 8px}.nxt-gms-form [aria-invalid=true]{border-color:#fca5a5}.nxt-gms-form .nxt-checkout-error{font-size:14px;line-height:1.5}.nxt-gms-form [hidden]{display:none!important}body:has(#nxtBankPaymentRecovery) .nxt-gms-recovery{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px)}
     @media(max-width:620px){.nxt-gms-fields{grid-template-columns:1fr}.nxt-gms-fields input,.nxt-gms-fields select{font-size:16px}.nxt-gms-authorization,.nxt-gms-help{font-size:14px}}
   `;
   document.head.appendChild(style);
@@ -248,7 +248,7 @@
   function bankForm(prepared, details, receipt) {
     return new Promise(resolve => {
       let submitted = false;
-      const view = dialog('Authorize your bank payment', 'Review the account details and authorization before submitting this one-time ACH debit through Gulf Management Systems (GMS).');
+      const view = dialog('Secure ACH payment', 'Enter your bank details, then authorize the exact amount below. No debit is submitted until you select Authorize & pay.');
       const order = element('p', 'nxt-gms-order', 'Order ' + receipt.orderId);
       const total = element('p', 'nxt-gms-total', dollars(prepared.totalCents));
       const form = element('form', 'nxt-gms-form');
@@ -304,6 +304,11 @@
       fields.state.autocapitalize = 'characters';
       field(billingFields, 'zip', 'Billing ZIP code', {maxLength:10, inputMode:'numeric', value:customer.zip, autocomplete:'billing postal-code'});
 
+      const billingSection = element('details', 'nxt-gms-billing');
+      const billingSummary = element('summary', '', 'Billing address · Same as shipping (edit if different)');
+      billingSection.append(billingSummary,
+        element('p', 'nxt-gms-help', 'The billing address should match your bank’s records. Your shipping address is prefilled.'),
+        billingFields);
       const authorization = element('div', 'nxt-gms-authorization', prepared.authorization.text);
       authorization.id = form.id + '-authorization';
       const consentLabel = element('label', 'nxt-gms-consent');
@@ -320,9 +325,8 @@
       error.setAttribute('role', 'alert');
       error.hidden = true;
       form.append(
-        bankFields, element('h3', '', 'Billing details'),
-        element('p', 'nxt-gms-help', 'Use the address associated with this bank account. Billing details are required for every order, including pickup.'),
-        billingFields, element('h3', '', 'Your ACH authorization'), authorization, consentLabel, error
+        bankFields, billingSection,
+        element('h3', '', 'Your one-time ACH authorization'), authorization, consentLabel, error
       );
       view.body.append(order, total, form);
       const submit = element('button', 'nxt-checkout-continue', 'Authorize & pay ' + dollars(prepared.totalCents));
@@ -342,6 +346,7 @@
         error.hidden = false;
         error.classList.add('show');
         input.setAttribute('aria-invalid', 'true');
+        if ([fields.address,fields.city,fields.state,fields.zip].includes(input)) billingSection.open = true;
         const descriptions = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
         descriptions.add(error.id);
         input.setAttribute('aria-describedby', [...descriptions].join(' '));

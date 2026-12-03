@@ -163,7 +163,7 @@ async function set(overlay, id, value, event = 'input') {
 }
 async function fill(overlay, {application = false, consent = true} = {}) {
   for (const [key, id] of Object.entries(customerFields)) await set(overlay, id, customer[key]);
-  if (application) await set(overlay, 'nxtPaymentMethod', 'ach', 'change');
+  if (application) await overlay.querySelector('[data-payment="ach"]').click();
   overlay.querySelector('#nxtResearchAttestation').checked = consent;
 }
 async function cancel({overlay, completion}) { await overlay.querySelector('.nxt-checkout-cancel').click(); await completion; }
@@ -198,7 +198,7 @@ test('a data-free checkout-start event fires before asynchronous setup, once per
 
 test('reopening preserves ordinary ACH details without retaining consents or sensitive account data', async () => {
   const f = fixture(), current = await open(f);
-  assert.equal(current.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
+  assert.equal(current.overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
   assert.equal(current.overlay.querySelector('#nxtBankOrg'), null);
   assert.equal(current.overlay.querySelector('#nxtBankRole'), null);
   assert.equal(current.overlay.querySelector('#nxtBankWebsite'), null);
@@ -215,7 +215,7 @@ test('reopening preserves ordinary ACH details without retaining consents or sen
   }
   await cancel(current);
   const reopened = await open(f);
-  assert.equal(reopened.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
+  assert.equal(reopened.overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
   assert.equal(reopened.overlay.querySelector('#nxtWalletFields').hidden, true);
   assert.equal(reopened.overlay.querySelector('#nxtResearchAttestation').checked, false);
   await cancel(reopened);
@@ -229,9 +229,40 @@ test('saved payment method restores only while that method is available', async 
   assert.equal(JSON.parse(f.store.get(draftKey)).paymentMethod, 'crypto');
   assert.equal(JSON.parse(f.store.get(draftKey)).research, undefined);
   const ach = fixture({draft:{paymentMethod:'crypto'},config:{cryptoAvailable:false}}), next = await open(ach);
-  assert.equal(next.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
+  assert.equal(next.overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
   assert.equal(next.overlay.querySelector('#nxtWalletFields').hidden, true);
   await cancel(next);
+});
+
+test('ACH is displayed first and recommended, crypto is second, and choice is one tap', async () => {
+  const f = fixture(), current = await open(f);
+  const buttons = current.overlay.querySelectorAll('.nxt-payment-method');
+  assert.equal(buttons.length, 2);
+  assert.equal(buttons[0].dataset.payment, 'ach');
+  assert.equal(buttons[1].dataset.payment, 'crypto');
+  assert.match(buttons[0].textContent, /Recommended/);
+  assert.equal(buttons[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(buttons[1].getAttribute('aria-pressed'), 'false');
+  assert.equal(current.overlay.querySelector('#nxtWalletFields').hidden, true);
+  assert.match(current.overlay.querySelector('.nxt-checkout-continue').textContent, /bank details/);
+  await buttons[1].click();
+  assert.equal(buttons[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(current.overlay.querySelector('#nxtWalletFields').hidden, false);
+  assert.match(current.overlay.querySelector('.nxt-checkout-continue').textContent, /crypto payment/);
+  await fill(current.overlay);
+  await Promise.all([current.overlay.querySelector('.nxt-checkout-continue').click(), current.completion]);
+  assert.equal(f.payments.length, 1);
+  assert.equal(f.payments[0].method, 'crypto');
+});
+
+test('only one available payment method is displayed without a dead second option', async () => {
+  const bank = fixture({config:{cryptoAvailable:false}}), b = await open(bank);
+  assert.deepEqual(b.overlay.querySelectorAll('.nxt-payment-method').map(el=>el.dataset.payment), ['ach']);
+  await cancel(b);
+  const crypto = fixture({config:{achAvailable:false}}), c = await open(crypto);
+  assert.deepEqual(c.overlay.querySelectorAll('.nxt-payment-method').map(el=>el.dataset.payment), ['crypto']);
+  assert.equal(c.overlay.querySelector('#nxtWalletFields').hidden,false);
+  await cancel(c);
 });
 
 test('invalid email and missing shipping details block ACH before a bank request', async () => {

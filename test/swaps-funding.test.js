@@ -64,7 +64,7 @@ test('loads optional Paybis help on the homepage without making it a direct-paym
 
   assert.match(homepage, /data-nxt-paybis-funding="1"/);
   assert.match(homepage, /data-nxt-direct-wallet="1"/);
-  assert.match(homepage, /customer-checkout-upgrade\.js\?v=20261203-direct-ach/);
+  assert.match(homepage, /customer-checkout-upgrade\.js\?v=20261203-ach-first/);
   assert.ok(homepage.indexOf(fundingVersion) < homepage.indexOf(checkoutVersion));
   assert.ok(checkoutUpgrade.includes(checkoutVersion));
   assert.doesNotMatch(checkoutUpgrade, /ready:\(\)=>Boolean\(window\.NxtPaybisFunding\)/);
