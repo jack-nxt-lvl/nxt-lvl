@@ -186,7 +186,7 @@
       const draft=readCheckoutDraft();
       let fulfillment=Object.prototype.hasOwnProperty.call(rates.OPTIONS,draft.fulfillment)?draft.fulfillment:'shipping';
       const availableMethods=[...(cardConfig.cryptoAvailable?['crypto']:[]),...(cardConfig.achAvailable?['ach']:[])];
-      let paymentMethod=availableMethods.includes(draft.paymentMethod)?draft.paymentMethod:availableMethods[0];
+      let paymentMethod=availableMethods.includes(draft.paymentMethod)?draft.paymentMethod:(cardConfig.achAvailable?'ach':availableMethods[0]);
       let paymentAsset=['USDT','BTC','ETH'].includes(draft.paymentAsset)?draft.paymentAsset:'USDT';
       let linkChannel=cardConfig.both?'both':cardConfig.email?'email':'sms';
       const base=subtotal();
