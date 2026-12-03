@@ -110,7 +110,7 @@
   }
 
   function loadBankCheckout(){
-    return loadCheckoutDependency({src:'/gms-checkout.js?v=20261128-gms-reviewed-checkout',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
+    return loadCheckoutDependency({src:'/gms-checkout.js?v=20261203-direct-ach',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
   }
 
   function loadPreviousBankCheckout(){
