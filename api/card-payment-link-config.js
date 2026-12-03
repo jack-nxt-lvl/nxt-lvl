@@ -10,6 +10,6 @@ module.exports = async function handler(req, res) {
   res.status(200);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
-  const [cryptoAvailable, achAvailable] = await Promise.all([cryptoAccess.ready(), ach.available()]);
+  const [cryptoAvailable, achAvailable] = await Promise.all([cryptoAccess.ready(), ach.publicAvailable()]);
   return res.end(JSON.stringify({ ...cardLinkCapabilities(), cryptoAvailable, achAvailable, achProvider: 'gms', researchConsentVersion: cryptoAccess.POLICY_VERSION }));
 };

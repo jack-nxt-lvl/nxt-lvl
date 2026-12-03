@@ -104,7 +104,7 @@ function fixture({ normalize = () => ({ ...order }) } = {}) {
   cache.set(access.PREFIX + 'code:' + access.hash(approvalCode), reference);
   cache.set(access.key(reference), JSON.stringify(approved));
   const deps = { './payment-ledger': ledger, './research-access': access,
-    './direct-payment': { normalizeOrder: normalize, cleanCustomer: () => ({ ...buyer }), assertAvailableProducts },
+    './direct-payment': { normalizeOrder: normalize, cleanCustomer: () => ({ ...buyer }), assertAvailableProducts, randomOrderId: () => id },
     './crypto-checkout-access': { POLICY_VERSION: 'test-research-consent' },
     './email-offer': { priceForEmail: async value => value },
     './email': { escapeHtml, sendEmail: async message => {
@@ -567,4 +567,43 @@ test('private ledger readiness checks the payment claim and duplicate guard with
   await assert.rejects(f.ach.verifyLedger(), /ledger outage/);
   assert.deepEqual([...f.cache], originalCache); assert.equal(f.sorted.size, 0);
   assert.equal(f.requests.length, 0); assert.equal(f.emails.length, 0);
+});
+
+test('direct ACH preparation works for explicitly enabled materials without purchaser application', async () => {
+  const f = fixture();
+  f.env.GMS_DIRECT_CHECKOUT_ENABLED = 'true';
+  f.env.GMS_DIRECT_PRODUCT_IDS = 'bpc157-10';
+  const direct = { ...prepareBody };
+  delete direct.researchApprovalCode;
+  assert.equal(await f.ach.publicAvailable(), true);
+  const receipt = await f.ach.prepare(direct);
+  assert.equal(receipt.orderId, id);
+  assert.equal(receipt.status, 'awaiting_authorization');
+  assert.equal(f.saved().checkoutMode, 'direct');
+  assert.equal(f.saved().approvalReference, undefined);
+  assert.equal(f.requests.length, 0);
+  assert.match(receipt.authorization.text, /one-time debit entry/);
+  await assert.rejects(f.ach.prepare({ ...direct, confirmedTotalCents: 999 }), /order total changed/);
+  f.env.GMS_DIRECT_PRODUCT_IDS = 'some-other-product';
+  await assert.rejects(f.ach.prepare(direct), error => error.httpStatus === 403);
+  await assert.rejects(f.ach.submit(f.submission(receipt), request), error => error.httpStatus === 403);
+  f.env.GMS_DIRECT_PRODUCT_IDS = 'bpc157-10';
+  const result = await f.ach.submit(f.submission(receipt), request);
+  assert.equal(result.status, 'pending');
+  assert.equal(f.requests.filter(request => request.endpoint === 'InstantResponseACH').length, 1);
+  await f.ach.submit(f.submission(receipt), request);
+  assert.equal(f.requests.filter(request => request.endpoint === 'InstantResponseACH').length, 1);
+});
+
+test('direct ACH is not public without explicit merchant eligibility configuration', async () => {
+  const f = fixture();
+  assert.equal(await f.ach.publicAvailable(), false);
+  f.env.GMS_DIRECT_CHECKOUT_ENABLED = 'true';
+  assert.equal(await f.ach.publicAvailable(), false);
+  f.env.GMS_DIRECT_PRODUCT_IDS = 'bpc157-10';
+  assert.equal(await f.ach.publicAvailable(), true);
+  const direct = { ...prepareBody };
+  delete direct.researchApprovalCode;
+  delete f.env.GMS_DIRECT_CHECKOUT_ENABLED;
+  await assert.rejects(f.ach.prepare(direct), /unavailable/);
 });

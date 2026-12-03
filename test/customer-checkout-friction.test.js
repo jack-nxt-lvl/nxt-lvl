@@ -6,18 +6,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const rates = require('../fulfillment-rates');
-const { normalizeApplication } = require('../lib/research-access');
 
 const source = fs.readFileSync(path.join(__dirname, '../customer-checkout-upgrade.js'), 'utf8');
 const draftKey = 'nxtCheckoutDraftV1';
 const flush = () => new Promise(setImmediate);
 const customer = { name:'Example Buyer', email:'buyer@example.com', phone:'5555550100',
   address:'100 Laboratory Street', unit:'Suite 2', city:'Miami', state:'FL', zip:'33137' };
-const research = { organization:'Example Laboratory', role:'Research purchaser', website:'https://lab.example.com',
-  purpose:'Analytical characterization of reference materials in a laboratory.' };
 const customerFields = { name:'nxtName', email:'nxtEmail', phone:'nxtPhone', address:'nxtAddress',
   unit:'nxtUnit', city:'nxtCity', state:'nxtState', zip:'nxtZip' };
-const researchFields = { organization:'nxtBankOrg', role:'nxtBankRole', website:'nxtBankWebsite', purpose:'nxtBankPurpose' };
 
 // A DOM fixture exercises the actual public checkout entry point, form events,
 // and storage/network boundaries without replacing production form helpers.
@@ -165,13 +161,9 @@ async function set(overlay, id, value, event = 'input') {
   const field = overlay.querySelector('#' + id); assert.ok(field, id);
   field.value = value; await field.fire(event); return field;
 }
-async function fill(overlay, {application = false, consent = true, researchValues = research} = {}) {
+async function fill(overlay, {application = false, consent = true} = {}) {
   for (const [key, id] of Object.entries(customerFields)) await set(overlay, id, customer[key]);
-  if (application) {
-    await set(overlay, 'nxtPaymentMethod', 'ach', 'change');
-    await set(overlay, 'nxtReviewTerms', consent ? 'yes' : 'no', 'change');
-    for (const [key, id] of Object.entries(researchFields)) await set(overlay, id, researchValues[key]);
-  }
+  if (application) await set(overlay, 'nxtPaymentMethod', 'ach', 'change');
   overlay.querySelector('#nxtResearchAttestation').checked = consent;
 }
 async function cancel({overlay, completion}) { await overlay.querySelector('.nxt-checkout-cancel').click(); await completion; }
@@ -203,77 +195,76 @@ test('a data-free checkout-start event fires before asynchronous setup, once per
   assert.equal(empty.events.length, 0); assert.equal(empty.calls.length, 0);
 });
 
-test('reopening restores ACH and non-secret application text without approval code or accepted consent', async () => {
-  const privateCode = 'a'.repeat(64), f = fixture(), current = await open(f);
-  await fill(current.overlay, {application:true});
-  assert.equal(current.overlay.querySelector('#nxtBankCode'), null);
+
+test('reopening preserves ordinary ACH details without retaining consents or sensitive account data', async () => {
+  const f = fixture(), current = await open(f);
+  assert.equal(current.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
+  assert.equal(current.overlay.querySelector('#nxtBankOrg'), null);
+  assert.equal(current.overlay.querySelector('#nxtBankRole'), null);
+  assert.equal(current.overlay.querySelector('#nxtBankWebsite'), null);
+  assert.equal(current.overlay.querySelector('#nxtBankPurpose'), null);
+  assert.equal(current.overlay.querySelector('#nxtReviewTerms'), null);
+  await fill(current.overlay);
   await current.overlay.querySelector('#nxtResearchAttestation').fire('input');
   const saved = JSON.parse(f.store.get(draftKey));
-  assert.equal(saved.paymentMethod, 'ach'); assert.deepEqual(saved.research, research);
+  assert.equal(saved.paymentMethod, 'ach');
   assert.deepEqual(saved.customer, customer);
-  assert.deepEqual(Object.keys(saved).sort(), ['customer','fulfillment','paymentAsset','paymentMethod','research']);
+  assert.deepEqual(Object.keys(saved).sort(), ['customer','fulfillment','paymentAsset','paymentMethod']);
   for (const write of f.writes) {
-    assert.ok(!write.value.includes(privateCode));
-    assert.doesNotMatch(write.value, /researchApprovalCode|attestation|authorization|routingNumber|accountNumber/);
+    assert.doesNotMatch(write.value, /researchApprovalCode|attestation|authorization|routingNumber|accountNumber|research/);
   }
   await cancel(current);
   const reopened = await open(f);
   assert.equal(reopened.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
-  assert.equal(reopened.overlay.querySelector('#nxtBankFields').hidden, false);
-  for (const [key, id] of Object.entries(researchFields)) assert.equal(reopened.overlay.querySelector('#' + id).value, research[key]);
-  assert.notEqual(reopened.overlay.querySelector('#nxtReviewTerms').value, 'yes');
+  assert.equal(reopened.overlay.querySelector('#nxtWalletFields').hidden, true);
   assert.equal(reopened.overlay.querySelector('#nxtResearchAttestation').checked, false);
   await cancel(reopened);
 });
 
-test('a saved payment method is restored only while that method remains available', async () => {
-  const f = fixture({draft:{paymentMethod:'ach',research:research},config:{achAvailable:false}});
+test('saved payment method restores only while that method is available', async () => {
+  const f = fixture({draft:{paymentMethod:'ach'},config:{achAvailable:false}});
   const current = await open(f);
   assert.equal(current.overlay.querySelector('#nxtBankFields'), null);
   await cancel(current);
   assert.equal(JSON.parse(f.store.get(draftKey)).paymentMethod, 'crypto');
-  assert.deepEqual(JSON.parse(f.store.get(draftKey)).research, research);
+  assert.equal(JSON.parse(f.store.get(draftKey)).research, undefined);
   const ach = fixture({draft:{paymentMethod:'crypto'},config:{cryptoAvailable:false}}), next = await open(ach);
   assert.equal(next.overlay.querySelector('#nxtPaymentMethod').value, 'ach');
   assert.equal(next.overlay.querySelector('#nxtWalletFields').hidden, true);
   await cancel(next);
 });
 
-test('research field errors match server requirements and stay inline without submitting', async t => {
-  const cases = [
-    ['organization','ab'], ['organization','A'.repeat(161)], ['organization','Lab\u0000name'],
-    ['role','x'], ['role','R'.repeat(121)], ['website','http://lab.example.com'],
-    ['website','https://person:password@lab.example.com'], ['website','https://localhost'],
-    ['website','not-a-url'], ['website','https://lab.example.com/' + 'a'.repeat(240)],
-    ['purpose','Too short'], ['purpose','p'.repeat(1201)], ['purpose',research.purpose + '\nSecond line'],
-  ];
-  for (const [field, value] of cases) await t.test(field + ': ' + value.slice(0,35), async () => {
-    const values = {...research, [field]:value};
-    assert.throws(() => normalizeApplication({research:{...values,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'}}));
-    const f = fixture(), current = await open(f); await fill(current.overlay, {application:true,researchValues:values});
-    await current.overlay.querySelector('.nxt-checkout-continue').click();
-    assert.equal(current.overlay.isConnected, true);
-    assert.equal(f.document.activeElement.id, researchFields[field]);
-    assert.equal(f.document.activeElement.value, value);
-    assert.equal(f.document.activeElement.getAttribute('aria-invalid'), 'true');
-    assert.equal(current.overlay.querySelector('.nxt-checkout-continue').disabled, false);
-    assert.equal(f.payments.length, 0); assert.deepEqual(f.calls.map(call => call.url), ['/api/card-payment-link-config']);
-    await cancel(current);
-  });
+test('invalid email and missing shipping details block ACH before a bank request', async () => {
+  const f = fixture(), current = await open(f);
+  await fill(current.overlay);
+  await set(current.overlay, 'nxtEmail', 'not-an-email');
+  await current.overlay.querySelector('.nxt-checkout-continue').click();
+  assert.equal(f.document.activeElement.id, 'nxtEmail');
+  assert.equal(f.payments.length, 0);
+  await set(current.overlay, 'nxtEmail', customer.email);
+  await set(current.overlay, 'nxtCity', '');
+  await current.overlay.querySelector('.nxt-checkout-continue').click();
+  assert.equal(f.document.activeElement.id, 'nxtCity');
+  assert.equal(f.payments.length, 0);
+  await cancel(current);
 });
 
-test('a valid review request continues once and a No answer blocks submission', async () => {
-  normalizeApplication({research:{...research,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'}});
-  const f = fixture(), current = await open(f); await fill(current.overlay, {application:true});
+test('one research acknowledgment and one continuation take an eligible cart directly to ACH', async () => {
+  const f = fixture(), current = await open(f);
+  await fill(current.overlay, {application:true, consent:false});
   const button = current.overlay.querySelector('.nxt-checkout-continue');
+  await button.click();
+  assert.equal(f.document.activeElement.id, 'nxtResearchAttestation');
+  assert.equal(f.payments.length, 0);
+  current.overlay.querySelector('#nxtResearchAttestation').checked = true;
   await Promise.all([button.onclick(), button.onclick(), current.completion]);
-  assert.equal(f.payments.length, 1); assert.equal(f.payments[0].method, 'ach');
-  assert.deepEqual(JSON.parse(JSON.stringify(f.payments[0].details.achReview)), {...research,authorizedPurchaser:true,researchOnly:true,attestation:true,policyVersion:'2026-10-16'});
+  assert.equal(f.payments.length, 1);
+  assert.equal(f.payments[0].method, 'ach');
+  assert.equal(f.payments[0].details.achReview, undefined);
+  assert.equal(f.payments[0].details.checkoutLink, undefined);
   assert.equal(f.payments[0].details.researchConsent.attestation, true);
-  const second = fixture(), approved = await open(second); await fill(approved.overlay, {application:true, consent:false});
-  await approved.overlay.querySelector('.nxt-checkout-continue').click();
-  assert.equal(second.document.activeElement.id, 'nxtReviewTerms'); assert.equal(second.payments.length, 0);
-  await cancel(approved);
+  assert.equal(f.payments[0].details.customer.email, customer.email);
+  assert.equal(f.calls.filter(call => call.url === '/api/card-payment-link-config').length, 1);
 });
 
 test('Apply and repeated Continue share one coupon check and require a deliberate updated-total continuation', async () => {

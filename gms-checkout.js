@@ -407,19 +407,14 @@
   async function start(details, items) {
     if (starting) return;
     starting = true;
-    const progress = dialog(details.achReview ? 'Submitting research request' : 'Preparing bank payment',
-      details.achReview ? 'Saving your request for independent review. No payment is being taken.' : 'Checking your reviewed order and exact total before requesting bank details.');
+    const progress = dialog('Preparing bank payment', 'Checking the cart and exact total before requesting bank details.');
     progress.closeButton.disabled = true;
     try {
       const common = {items, fulfillment:details.fulfillment, customer:details.customer, promoCode:details.promoCode};
-      if (details.achReview) {
-        const data = await post('/api/research-application', {...common, research:details.achReview});
-        progress.remove();
-        dialog('Research review requested', (typeof data.message === 'string' ? data.message : 'Your request has been submitted for review.') +
-          (typeof data.reference === 'string' ? ' Reference: ' + data.reference + '.' : '') + ' No payment has been taken.');
-        return;
-      }
-      const prepared = await post('/api/gms-ach', {action:'prepare', checkoutLink:details.checkoutLink,
+      const request = details.checkoutLink
+        ? {action:'prepare', checkoutLink:details.checkoutLink}
+        : {action:'prepare', ...common};
+      const prepared = await post('/api/gms-ach', {...request,
         researchConsent:details.researchConsent, confirmedTotalCents:Math.round(details.total * 100)});
       const receipt = validReceipt(prepared);
       if (!receipt || !Number.isSafeInteger(prepared.totalCents) || prepared.totalCents <= 0 || prepared.totalCents !== Math.round(details.total * 100)) {
@@ -438,7 +433,7 @@
       const unavailable = dialog('Bank checkout unavailable', failure?.name === 'TimeoutError' || failure?.name === 'AbortError'
         ? 'The bank checkout request timed out before bank authorization. No bank details were submitted. Check any existing bank payment before trying again.'
         : String(failure?.message || 'Unable to prepare the bank checkout. Contact support before continuing.'));
-      if (!details.achReview && [400, 409].includes(failure?.httpStatus) && typeof window.openCart === 'function') {
+      if ([400, 409].includes(failure?.httpStatus) && typeof window.openCart === 'function') {
         const reviewCart = element('button', 'nxt-checkout-continue', 'Review cart');
         reviewCart.type = 'button';
         reviewCart.onclick = () => { unavailable.close(); window.openCart(); };

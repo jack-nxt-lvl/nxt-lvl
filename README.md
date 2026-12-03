@@ -240,6 +240,14 @@ the order number and expiration. If a legacy discounted order can no longer be
 repriced from the stored record, request a fresh review. Stripe, Plaid, and crypto retain their existing
 payment gates. Changing Vercel variables requires redeployment.
 
+### Optional direct guest ACH checkout (December 3, 2026)
+
+Direct guest checkout is available only if the merchant has confirmed that its ACH processor and applicable rules permit the specific product catalog and its customers. Set `GMS_DIRECT_CHECKOUT_ENABLED=true` **only after** that confirmation. The merchant must explicitly list eligible trusted product IDs in `GMS_DIRECT_PRODUCT_IDS` (comma-separated); unset or empty means that guest ACH remains unavailable. Research packages must contain only approved component IDs. Neither the frontend nor the customer's checkbox can expand this allowlist.
+
+When enabled, the customer selects products, gives delivery details, accepts the laboratory-use and ordering policies, and enters bank information with a separate, clear one-time debit authorization. No organization/role/website/intended-use questionnaire, private link, or manual application approval is part of this direct path. The server still validates the catalog, allowed product IDs, customer details, current pricing and discount, exact total, bank authorization, Redis one-attempt claim, and GMS status reporting. This does **not** remove restrictions for any items ineligible for direct sales. Existing previously reviewed private links and payment receipts remain redeemable.
+
+Direct ACH is withheld from the public payment selector unless the direct mode is fully configured. The new switch is off by default, and existing research review flags remain separate. Make sure production Vercel environment variables are set correctly before promoting this branch; no GMS production charge is appropriate as a test without the account holder's permission.
+
 ### Payment and recovery behavior
 
 - `/api/gms-ach` accepts link-authenticated `review`, `prepare`, `submit`, and receipt-authenticated `status`

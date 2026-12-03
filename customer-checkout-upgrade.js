@@ -110,7 +110,7 @@
   }
 
   function loadBankCheckout(){
-    return loadCheckoutDependency({src:'/gms-checkout.js?v=20261128-gms-reviewed-checkout',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
+    return loadCheckoutDependency({src:'/gms-checkout.js?v=20261203-direct-ach',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
   }
 
   function loadPreviousBankCheckout(){
@@ -186,7 +186,7 @@
       const draft=readCheckoutDraft();
       let fulfillment=Object.prototype.hasOwnProperty.call(rates.OPTIONS,draft.fulfillment)?draft.fulfillment:'shipping';
       const availableMethods=[...(cardConfig.cryptoAvailable?['crypto']:[]),...(cardConfig.achAvailable?['ach']:[])];
-      let paymentMethod=availableMethods.includes(draft.paymentMethod)?draft.paymentMethod:availableMethods[0];
+      let paymentMethod=availableMethods.includes(draft.paymentMethod)?draft.paymentMethod:(cardConfig.achAvailable?'ach':availableMethods[0]);
       let paymentAsset=['USDT','BTC','ETH'].includes(draft.paymentAsset)?draft.paymentAsset:'USDT';
       let linkChannel=cardConfig.both?'both':cardConfig.email?'email':'sms';
       const base=subtotal();
@@ -207,16 +207,7 @@
         <details class="nxt-coupon"><summary>Have a discount code?</summary><label for="nxtPromo">Discount code</label><div class="coupon-controls"><input id="nxtPromo" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Code from your email"><button type="button" id="nxtPromoApply">Apply</button></div><p class="coupon-status" role="status"></p></details>
         <div class="nxt-order-summary"><div class="nxt-summary-row"><span>Subtotal</span><span>$${base.toFixed(2)}</span></div><div class="nxt-summary-row"><span>Email discount (10%)</span><span id="nxtSavings"></span></div><div class="nxt-summary-row"><span id="nxtShippingLabel">Shipping</span><span id="nxtShipping">$${feeFor(fulfillment).toFixed(2)}</span></div><div class="nxt-summary-row total"><span>Total</span><span id="nxtTotal">$${(base+feeFor(fulfillment)).toFixed(2)}</span></div><div class="nxt-no-tax">Amounts are in USD. Confirm fulfillment and any applicable tax with support before payment. This checkout does not calculate sales tax.</div></div>
         ${cardConfig.achAvailable ? `<div class="nxt-payment-choice"><label for="nxtPaymentMethod"><strong>Payment method</strong></label><select id="nxtPaymentMethod">${cardConfig.cryptoAvailable ? '<option value="crypto">Crypto wallet</option>' : ''}<option value="ach">U.S. bank account (ACH) · GMS</option></select></div>
-        <section class="nxt-payment-choice" id="nxtBankFields" aria-labelledby="nxtBankReviewTitle" hidden>
-        <h3 id="nxtBankReviewTitle">Request research purchaser review</h3>
-        <p>Already approved? Open the private link in your approval message.</p>
-        <p>For a new request, tell us who is ordering and how the materials will be used. We’ll send a private link if the order is approved.</p>
-        <div id="nxtBankApplication"><label for="nxtBankOrg">Organization name</label><input id="nxtBankOrg" maxlength="160"><label for="nxtBankRole">Purchaser role</label><input id="nxtBankRole" maxlength="120"><label for="nxtBankWebsite">Organization website</label><input id="nxtBankWebsite" type="url" placeholder="https://" maxlength="240"><label for="nxtBankPurpose">Briefly describe the intended laboratory use</label><textarea id="nxtBankPurpose" maxlength="1200"></textarea></div>
-        <p><a href="/research-eligibility.html" target="_blank" rel="noopener">Research eligibility</a> · <a href="/ordering-policy.html" target="_blank" rel="noopener">Ordering terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
-        <label for="nxtReviewTerms">Do you confirm that you’re authorized to buy for this organization, that the materials are solely for laboratory research, and that you accept the policies above?</label>
-        <p>Laboratory research excludes human, veterinary and personal use, including administration, diagnosis or treatment.</p>
-        <select id="nxtReviewTerms"><option value="">Select an answer</option><option value="yes">Yes</option><option value="no">No</option></select>
-        </section>` : ''}
+        ` : ''}
         <div class="nxt-payment-choice" id="nxtWalletFields"><label for="nxtPaymentAsset"><strong>Pay directly to our wallet</strong></label><select id="nxtPaymentAsset" aria-describedby="nxtAssetNote"><option value="USDT">USDT · Ethereum (ERC-20)</option><option value="BTC">Bitcoin · Bitcoin Mainnet</option><option value="ETH">Ethereum · Ethereum Mainnet</option></select><p id="nxtAssetNote" class="nxt-checkout-intro">Next: your exact amount, receiving address and QR code. Your wallet asks you to confirm before sending.</p></div>
         <div class="nxt-checkout-intro nxt-final-sale"><strong>All sales final once an order is placed.</strong> No change-of-mind cancellations, returns, exchanges or refunds. Applicable legal rights remain. <a href="/ordering-policy.html#refunds" target="_blank" rel="noopener">Read the final-sale policy and required exceptions</a>.</div>
         <label class="nxt-research-attestation"><input id="nxtResearchAttestation" type="checkbox"><span>I am authorized to purchase these materials for legitimate laboratory research. They will not be used for human or veterinary consumption, administration, diagnosis or treatment, or supplied for personal use. I understand the final-sale policy and have read the <a href="/research-eligibility.html" target="_blank" rel="noopener">eligibility rules</a>, <a href="/ordering-policy.html" target="_blank" rel="noopener">ordering information</a> and <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label><div class="nxt-checkout-error" role="alert"></div>
@@ -231,17 +222,12 @@
       const smsConsent=overlay.querySelector('#nxtSmsConsent');
       const continueButton=overlay.querySelector('.nxt-checkout-continue');
       const fieldMap={name:'#nxtName',email:'#nxtEmail',phone:'#nxtPhone',address:'#nxtAddress',unit:'#nxtUnit',city:'#nxtCity',state:'#nxtState',zip:'#nxtZip'};
-      const researchFieldMap={organization:['#nxtBankOrg',160],role:['#nxtBankRole',120],website:['#nxtBankWebsite',240],purpose:['#nxtBankPurpose',1200]};
-      const researchDraft=draft.research&&typeof draft.research==='object'?draft.research:{};
       Object.entries(fieldMap).forEach(([key,selector])=>{const input=overlay.querySelector(selector);if(input&&draft.customer&&draft.customer[key])input.value=draft.customer[key];});
-      Object.entries(researchFieldMap).forEach(([key,[selector,max]])=>{const input=overlay.querySelector(selector);if(input&&typeof researchDraft[key]==='string')input.value=researchDraft[key].slice(0,max);});
       const saveDraft=()=>{
         const val=s=>(overlay.querySelector(s)?.value||'').trim();
-        const research={};
-        Object.entries(researchFieldMap).forEach(([key,[selector,max]])=>{const input=overlay.querySelector(selector);research[key]=(input?input.value:typeof researchDraft[key]==='string'?researchDraft[key]:'').trim().slice(0,max);});
         // Explicitly retain only ordinary form data, never approval codes,
         // bank details, or any consent/authorization acceptance.
-        writeCheckoutDraft({fulfillment,paymentMethod,paymentAsset,research,customer:{name:val('#nxtName'),email:val('#nxtEmail'),phone:val('#nxtPhone'),address:val('#nxtAddress'),unit:val('#nxtUnit'),city:val('#nxtCity'),state:val('#nxtState'),zip:val('#nxtZip')}});
+        writeCheckoutDraft({fulfillment,paymentMethod,paymentAsset,customer:{name:val('#nxtName'),email:val('#nxtEmail'),phone:val('#nxtPhone'),address:val('#nxtAddress'),unit:val('#nxtUnit'),city:val('#nxtCity'),state:val('#nxtState'),zip:val('#nxtZip')}});
       };
       const refresh=()=>{
         const fee=feeFor(fulfillment);
@@ -256,13 +242,8 @@
         linkOptions?.classList.toggle('show',paymentMethod==='card-link');
         smsConsent?.closest('.nxt-link-consent')?.classList.toggle('show',paymentMethod==='card-link'&&(linkChannel==='sms'||linkChannel==='both'));
         const bank=paymentMethod==='ach';
-        overlay.querySelector('#nxtResearchAttestation').closest('label').hidden=bank;
         overlay.querySelector('#nxtWalletFields').hidden=bank;
-        const bankFields=overlay.querySelector('#nxtBankFields');
-        if(bankFields){
-          bankFields.hidden=!bank;
-          continueButton.textContent=bank ? 'Submit review request' : 'Pay now with '+paymentAsset+' →';
-        } else continueButton.textContent='Pay now with '+paymentAsset+' →';
+        continueButton.textContent=bank ? 'Continue to ACH payment →' : 'Pay now with '+paymentAsset+' →';
       };
       const promo=overlay.querySelector('#nxtPromo');
       const email=overlay.querySelector('#nxtEmail');
@@ -323,35 +304,15 @@
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)){showFieldError('Please enter a valid email address.','#nxtEmail');return;}
         if(paymentMethod==='card-link'&&(linkChannel==='sms'||linkChannel==='both')&&!smsConsent?.checked){errorEl.textContent='Please agree to receive the one-time payment-link text.';errorEl.classList.add('show');return;}
         const researchConsent={attestation:overlay.querySelector('#nxtResearchAttestation').checked,policyVersion:'2026-10-17-final-sale'};
-        if(paymentMethod!=='ach'&&!researchConsent.attestation){showFieldError('Please read and accept the research-use and ordering terms.','#nxtResearchAttestation');return;}
+        if(!researchConsent.attestation){showFieldError('Please read and accept the research-use and ordering terms.','#nxtResearchAttestation');return;}
         const regions='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI AA AE AP'.split(' ');
         customer.state=customer.state.toUpperCase();
         if(!regions.includes(customer.state)){showFieldError('Enter a two-letter U.S. state or territory code, such as FL.','#nxtState');return;}
         if(!/^\d{5}(?:-\d{4})?$/.test(customer.zip)){showFieldError('Enter a valid U.S. ZIP code, such as 33137.','#nxtZip');return;}
-        let achReview=null;
-        if(paymentMethod==='ach'){
-          const accepted = val('#nxtReviewTerms') === 'yes';
-          achReview={organization:val('#nxtBankOrg'),role:val('#nxtBankRole'),website:val('#nxtBankWebsite'),purpose:val('#nxtBankPurpose'),authorizedPurchaser:accepted,researchOnly:accepted,attestation:accepted,policyVersion:'2026-10-16'};
-          const rules=[
-            ['organization',3,160,'Enter the organization legal name (3–160 characters).'],
-            ['role',2,120,'Enter your purchaser role (2–120 characters).'],
-            ['website',6,240,'Enter the public organization website, starting with https://.'],
-            ['purpose',30,1200,'Describe the intended laboratory use (30–1200 characters).'],
-          ];
-          for(const [key,min,max,message] of rules){
-            const value=achReview[key],selector=researchFieldMap[key][0];
-            if(value.length<min||value.length>max||/[\u0000-\u001f]/.test(value)){showFieldError(message,selector);return;}
-            if(key==='website'){
-              let url;try{url=new URL(value);}catch(_){}
-              if(!url||url.protocol!=='https:'||url.username||url.password||!url.hostname.includes('.')){showFieldError(message,selector);return;}
-            }
-          }
-          if(!accepted){showFieldError('Select Yes to submit your research request.','#nxtReviewTerms');return;}
-        }
         if(promo.value.trim() && !applied){await applyOffer();return;}
         const shipping=feeFor(fulfillment);
         finished=true;saveDraft();
-        overlay.remove();resolve({achReview,fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
+        overlay.remove();resolve({fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
         }finally{continuing=false;if(!finished){continueButton.disabled=false;continueButton.removeAttribute('aria-busy');}}
       };
       const previousFocus=document.activeElement;
