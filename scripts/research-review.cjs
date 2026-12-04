@@ -8,7 +8,7 @@ const { cleanCustomer, customerDigest, normalizeOrder, randomOrderId } = require
 
 async function main() {
   const [action, reference, evidenceFile, outputFile] = process.argv.slice(2);
-  if (!['inspect', 'approve', 'reissue', 'reject', 'revoke'].includes(action) || !reference) throw new Error('Usage: research-review.cjs inspect|approve|reissue|reject|revoke RR-reference [private-evidence.json] [private-checkout-link.txt]');
+  if (!['inspect', 'approve', 'approve-view', 'reissue', 'reject', 'revoke'].includes(action) || !reference) throw new Error('Usage: research-review.cjs inspect|approve|approve-view|reissue|reject|revoke RR-reference [private-evidence.json] [private-checkout-link.txt]');
   const record = await readApplication(reference);
   if (!record) throw new Error('Request not found or retention period expired.');
   const original = JSON.stringify(record);
@@ -26,8 +26,9 @@ return 1`, '1', key(reference), original, JSON.stringify(record), String(RECORD_
     await saveReview();
     console.log('Request ' + record.status + '.'); return;
   }
-  if (process.env.RESEARCH_COMMERCE_ENABLED !== 'true') throw new Error('Complete business policies and operational review before enabling payments.');
   const reissue = action === 'reissue';
+  const viewOnly = action === 'approve-view' || (reissue && Boolean(record.viewLinkDigest));
+  if (!viewOnly && process.env.RESEARCH_COMMERCE_ENABLED !== 'true') throw new Error('Complete business policies and operational review before enabling payments.');
   if (reissue ? record.status !== 'approved' || !(record.expiresAt > Date.now()) : record.status !== 'pending') {
     throw new Error(reissue ? 'An active approval is required to reissue a link.' : 'Only a pending request can be approved.');
   }
@@ -42,7 +43,8 @@ return 1`, '1', key(reference), original, JSON.stringify(record), String(RECORD_
   const order = await priceForEmail(base, customer.email, record.promoCode);
   if (order.itemDigest !== record.itemDigest || order.totalCents !== record.totalCents || order.mode !== record.fulfillment || (order.offerVersion || null) !== (record.offerVersion || null) || customerDigest(customer) !== record.customerDigest) throw new Error('Request changed; obtain a new request.');
   const token = crypto.randomBytes(32).toString('hex');
-  const link = 'https://www.nxtlvl-research.com/approved-checkout.html#' + reference + '.' + token;
+  const page = viewOnly ? 'https://checkout.nxtlvl-research.com/' : 'https://www.nxtlvl-research.com/approved-checkout.html';
+  const link = page + '#' + reference + '.' + token;
   if (!reissue) {
     record.status = 'approved';
     record.review = evidence;
@@ -51,7 +53,8 @@ return 1`, '1', key(reference), original, JSON.stringify(record), String(RECORD_
     record.policyVersion = POLICY_VERSION;
     record.orderId = randomOrderId();
   }
-  record.checkoutLinkDigest = hash(token);
+  if (viewOnly) record.viewLinkDigest = hash(token);
+  else record.checkoutLinkDigest = hash(token);
   // Prepare the private file before committing approval. Share it only after success.
   fs.writeFileSync(output, `Request: ${reference}\nCheckout link: ${link}\nExpires: ${new Date(record.expiresAt).toISOString()}\nSend only to the independently verified purchaser.\n`, { flag: 'wx', mode: 0o600 });
   await saveReview();

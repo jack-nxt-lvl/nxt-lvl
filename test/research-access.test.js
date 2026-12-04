@@ -87,3 +87,54 @@ test('supplemental source no longer exposes dosing, administration or unsupporte
   for(const p of context.compounds){assert.equal(p.dosing,undefined);assert.equal(p.injectionSite,undefined);assert.equal(p.reconstitution,undefined);assert.deepEqual(Array.from(p.suggestedCompanions),[]);assert.doesNotMatch(JSON.stringify(p),/99%|fat-loss|skin-beauty|dose-dependent|exercise endurance/);}
  }
 });
+
+test('private PayGate view links show only the approved order and cannot authorize a debit', async () => {
+ const handler = require('../api/reviewed-order');
+ const viewToken = 'e'.repeat(64);
+ const link = reference + '.' + viewToken;
+ process.env.RESEARCH_COMMERCE_ENABLED = 'true';
+ const record = { ...approved(), customer, items, viewLinkDigest: access.hash(viewToken) };
+ const req = { method: 'POST', headers: { origin: 'https://checkout.nxtlvl-research.com', 'content-type': 'application/json' }, body: { link } };
+ await withRedis(async ({ values, emails }) => {
+   const output = res();
+   await handler(req, output);
+   assert.equal(output.code, 200);
+   assert.equal(output.body.orderId, record.orderId);
+   assert.equal(output.body.totalCents, order.totalCents);
+   assert.deepEqual(Object.keys(output.body).sort(), ['discountCents','expiresAt','items','mode','orderId','shippingCents','totalCents']);
+   assert.match(output.headers['Cache-Control'], /no-store/);
+   assert.equal(emails.length, 0);
+   await assert.rejects(access.resolveCheckoutLink(link), { httpStatus: 403 });
+   process.env.RESEARCH_COMMERCE_ENABLED = 'false';
+   assert.equal((await access.reviewedOrderSummary(link)).orderId, record.orderId);
+   await assert.rejects(access.resolveCheckoutLink(link), { httpStatus: 403 });
+   process.env.RESEARCH_COMMERCE_ENABLED = 'true';
+   for (const patch of [
+     { status: 'pending' }, { status: 'revoked' }, { expiresAt: Date.now()-1 },
+     { totalCents: record.totalCents+1 }, { customer: { ...customer, email: 'different@example.test' } },
+     { items: [{ ...items[0], qty: 2 }] }, { viewLinkDigest: access.hash('different') }
+   ]) {
+     values.set(access.key(reference), JSON.stringify({ ...record, ...patch }));
+     const failed = res();
+     await handler(req, failed);
+     assert.equal(failed.code, 403);
+     assert.equal(failed.body.orderId, undefined);
+   }
+   values.set(access.key(reference), JSON.stringify({ ...record, viewLinkDigest: undefined, checkoutLinkDigest: access.hash(viewToken) }));
+   await assert.rejects(access.reviewedOrderSummary(link), { httpStatus: 403 });
+ }, record);
+});
+
+test('the public order viewer has no submit, payment, or auto-approval operation', async () => {
+ const handler = require('../api/reviewed-order');
+ for (const [method, origin, body, code] of [
+   ['POST','https://www.nxtlvl-research.com',{ action: 'submit', link: 'x'.repeat(100) },400],
+   ['POST','https://www.nxtlvl-research.com',{ approved: true },400],
+   ['GET','https://www.nxtlvl-research.com',{},405],
+   ['POST','https://example.invalid',{},403]
+ ]) {
+   const output = res();
+   await handler({ method, headers: { origin, 'content-type':'application/json' }, body }, output);
+   assert.equal(output.code, code);
+ }
+});

@@ -315,3 +315,7 @@ The old Plaid module and return handler remain only for recovery of any prior
 payments. New checkout loads `gms-checkout.js` and never starts Plaid. Keep legacy
 reconciliation available if a prior transfer exists, but do not configure or
 enable new Plaid payments for this GMS setup.
+
+### PayGate order review with payments disabled
+
+Use the private operator command `node scripts/research-review.cjs approve-view RR-reference evidence.json private-link.txt` for a pending order after independent review. Share the resulting link only with the verified purchaser. The link opens on checkout.nxtlvl-research.com. It automatically checks the saved approval, purchaser, fulfillment, price, items and expiry. This link can display an order summary only. Reissue rotates its token and revoke invalidates it. GMS uses a separate token and its existing debit authorization.

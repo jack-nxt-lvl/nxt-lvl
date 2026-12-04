@@ -206,6 +206,7 @@
             ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>2. Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
           </div>
         </section>
+        <details class="nxt-shipping-info"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
         <div class="nxt-fulfillment-grid" role="group" aria-label="Shipping or delivery method">
           ${Object.entries(rates.OPTIONS).map(([mode,option])=>`<button type="button" class="nxt-fulfillment" data-mode="${mode}" aria-pressed="false"><strong>${option.label}</strong><span>${option.note}</span><span class="price">${feeFor(mode)===0?'Free':'$'+feeFor(mode).toFixed(2)}</span></button>`).join('')}
         </div><details class="nxt-shipping-info"><summary>Shipping rates &amp; delivery details</summary><p>Standard U.S. shipping is free above $200 after discounts. Overnight and local delivery are free above $475. Exactly $200 and $475 do not qualify for those thresholds. Local delivery and overnight availability must be confirmed before payment. <a href="/ordering-policy.html#fulfillment" target="_blank" rel="noopener">Full shipping policy</a>.</p></details>
