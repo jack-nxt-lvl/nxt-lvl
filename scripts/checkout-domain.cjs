@@ -1,4 +1,4 @@
-// Used by the existing nxtlvl-paygate Worker on its two branded hosts only.
+// Production entry point for the payment-disabled nxtlvl-paygate Worker.
 async function serveResearchDomain(request, url, hostname) {
   const head = request.method === 'HEAD';
   const read = head || request.method === 'GET';
@@ -10,12 +10,19 @@ async function serveResearchDomain(request, url, hostname) {
   }
   if (hostname !== 'checkout.nxtlvl-research.com') return plain('Payments are disabled.', 403);
   const storefront = 'https://www.nxtlvl-research.com';
+  async function fromStorefront(path, options) {
+    try {
+      const response = await fetch(storefront + path, { ...options, redirect: 'manual' });
+      if (response.status < 300 || response.status >= 400) return response;
+    } catch { /* Surface a retryable response when the fixed storefront is unavailable. */ }
+    return plain('Order review is temporarily unavailable.', 503);
+  }
   const assets = new Map([
     ['/', '/reviewed-order.html'], ['/visitor-entry.js', '/visitor-entry.js'], ['/visitor-entry.css', '/visitor-entry.css']
   ]);
   if (read && assets.has(url.pathname)) {
     // Forward only a fixed public asset. The private fragment stays in the browser.
-    return fetch(storefront + assets.get(url.pathname), { method: request.method, redirect: 'error' });
+    return fromStorefront(assets.get(url.pathname), { method: request.method });
   }
   if (url.pathname !== '/api/visitor-entry' || !['GET', 'POST'].includes(request.method)) {
     return plain('Payments are disabled.', 403);
@@ -34,6 +41,13 @@ async function serveResearchDomain(request, url, hostname) {
   } else if ((request.headers.get('Cookie') || '').split(';').some(value => value.trim() === '__Host-nxt-entry=v1')) {
     headers.set('Cookie', '__Host-nxt-entry=v1');
   }
-  return fetch(storefront + '/api/visitor-entry', { method: request.method, headers, body, redirect: 'error' });
+  return fromStorefront('/api/visitor-entry', { method: request.method, headers, body });
 }
-module.exports = { serveResearchDomain };
+if (typeof addEventListener === 'function') {
+  addEventListener('fetch', event => {
+    const url = new URL(event.request.url);
+    const host = url.hostname.toLowerCase().replace(/\.$/, '');
+    event.respondWith(serveResearchDomain(event.request, url, host));
+  });
+}
+if (typeof module !== 'undefined') module.exports = { serveResearchDomain };
