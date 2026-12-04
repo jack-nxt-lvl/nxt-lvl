@@ -315,3 +315,14 @@ The old Plaid module and return handler remain only for recovery of any prior
 payments. New checkout loads `gms-checkout.js` and never starts Plaid. Keep legacy
 reconciliation available if a prior transfer exists, but do not configure or
 enable new Plaid payments for this GMS setup.
+
+### Local PayGate checkout simulation
+
+Run `npm run demo:paygate` and open the private link it prints on this computer.
+The fictional order uses the storefront catalog and reviewed-order checks.
+Confirm the total, then choose a simulated success or decline. Refreshing the
+page shows the same result. Restart the command for a fresh order. Each link
+expires after one hour. The simulator binds to loopback, stores state in memory,
+and makes no payment, fulfillment, or email requests. Its files are excluded
+from Vercel deployments. The mock-provider contract does not verify a PayGate
+account or exercise PayGate's service.

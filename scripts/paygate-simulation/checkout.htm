@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayGate checkout test | NXT LVL Research</title>
+  <link rel="stylesheet" href="/approved-checkout.css">
+  <script src="/checkout.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="brand">NXT LVL Research</p>
+    <h1>PayGate checkout test</h1>
+    <p>This is a fictional order. No money will move or goods will ship.</p>
+    <section id="approved-order" hidden aria-labelledby="summary">
+      <h2 id="summary">Approved order</h2>
+      <p id="order-number"></p>
+      <ul id="items"></ul>
+      <p id="shipping"></p>
+      <p id="order-total"></p>
+      <form id="terms-form" hidden>
+        <p>These materials are for laboratory research only. Human, veterinary and personal use are prohibited.</p>
+        <label for="payment-terms">Do you confirm the total and accept the research-use terms?</label>
+        <select id="payment-terms" required>
+          <option value="">Select an answer</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+        <p><button class="nxt-checkout-continue">Continue to simulated payment</button></p>
+      </form>
+      <div id="provider" hidden>
+        <h2>Simulated payment</h2>
+        <p>Choose a test result for this order.</p>
+        <div class="nxt-checkout-actions">
+          <button id="success" class="nxt-checkout-continue">Simulate successful payment</button>
+          <button id="decline" class="nxt-checkout-cancel">Simulate decline</button>
+        </div>
+      </div>
+    </section>
+    <p id="message" role="status">Checking the order link…</p>
+  </main>
+</body>
+</html>
