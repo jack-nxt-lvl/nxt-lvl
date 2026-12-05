@@ -8,7 +8,6 @@ async function serveResearchDomain(request, url, hostname) {
   if (read && (url.pathname === '/health' || (hostname === 'api.nxtlvl-research.com' && url.pathname === '/'))) {
     return plain('HTTPS is ready. Payments are disabled.', 200);
   }
-  if (hostname !== 'checkout.nxtlvl-research.com') return plain('Payments are disabled.', 403);
   const storefront = 'https://www.nxtlvl-research.com';
   async function fromStorefront(path, options) {
     try {
@@ -17,6 +16,26 @@ async function serveResearchDomain(request, url, hostname) {
     } catch { /* Surface a retryable response when the fixed storefront is unavailable. */ }
     return plain('Order review is temporarily unavailable.', 503);
   }
+  if (hostname === 'api.nxtlvl-research.com') {
+    if (read && url.pathname === '/status') {
+      return fromStorefront('/api/reviewed-order?connection=1', { method: request.method });
+    }
+    const origin = request.headers.get('Origin');
+    if (url.pathname !== '/reviewed-order' || !['https://checkout.nxtlvl-research.com', storefront].includes(origin)) {
+      return plain('Payments are disabled.', 403);
+    }
+    if (request.method === 'OPTIONS') {
+      return fromStorefront('/api/reviewed-order', { method: 'OPTIONS', headers: { Origin: origin } });
+    }
+    if (request.method !== 'POST' || request.headers.get('Content-Type') !== 'application/json') {
+      return plain('Use the private order link.', 403);
+    }
+    // The fixed destination accepts a single order link; it cannot initiate payment.
+    return fromStorefront('/api/reviewed-order', {
+      method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: request.body
+    });
+  }
+  if (hostname !== 'checkout.nxtlvl-research.com') return plain('Payments are disabled.', 403);
   const assets = new Map([
     ['/', '/reviewed-order.html'], ['/visitor-entry.js', '/visitor-entry.js'], ['/visitor-entry.css', '/visitor-entry.css']
   ]);

@@ -14,7 +14,7 @@
   const money = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
   const labels = { shipping: 'Standard Priority Mail', overnight: 'Overnight shipping', 'local-delivery': 'Same-day local delivery', pickup: 'Local pickup' };
   try {
-    const response = await fetch('https://www.nxtlvl-research.com/api/reviewed-order', {
+    const response = await fetch('https://api.nxtlvl-research.com/reviewed-order', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error',
       body: JSON.stringify({ link }), signal: AbortSignal.timeout(12000)

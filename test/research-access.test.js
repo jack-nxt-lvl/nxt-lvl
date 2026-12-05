@@ -24,6 +24,12 @@ async function withRedis(run,record=approved()){
   const [cmd,k,v,...rest]=JSON.parse(options.body);let result;
   if(cmd==='GET')result=values.get(k)||null;
   else if(cmd==='SET'){if(rest.includes('NX')&&values.has(k))result=null;else {values.set(k,v);result='OK';}}
+  else if(cmd==='EVAL' && k.startsWith('-- PAYGATE_BIND_PAYOUT')) {
+    const [recordKey, before, after] = rest;
+    const current = values.get(recordKey);
+    result = Number(current === before || current === after);
+    if (current === before) values.set(recordKey, after);
+  }
   else if(cmd==='INCR'){result=Number(values.get(k)||0)+1;values.set(k,result);}
   else if(cmd==='EXPIRE')result=1;
   else throw new Error('Unexpected redis command: '+cmd);
@@ -90,6 +96,8 @@ test('supplemental source no longer exposes dosing, administration or unsupporte
 
 test('private PayGate view links show only the approved order and cannot authorize a debit', async () => {
  const handler = require('../api/reviewed-order');
+ process.env.PAYGATE_POLYGON_PAYOUT_ADDRESS = '0x' + '2'.repeat(40);
+ process.env.PAYGATE_API_ORIGIN = 'https://api-mock-test.paygate.to';
  const viewToken = 'e'.repeat(64);
  const link = reference + '.' + viewToken;
  process.env.RESEARCH_COMMERCE_ENABLED = 'true';
@@ -101,9 +109,19 @@ test('private PayGate view links show only the approved order and cannot authori
    assert.equal(output.code, 200);
    assert.equal(output.body.orderId, record.orderId);
    assert.equal(output.body.totalCents, order.totalCents);
-   assert.deepEqual(Object.keys(output.body).sort(), ['discountCents','expiresAt','items','mode','orderId','shippingCents','totalCents']);
+   assert.deepEqual(output.body.paygate, { paymentsEnabled: false, payoutNetwork: 'Polygon', payoutWalletEnding: '2222' });
+   assert.deepEqual(Object.keys(output.body).sort(), ['discountCents','expiresAt','items','mode','orderId','paygate','shippingCents','totalCents']);
    assert.match(output.headers['Cache-Control'], /no-store/);
    assert.equal(emails.length, 0);
+   const bound = JSON.parse(values.get(access.key(reference)));
+   assert.deepEqual(bound.paygatePayout, { chainId: 137, address: '0x' + '2'.repeat(40) });
+   assert.equal(bound.expiresAt, record.expiresAt);
+   assert.equal(bound.totalCents, record.totalCents);
+   assert.deepEqual((await access.reviewedOrderSummary(link)).paygate, output.body.paygate);
+   process.env.PAYGATE_POLYGON_PAYOUT_ADDRESS = '0x' + '3'.repeat(40);
+   assert.equal((await access.reviewedOrderSummary(link)).paygate.payoutWalletEnding, null);
+   assert.deepEqual(JSON.parse(values.get(access.key(reference))).paygatePayout, bound.paygatePayout);
+   process.env.PAYGATE_POLYGON_PAYOUT_ADDRESS = '0x' + '2'.repeat(40);
    await assert.rejects(access.resolveCheckoutLink(link), { httpStatus: 403 });
    process.env.RESEARCH_COMMERCE_ENABLED = 'false';
    assert.equal((await access.reviewedOrderSummary(link)).orderId, record.orderId);

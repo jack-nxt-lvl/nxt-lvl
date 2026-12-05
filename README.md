@@ -319,3 +319,5 @@ enable new Plaid payments for this GMS setup.
 ### PayGate order review with payments disabled
 
 Use the private operator command `node scripts/research-review.cjs approve-view RR-reference evidence.json private-link.txt` for a pending order after independent review. Share the resulting link only with the verified purchaser. The link opens on checkout.nxtlvl-research.com. It automatically checks the saved approval, purchaser, fulfillment, price, items and expiry. This link can display an order summary only. Reissue rotates its token and revoke invalidates it. GMS uses a separate token and its existing debit authorization.
+
+On first verified access, the API pins the complete Polygon payout address to the approved order, preserving its expiry and revocation state. Reopening the order cannot replace that address. The checkout resolves private links via `https://api.nxtlvl-research.com/reviewed-order`. The read-only `/status` route checks the dedicated provider directory and shows the configured Polygon wallet suffix. Set `PAYGATE_API_ORIGIN` and `PAYGATE_POLYGON_PAYOUT_ADDRESS` on the Vercel project. Neither setting enables charges or payout transfers.
