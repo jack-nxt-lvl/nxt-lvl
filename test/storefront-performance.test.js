@@ -13,20 +13,25 @@ test('homepage uses stable catalog URLs instead of cache-busting every visit', (
   assert.doesNotMatch(catalogOverrides, /document\.write|Date\.now\(\)/);
   assert.match(homepage, /products-data-original\.js\?v=20261128-catalog/);
   assert.match(homepage, /cjc-products\.js\?v=20261102-pricing/);
-  assert.match(homepage, /products-data\.js\?v=20260824-performance-1/);
+  assert.match(homepage, /products-data\.js\?v=[\w-]+"/);
 });
 
 test('catalog dependencies load in the required order and every local asset exists', () => {
   const orderedScripts = [
     'products-data-original.js?v=20261128-catalog',
     'cjc-products.js?v=20261102-pricing',
-    'products-data.js?v=20260824-performance-1',
-    'premium-enhancements.js?v=20261128-gms',
+    'glutathione-product.js?v=20261110-pricing',
+    'research-packages.js?v=20261127-kits',
+    'premium-enhancements.js?v=20261206-seo',
+    'products-data.js?v=20261206-seo',
+    'catalog-search-quantity.js?v=20261206-seo',
+    'customer-checkout-upgrade.js?v=20261206-refresh',
   ];
   let previous = -1;
   for (const source of orderedScripts) {
     const index = homepage.indexOf(source);
     assert.ok(index > previous, `${source} should load after its dependency`);
+    assert.match(homepage.slice(homepage.lastIndexOf('<script', index), index), /\bdefer\b/);
     previous = index;
   }
 
@@ -53,7 +58,8 @@ test('static storefront files are cacheable and the homepage never clears browse
   assert.match(cacheValue(cssRule), /max-age=86400/);
 });
 
-test('expensive molecular animation is skipped on mobile and delayed on desktop', () => {
-  assert.match(homepage, /if \(mobileCanvas \|\| reduceMotion\) \{\s*canvas\.remove\(\);\s*return;/);
-  assert.match(homepage, /requestIdleCallback\(scheduleDraw, \{ timeout: 1500 \}\)/);
+test('the static Miami hero preloads only the image matched to the viewport', () => {
+  assert.doesNotMatch(homepage, /<canvas id="molBg"|function shouldAnimate\(\)/);
+  assert.match(homepage, /rel="preload" href="\/assets\/miami-bay-dusk\.webp"[^>]+media="\(min-width:761px\)" fetchpriority="high"/);
+  assert.match(homepage, /rel="preload" href="\/assets\/miami-bay-dusk-mobile\.webp"[^>]+media="\(max-width:760px\)" fetchpriority="high"/);
 });

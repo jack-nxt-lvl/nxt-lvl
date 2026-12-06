@@ -171,7 +171,7 @@ body.miami-home.storefront-refresh .home-intro {
     url('/assets/miami-bay-dusk.webp') center 52% / cover no-repeat #0a1c2b;
 }
 
-.storefront-refresh .home-intro-inner { width: min(100%, 600px); }
+.storefront-refresh .home-intro-inner { width: min(100%, 680px); }
 .storefront-refresh .home-kicker {
   margin: 0 0 16px;
   color: var(--store-accent);
@@ -664,6 +664,8 @@ body.miami-home.storefront-refresh .home-fulfillment {
 }
 .storefront-refresh .home-rate-list dd { color: var(--store-teal-dark); font-weight: 700; }
 .storefront-refresh .home-fulfillment-info > .home-rate-note { font-size: 13px; }
+.storefront-refresh .home-fulfillment-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.storefront-refresh .home-fulfillment-links .home-text-link { flex-shrink: 1; }
 .storefront-refresh .home-local-photo {
   position: relative;
   isolation: isolate;
@@ -697,6 +699,8 @@ body.miami-home.storefront-refresh #order.home-buying-help {
   padding-block: clamp(34px, 6vw, 72px) !important;
 }
 .storefront-refresh .buyer-faq h2 { margin-bottom: 19px !important; }
+.storefront-refresh .home-order-guidance { margin: 0 0 17px; color: var(--store-muted); font-size: 14px; line-height: 1.65; }
+.storefront-refresh .home-order-guidance a { color: var(--store-teal); text-underline-offset: 3px; }
 .storefront-refresh .buyer-faq details { border-block-end: 1px solid var(--store-line); }
 .storefront-refresh .buyer-faq details:first-of-type { border-block-start: 1px solid var(--store-line); }
 .storefront-refresh .buyer-faq summary { min-height: 46px; padding: 13px 4px; color: var(--store-ink); font-size: 15px; font-weight: 680; cursor: pointer; }
@@ -808,7 +812,7 @@ body.miami-site.storefront-refresh .ai-chat-toggle svg { stroke: currentColor !i
     background: linear-gradient(180deg, #091b2a00 40px, #0a1c2b22 85px, #0a1c2bb8 150px, #0a1c2b 315px),
       url('/assets/miami-bay-dusk-mobile.webp') center top / 100% auto no-repeat #0a1c2b;
   }
-  body.miami-home.storefront-refresh #home h1 { font-size: clamp(43px, 10vw, 65px) !important; }
+  body.miami-home.storefront-refresh #home h1 { font-size: clamp(37px, 10vw, 65px) !important; }
   .storefront-refresh .home-intro-lead { margin: 13px 0 15px; }
   .storefront-refresh .home-kicker { margin-bottom: 9px; font-size: 11px; }
   .storefront-refresh .home-intro-actions { column-gap: 10px; row-gap: 3px; }

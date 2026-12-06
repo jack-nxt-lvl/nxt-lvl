@@ -10,22 +10,24 @@ const root = path.join(__dirname,'..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const graph = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
-test('each product has one truthful offer matching the trusted single-vial checkout price',()=>{
+test('material pages present checkout-backed prices and factual organic search markup',()=>{
  for(const p of catalog()){
   const html=read(p.path.slice(1));
-  const nodes=graph(html), product=nodes.find(n=>n['@type']==='Product');
-  assert.equal(nodes.filter(n=>n['@type']==='Product').length,1,p.id);
-  assert.equal(product.sku,p.id);
-  assert.equal(Math.round(Number(product.offers.price)*100),normalizeOrder([{key:p.id+'::0',qty:1}],'shipping').subtotalCents,p.id);
-  assert.equal(product.offers.priceCurrency,'USD');
-  const reference = product.offers.priceSpecification;
-  assert.equal(reference.priceType,'https://schema.org/StrikethroughPrice');
-  assert.equal(Math.round(Number(reference.price)*100),normalizeOrder([{key:p.id+'::0',qty:1}],'shipping','2026-11-12-delivery').subtotalCents);
-  assert.equal(product.offers.url,'https://www.nxtlvl-research.com'+p.path);
-  assert.ok(html.includes(product.offers.price),p.id);
-  assert.ok(fs.existsSync(path.join(root,new URL(product.image[0]).pathname.slice(1))),p.id);
-  assert.equal(product.aggregateRating,undefined);
-  assert.ok(nodes.some(n=>n['@type']==='BreadcrumbList'));
+  const nodes=graph(html), page=nodes.find(n=>n['@type']==='WebPage');
+  const material=nodes.find(n=>n['@id']===page.about['@id']);
+  const trail=nodes.find(n=>n['@id']===page.breadcrumb['@id']);
+  assert.equal(material.name,p.name);
+  assert.equal(material.identifier,p.id);
+  assert.equal(trail['@type'],'BreadcrumbList');
+  assert.equal(trail.itemListElement.at(-1).item,page.url);
+  assert.equal(page.url,'https://www.nxtlvl-research.com'+p.path);
+  const art=new URL(page.primaryImageOfPage.contentUrl).pathname;
+  assert.ok(fs.existsSync(path.join(root,art)),p.id);
+  assert.ok(html.includes(art),p.id);
+  assert.ok(nodes.every(n=>!['Product','Offer','AggregateOffer'].includes(n['@type']) && !n.offers && !n.aggregateRating),p.id);
+  const amount=(fragment)=>Math.round(Number(html.match(fragment)[1])*100);
+  assert.equal(amount(/<strong id="packTotal">\$([\d.]+)<\/strong>/),normalizeOrder([{key:p.id+'::0',qty:1}],'shipping').subtotalCents,p.id);
+  assert.equal(amount(/<s aria-label="Regular single-vial price">\$([\d.]+)<\/s>/),normalizeOrder([{key:p.id+'::0',qty:1}],'shipping','2026-11-12-delivery').subtotalCents,p.id);
  }
 });
 
@@ -45,7 +47,8 @@ test('the nationwide New Year’s peptide sale is linked and readable in initial
  assert.match(html,/<h1>New Year’s Peptide Sale<\/h1>/);
  const home=read('index.html');
  assert.match(html,/early start on your lab’s New Year’s research goals/);
- assert.match(home,/<h1 id="homeTitle">Start your 2027<br><span>research early\.<\/span><\/h1>/);
+ assert.match(home,/<h1 id="homeTitle">Research peptides<br><span>&amp; lab supplies<\/span><\/h1>/);
+ assert.match(home,/New Year’s Sale &nbsp;·&nbsp; 25% off or more/);
  for(const page of [home,html,read('shipping-and-payments.html')]){
   assert.match(page,/all 50 states/);
   assert.doesNotMatch(page,/Washington,? D\.?C\.?|and D\.C\./i);
