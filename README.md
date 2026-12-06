@@ -324,7 +324,7 @@ On first verified access, the API pins the complete Polygon payout address to th
 
 ## Flyt card checkout (December 6, 2026)
 
-Card payments through Flyt (https://pay.flyt-tech.com). The checkout shows a third option, **Debit or credit card**, only when Flyt is configured. The server prices the cart (`api/create-flyt-payment.js`, the same pricing and research-terms checks as direct ACH), stores the order in Redis under `nxt:flyt:v1:order:<order id>` and creates a Flyt payment. The buyer pays in Flyt's overlay (`flyt-checkout.js` loads Flyt's `flyt.js`) without leaving the site. Only Flyt's signed webhook (`api/flyt-webhook.js`) marks the order paid and emails the merchant (`ORDER_NOTIFICATION_EMAIL`) and the buyer. A paid notice that does not match the stored order (amount, payment id, test vs live) sends the merchant a "needs review" email instead.
+Card payments through Flyt (https://pay.flyt-tech.com). When Flyt is configured, checkout recommends and preselects **Debit card or credit card** for eligible orders. The server prices the cart (`api/create-flyt-payment.js`, the same pricing and research-terms checks as direct ACH), stores the order in Redis under `nxt:flyt:v1:order:<order id>` and creates a Flyt payment. The buyer pays in Flyt's overlay (`flyt-checkout.js` loads Flyt's `flyt.js`) without leaving the site. Only Flyt's signed webhook (`api/flyt-webhook.js`) marks the order paid and emails the merchant (`ORDER_NOTIFICATION_EMAIL`) and the buyer. A paid notice that does not match the stored order (amount, payment id, test vs live) sends the merchant a "needs review" email instead.
 
 Vercel environment variables (Production, and Preview for testing):
 

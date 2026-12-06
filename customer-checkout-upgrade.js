@@ -30,7 +30,7 @@
     .nxt-fulfillment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.nxt-fulfillment{border:1px solid rgba(255,255,255,.10);border-radius:14px;background:#15151f;padding:15px;cursor:pointer;color:#fff;text-align:left}.nxt-fulfillment.active{border-color:#8b5cf6;box-shadow:0 0 0 2px rgba(124,58,237,.14);background:rgba(124,58,237,.14)}.nxt-fulfillment strong{display:block;font-size:13px}.nxt-fulfillment span{display:block;color:#9999aa;font-size:10px;margin-top:4px}.nxt-fulfillment .price{color:#c4b5fd;font-weight:900;font-size:12px;margin-top:7px}
     .nxt-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nxt-field-grid .wide{grid-column:1/-1}.nxt-checkout-card input{width:100%;min-height:48px;padding:13px 14px;background:#15151f;border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#fff;font-size:13px;outline:none}.nxt-checkout-card input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(124,58,237,.13)}
     .nxt-order-summary{margin-top:16px;padding:14px 15px;border:1px solid rgba(167,139,250,.20);border-radius:12px;background:rgba(124,58,237,.06)}.nxt-summary-row{display:flex;justify-content:space-between;gap:12px;color:#aaaabd;font-size:11px;padding:4px 0}.nxt-summary-row.total{border-top:1px solid rgba(255,255,255,.08);margin-top:5px;padding-top:10px;color:#fff;font-size:15px;font-weight:900}.nxt-summary-row.total span:last-child{color:#c4b5fd}.nxt-no-tax{color:#858598;font-size:9.5px;margin-top:7px}
-    .nxt-payment-choice{margin:14px 0 16px}.nxt-pay-label{display:block;margin-bottom:8px;font-size:15px;font-weight:800;color:#f5f3ff}.nxt-payment-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nxt-checkout-card .nxt-payment-method{width:100%;min-height:88px;font-size:14px}.nxt-checkout-card .nxt-payment-method b{font-size:14px}.nxt-checkout-card .nxt-payment-method span{font-size:12px;line-height:1.35}.nxt-checkout-card .nxt-payment-method em{font-size:10px}.nxt-payment-method:disabled{opacity:.65;cursor:default}.nxt-payment-method[aria-pressed="true"]{outline:2px solid #a78bfa;outline-offset:1px}.nxt-shipping-info{margin:0 0 14px;color:#b8b6c5;font-size:12px;line-height:1.55}.nxt-shipping-info summary{cursor:pointer;min-height:36px;padding:8px 0}.nxt-shipping-info p{margin:4px 0 8px}.nxt-checkout-card .nxt-final-sale{margin:14px 0 6px;font-size:12px;line-height:1.5}.nxt-checkout-card .nxt-research-attestation{font-size:13px;line-height:1.5}
+    .nxt-payment-choice{margin:14px 0 16px}.nxt-pay-label{display:block;margin-bottom:8px;font-size:15px;font-weight:800;color:#f5f3ff}.nxt-payment-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nxt-checkout-card .nxt-payment-method{width:100%;min-height:88px;font-size:14px}.nxt-checkout-card .nxt-payment-method b{font-size:14px}.nxt-checkout-card .nxt-payment-method span{font-size:12px;line-height:1.35}.nxt-checkout-card .nxt-payment-method em{font-size:10px}.nxt-payment-method[data-payment="card"]{grid-column:1/-1}.nxt-payment-method:disabled{opacity:.65;cursor:default}.nxt-payment-method[aria-pressed="true"]{outline:2px solid #a78bfa;outline-offset:1px}.nxt-shipping-info{margin:0 0 14px;color:#b8b6c5;font-size:12px;line-height:1.55}.nxt-shipping-info summary{cursor:pointer;min-height:36px;padding:8px 0}.nxt-shipping-info p{margin:4px 0 8px}.nxt-checkout-card .nxt-final-sale{margin:14px 0 6px;font-size:12px;line-height:1.5}.nxt-checkout-card .nxt-research-attestation{font-size:13px;line-height:1.5}
     #nxtBankFields[hidden],#nxtWalletFields[hidden]{display:none!important}
     #nxtBankFields label{display:block;margin:12px 0 5px}#nxtBankFields input,#nxtBankFields textarea,#nxtBankFields select,#nxtPaymentMethod{width:100%;box-sizing:border-box;padding:10px;border:1px solid #575165;border-radius:8px;background:#181820;color:white;font:inherit}#nxtBankFields textarea{min-height:80px}.nxt-payment-choice>strong{display:block;margin-bottom:8px;color:#fff;font-size:12px}.nxt-payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nxt-payment-method{min-height:88px;padding:13px;border:1px solid rgba(255,255,255,.10);border-radius:13px;background:#15151f;color:#fff;text-align:left;cursor:pointer}.nxt-payment-method.active{border-color:#8b5cf6;box-shadow:0 0 0 2px rgba(124,58,237,.14);background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(37,99,235,.10))}.nxt-payment-method b{display:block;font-size:12px}.nxt-payment-method span{display:block;margin-top:4px;color:#a5a5b5;font-size:9.5px;line-height:1.4}.nxt-payment-method em{display:inline-block;margin-top:7px;color:#86efac;font-size:8px;font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.55px}
     .nxt-link-options{display:none;margin-top:9px;padding:12px;border:1px solid rgba(96,165,250,.25);border-radius:12px;background:rgba(37,99,235,.07)}.nxt-link-options.show{display:block}.nxt-link-options>span{display:block;color:#cbd5e1;font-size:9.5px;line-height:1.45}.nxt-link-channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:9px}.nxt-link-channel{min-height:46px;padding:8px 7px;border:1px solid rgba(255,255,255,.10);border-radius:9px;background:#171722;color:#c7c8d1;font-size:10px;font-weight:850;cursor:pointer}.nxt-link-channel.active{border-color:#60a5fa;background:rgba(37,99,235,.18);color:#fff;box-shadow:0 0 0 2px rgba(96,165,250,.10)}.nxt-link-channel.recommended:after{content:'RECOMMENDED';display:block;margin-top:3px;color:#86efac;font-size:6.5px;letter-spacing:.55px}.nxt-link-consent{display:none;align-items:flex-start;gap:8px;margin-top:10px;color:#aab3c2;font-size:8.5px;line-height:1.45}.nxt-link-consent.show{display:flex}.nxt-link-consent input{width:16px!important;min-height:16px!important;height:16px!important;margin-top:1px;padding:0!important;accent-color:#7c3aed}.nxt-link-provider{margin-top:9px;color:#7f8999;font-size:8px;line-height:1.45}.nxt-link-provider b{color:#b6c2d2}
@@ -126,7 +126,7 @@
       const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
       cardLinkConfigPromise=fetch('/api/card-payment-link-config',{headers:{Accept:'application/json'},signal:controller.signal})
         .then(response=>response.ok?response.json():Promise.reject(new Error('Unavailable')))
-        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true&&data.achProvider==='gms',flytAvailable:data.flytAvailable===true&&typeof data.flytBase==='string',flytBase:data.flytBase,achProvider:data.achProvider,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
+        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true&&data.achProvider==='gms',flytAvailable:data.flytAvailable===true&&typeof data.flytBase==='string',flytBase:data.flytBase,flytMinCents:data.flytMinCents,flytMaxCents:data.flytMaxCents,achProvider:data.achProvider,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
         .catch(()=>({cryptoAvailable:false,flytAvailable:false,available:false,email:false,sms:false,both:false}))
         .finally(()=>clearTimeout(timeout));
     }
@@ -189,8 +189,9 @@
     return new Promise(resolve=>{
       const draft=readCheckoutDraft();
       let fulfillment=Object.prototype.hasOwnProperty.call(rates.OPTIONS,draft.fulfillment)?draft.fulfillment:'shipping';
-      const availableMethods=[...(cardConfig.achAvailable?['ach']:[]),...(cardConfig.cryptoAvailable?['crypto']:[]),...(cardConfig.flytAvailable?['card']:[])];
-      let paymentMethod = draft.paymentMethod;
+      const availableMethods=[...(cardConfig.flytAvailable?['card']:[]),...(cardConfig.achAvailable?['ach']:[]),...(cardConfig.cryptoAvailable?['crypto']:[])];
+      let preferredMethod = cardConfig.flytAvailable ? undefined : draft.paymentMethod;
+      let paymentMethod;
       let paymentAsset=['USDT','BTC','ETH'].includes(draft.paymentAsset)?draft.paymentAsset:'USDT';
       let linkChannel=cardConfig.both?'both':cardConfig.email?'email':'sms';
       const base=subtotal();
@@ -206,9 +207,9 @@
         <section class="nxt-payment-choice" aria-label="Payment options">
           <strong class="nxt-pay-label">Choose a payment method</strong>
           <div class="nxt-payment-methods" role="group" aria-label="Payment method">
-            ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>1. Bank account · ACH</b><span>Pay directly from your U.S. checking or savings account.</span><em>Recommended</em></button>' : ''}
-            ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>2. Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
-            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>3. Debit or credit card</b><span>Pay by card in a secure window. A card handling fee is shown before you pay. Orders from $15 to $1,500.</span></button>' : ''}
+            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>Debit card or credit card</b><span>Pay in a secure window. Review the card handling fee before paying.</span><em>Recommended</em></button>' : ''}
+            ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>Bank account · ACH</b><span>Pay directly from your U.S. checking or savings account.</span><em hidden>Recommended</em></button>' : ''}
+            ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
           </div>
         </section>
         <details class="nxt-shipping-info"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
@@ -250,18 +251,19 @@
       const refresh=()=>{
         const pickup = fulfillment === 'pickup';
         addressSection.hidden = pickup;
-        const supportedMethods = availableMethods.filter(method => !(pickup && method === 'card'));
-        if (!supportedMethods.includes(paymentMethod)) paymentMethod = supportedMethods[0];
-        pickupPaymentNote.hidden = !pickup || !cardConfig.flytAvailable;
+        const fee=feeFor(fulfillment);
+        const totalCents = netCents() + Math.round(fee * 100);
+        const cardInRange = totalCents >= cardConfig.flytMinCents && totalCents <= cardConfig.flytMaxCents;
+        const supportedMethods = availableMethods.filter(method => method !== 'card' || (!pickup && cardInRange));
+        paymentMethod = supportedMethods.includes(preferredMethod) ? preferredMethod : supportedMethods[0];
+        pickupPaymentNote.hidden = !cardConfig.flytAvailable || supportedMethods.includes('card');
         if (!pickupPaymentNote.hidden) {
-          const selected = paymentMethod === 'ach' ? 'Bank account (ACH)' : 'Cryptocurrency';
-          const note = paymentMethod
-            ? selected + ' is selected. Choose shipping to pay by card.'
-            : 'Choose shipping to pay by card.';
-          const message = 'Card payments require carrier tracking. ' + note;
+          const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+          const message = pickup
+            ? 'Card payments require carrier tracking. Choose shipping to pay by card.'
+            : 'Card payments are available for order totals from ' + usd.format(cardConfig.flytMinCents / 100) + ' to ' + usd.format(cardConfig.flytMaxCents / 100) + '.';
           if (pickupPaymentNote.textContent !== message) pickupPaymentNote.textContent = message;
         }
-        const fee=feeFor(fulfillment);
         const savings=overlay.querySelector('#nxtSavings');
         savings.parentElement.hidden=!applied;
         savings.textContent=applied?'−$'+(applied.discountCents/100).toFixed(2):'';
@@ -273,6 +275,8 @@
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-pressed', String(active));
           btn.disabled = !supportedMethods.includes(btn.dataset.payment);
+          const badge = btn.querySelector('em');
+          if (badge) badge.hidden = btn.dataset.payment !== supportedMethods[0];
           if (btn.disabled) btn.setAttribute('aria-describedby', 'nxtPickupPaymentNote');
           else btn.removeAttribute('aria-describedby');
         });
@@ -280,8 +284,8 @@
         linkOptions?.classList.toggle('show',paymentMethod==='card-link');
         smsConsent?.closest('.nxt-link-consent')?.classList.toggle('show',paymentMethod==='card-link'&&(linkChannel==='sms'||linkChannel==='both'));
         overlay.querySelector('#nxtWalletFields').hidden = paymentMethod !== 'crypto';
-        const nextStep = {ach:'Continue to bank details →', card:'Continue to card payment →', crypto:'Continue to crypto payment →'};
-        continueButton.textContent = nextStep[paymentMethod] || 'Payment unavailable for pickup';
+        const nextStep = {ach:'Continue to bank details →', card:'Continue to secure card payment →', crypto:'Continue to crypto payment →'};
+        continueButton.textContent = nextStep[paymentMethod] || 'Payment unavailable for this order';
         continueButton.disabled = continuing || !paymentMethod;
       };
       const promo=overlay.querySelector('#nxtPromo');
@@ -322,7 +326,7 @@
       promo.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyOffer();}});
       const assetSelect=overlay.querySelector('#nxtPaymentAsset');assetSelect.value=paymentAsset;assetSelect.onchange=()=>{paymentAsset=assetSelect.value;refresh();saveDraft();};
       overlay.querySelectorAll('.nxt-fulfillment').forEach(btn=>btn.onclick=()=>{fulfillment=btn.dataset.mode;errorEl.classList.remove('show');refresh();saveDraft();});
-      overlay.querySelectorAll('.nxt-payment-method').forEach(btn=>btn.onclick=()=>{paymentMethod=btn.dataset.payment;errorEl.classList.remove('show');refresh();saveDraft();});
+      overlay.querySelectorAll('.nxt-payment-method').forEach(btn=>btn.onclick=()=>{preferredMethod=btn.dataset.payment;errorEl.classList.remove('show');refresh();saveDraft();});
       overlay.querySelectorAll('.nxt-link-channel').forEach(btn=>btn.onclick=()=>{linkChannel=btn.dataset.channel;errorEl.classList.remove('show');refresh();});
       overlay.querySelectorAll('input,textarea').forEach(input=>input.addEventListener('input',saveDraft));
       overlay.querySelector('.nxt-checkout-cancel').onclick=()=>{finished=true;saveDraft();overlay.remove();resolve(null);};
