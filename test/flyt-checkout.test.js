@@ -114,11 +114,11 @@ test('item lines go to Flyt when they add up; a discount sends one amount', () =
   assert.ok(discounted.description.length <= 200);
 });
 
-test('totals outside Flyt’s $15 to $500 per payment are refused with a way out', () => {
+test('totals outside Flyt’s $15 to $1,500 per payment are refused with a way out', () => {
   assert.throws(() => flyt.assertAmountInRange(1499), /at least \$15\.00.*another payment method/);
   assert.doesNotThrow(() => flyt.assertAmountInRange(1500));
-  assert.doesNotThrow(() => flyt.assertAmountInRange(50000));
-  assert.throws(() => flyt.assertAmountInRange(50001), /up to \$500\.00.*another payment method/);
+  assert.doesNotThrow(() => flyt.assertAmountInRange(150000));
+  assert.throws(() => flyt.assertAmountInRange(150001), /up to \$1,500\.00.*another payment method/);
 });
 
 test('signatures: valid, wrong secret and stale timestamps', () => {
@@ -185,8 +185,8 @@ test('an order is refused before Flyt is called when terms, total or range are w
     assert.equal(noConsent.code, 400); assert.match(noConsent.json().error, /terms/);
     const changed = await startPayment(body({ confirmedTotalCents:6600 }));
     assert.equal(changed.code, 409);
-    const large = await startPayment(body({ items:[{ key:'bpc157-10::0', qty:20 }], confirmedTotalCents:110000 }));
-    assert.equal(large.code, 400); assert.match(large.json().error, /\$500\.00/);
+    const large = await startPayment(body({ items:[{ key:'bpc157-10::0', qty:20 }, { key:'bpc157-10::0', qty:10 }], confirmedTotalCents:165000 }));
+    assert.equal(large.code, 400); assert.match(large.json().error, /\$1,500\.00/);
     const badZip = await startPayment(body({ customer:{ ...buyer, zip:'ABC' } }));
     assert.equal(badZip.code, 400);
     assert.equal(state.flyt.length, 0);

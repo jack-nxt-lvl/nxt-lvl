@@ -337,4 +337,4 @@ On Flyt's Developers page:
 - Webhook URL: `https://www.nxtlvl-research.com/api/flyt-webhook`
 - Checkout overlay sites: `https://www.nxtlvl-research.com` and `https://nxtlvl-research.com` (plus the Preview address for testing).
 
-Limits: Flyt takes $15.00 to $500.00 per payment; outside that the buyer is told to choose another method. When an order ships, add its tracking number to the payment on Flyt's dashboard: the payout for it waits until then.
+Limits: Flyt takes $15.00 to $1,500.00 per payment; outside that the buyer is told to choose another method. When an order ships, add its tracking number to the payment on Flyt's dashboard: the payout for it waits until then.
