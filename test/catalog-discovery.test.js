@@ -91,10 +91,13 @@ test('the batch-report cache exception follows generic HTML caching',()=>{
 
 test('multipack choices retain the precise material, quantity and trusted checkout total',()=>{
  const html=read('research-multipacks.html');
- const choices=[...html.matchAll(/href="\/\?product=([^&]+)&amp;qty=(\d+)#menu" aria-label="Choose [^"]+ for \$(\d+\.\d{2})"/g)];
+ const choices=[...html.matchAll(/href="(\/research\/[^"?]+)\?qty=(\d+)#purchaseTitle" aria-label="Choose [^"]+ for \$(\d+\.\d{2})"/g)];
+ const idsByPath=new Map(catalog().map(product=>[product.path,product.id]));
  assert.equal(choices.length,24);
  assert.equal(new Set(choices.map(m=>m[1])).size,8);
- for(const [,id,quantity,displayed] of choices){
+ for(const [,url,quantity,displayed] of choices){
+  const id=idsByPath.get(url);
+  assert.ok(id,url);
   assert.ok([3,5,10].includes(Number(quantity)));
   const actual=normalizeOrder([{key:id+'::'+(Number(quantity)-1),qty:1}],'shipping');
   assert.equal(Math.round(Number(displayed)*100),actual.subtotalCents,id+' '+quantity);

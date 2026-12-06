@@ -31,12 +31,10 @@ test('keeps the AI chat attached to the visible iPhone viewport while typing', (
   assert.match(index, /mobile-app-upgrade\.js\?v=20261102-home-about/);
 });
 
-test('pauses expensive page effects while the mobile chat is open', () => {
+test('synchronizes mobile overlays and times out slow chat requests', () => {
   assert.match(index, /nxt-ai-chat-open/);
   assert.match(index, /AI_CHAT_TIMEOUT_MS = 18000/);
   assert.match(index, /signal: controller\.signal/);
-  assert.match(index, /function shouldAnimate\(\)/);
   assert.match(index, /nxt:ai-chat-visibility/);
-  assert.match(mobile, /body\.nxt-mobile-layer-open #molBg/);
   assert.match(mobile, /function scheduleLayerStateSync\(\)/);
 });

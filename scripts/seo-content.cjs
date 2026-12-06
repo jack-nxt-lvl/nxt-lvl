@@ -29,7 +29,7 @@ function vialComparison(products, {head, nav, footer}) {
   const page = origin + vialComparisonPath;
   const image = origin + images.url(small.product.id, 960);
   const graph = [
-    {'@type':'WebPage','@id':page+'#page',url:page,name:title,description,image,about:sizes.map(({product}) => ({'@id':origin+product.path+'#product'}))},
+    {'@type':'WebPage','@id':page+'#page',url:page,name:title,description,image,about:sizes.map(({product}) => ({'@id':origin+product.path+'#material'}))},
     breadcrumbs('GHK-Cu vial comparison', vialComparisonPath)
   ];
   const header = head(title,description,vialComparisonPath,graph)
@@ -68,20 +68,34 @@ function vialComparison(products, {head, nav, footer}) {
 
 function enhanceProduct(html, p) {
   const parent = categories.find(group => group.select(p));
+  const reference = research.get(p.id);
   const label = p.name.replace(' — ',' ').replace(/(\d)(mg|mL|IU)\b/gi,'$1 $2');
   const title = label + (p.category === 'supplies' ? ' | Laboratory Supplies' : ' Research Vial') + ' | NXT LVL';
   const trail = `<p class="crumbs"><a href="/">Home</a> / <a href="${parent.path}">${esc(parent.name)}</a> / ${esc(p.name)}</p>`;
   html = html.replace(/<(p|div) class="crumbs">[\s\S]*?<\/\1>/g,'');
   html = html.replace('<!-- product-visual:start -->', () => trail+'<!-- product-visual:start -->');
-  const description = `${label} from ${money(p.options[0].cents)} per vial. Compare quantity prices, specifications and lot documentation. Laboratory research only; U.S. shipping.`;
+  const description = reference.meta;
   html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>'+esc(title)+'</title>')
-    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g,(_,a,b)=>a+esc(title)+b)
-    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g,(_,a,b)=>a+esc(description)+b);
+    .replace(/(<meta property="og:title" content=")[^"]*(")/g,(_,a,b)=>a+esc(title)+b)
+    .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/g,(_,a,b)=>a+esc(description)+b)
+    .replace(/<meta name="twitter:(?:title|description)" content="[^"]*">/g, '')
+    .replace(/<meta name="twitter:card" content="[^"]*">/, tag => tag + `<meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}">`);
   const url = origin+p.path;
+  const imagePath = images.url(p.id,960);
+  const breadcrumb = { ...breadcrumbs(p.name,p.path,parent), '@id':url+'#breadcrumbs' };
+  const page = {
+    '@type':'WebPage', '@id':url+'#page', name:title, url, description,
+    isPartOf:{'@id':origin+'/#website'}, about:{'@id':url+'#material'},
+    breadcrumb:{'@id':breadcrumb['@id']}, citation:reference.sources.map(key=>research.sources[key][0])
+  };
+  if (imagePath) {
+    page.primaryImageOfPage = { '@type':'ImageObject', contentUrl:origin+imagePath };
+  }
+  // Describe the research material for organic discovery without asking Google to surface a shopping offer.
   const graph = [
-    {'@type':'WebPage','@id':url+'#page',name:title,url,description,isPartOf:{'@id':origin+'/#website'},mainEntity:{'@id':url+'#product'},citation:research.get(p.id).sources.map(key=>research.sources[key][0])},
-    {'@type':'Product','@id':url+'#product',name:p.name,description,sku:p.id,url,image:[origin+images.url(p.id,960)],brand:{'@type':'Brand',name:'NXT LVL Research'},category:p.category==='supplies'?'Laboratory research supplies':'Laboratory research materials',additionalProperty:[{'@type':'PropertyValue',name:'Labeled amount per vial',value:p.amount},{'@type':'PropertyValue',name:'Format',value:p.form}],offers:{'@type':'Offer',url,price:(p.options[0].cents/100).toFixed(2),priceCurrency:'USD',priceSpecification:{'@type':'UnitPriceSpecification',priceType:'https://schema.org/StrikethroughPrice',price:Number(p.pricing[0].price).toFixed(2),priceCurrency:'USD'},itemCondition:'https://schema.org/NewCondition',...(p.badge==='In stock'?{availability:'https://schema.org/InStock'}:{}),seller:{'@id':origin+'/#organization'}}},
-    breadcrumbs(p.name,p.path,parent)
+    page,
+    {'@type':'Thing','@id':url+'#material',name:p.name,identifier:p.id},
+    breadcrumb
   ];
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
   html = html.replace('</head>',`<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script></head>`);

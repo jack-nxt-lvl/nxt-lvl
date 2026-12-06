@@ -145,7 +145,7 @@ test('browser registration preserves materials, is idempotent and matches truste
 test('public deals match server totals and are discoverable without false stock or outcome claims',()=>{
  const html=read('research-package-deals.html');
  assert.equal((html.match(/In stock · Save 5% · 2 separate vials/g)||[]).length,expected.length);
- const choices=[...html.matchAll(/href="\/\?product=([^#]+)#menu" aria-label="Choose [^"]+ for \$(\d+\.\d{2})"/g)];
+ const choices=[...html.matchAll(/<form action="\/#menu" method="get"><input type="hidden" name="product" value="([^"]+)"><button class="deal-select" type="submit" aria-label="Choose [^"]+ for \$(\d+\.\d{2})"/g)];
  assert.equal(choices.length,expected.length);
  for(const [,id,displayed] of choices){
   assert.equal(Math.round(Number(displayed)*100),normalizeOrder([{key:id+'::0',qty:1}],'shipping').subtotalCents);

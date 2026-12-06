@@ -10,14 +10,9 @@ if (typeof module === 'object' && module.exports) module.exports = catalogMatche
   document.documentElement.dataset.nxtCatalogQuantityV1 = '1';
 
   const pricingApi = window.NxtQuantityPricing;
-  if (!pricingApi || typeof compounds === 'undefined' || !Array.isArray(compounds)) return;
+  if (!pricingApi || !catalogMatcher || typeof compounds === 'undefined' || !Array.isArray(compounds)) return;
 
   pricingApi.applyQuantityPricing(compounds);
-
-  const activeFilter = document.querySelector('#filterBar .filter-btn.active');
-  const activeCall = activeFilter && activeFilter.getAttribute('onclick') || '';
-  const activeMatch = activeCall.match(/filterByCategory\('([^']+)'/);
-  if (typeof renderGrid === 'function') renderGrid(activeMatch ? activeMatch[1] : 'all');
 
   const menuHeader = document.querySelector('#menu .section-header');
   let wrap = document.querySelector('.premium-search, .nxt-product-search');
@@ -183,6 +178,9 @@ if (typeof module === 'object' && module.exports) module.exports = catalogMatche
     input.focus();
   });
 
+  initializeCatalog(showAll ? featuredCount : undefined);
+  loadRequestedProduct();
+
   if (grid) {
     let queued = false;
     new MutationObserver(() => {
@@ -195,15 +193,5 @@ if (typeof module === 'object' && module.exports) module.exports = catalogMatche
     }).observe(grid, { childList: true });
   }
 
-  // Deferred product scripts can register additional vials after the first grid render.
-  document.addEventListener('DOMContentLoaded', () => {
-    const lateProducts = compounds.filter(product => product.pricing[0]?.regularPrice == null);
-    if (!lateProducts.length) return;
-    pricingApi.applyQuantityPricing(lateProducts);
-    renderGrid(selectedCategory());
-    applySearch();
-  }, { once: true });
-
-  loadRequestedProduct();
 })();
 

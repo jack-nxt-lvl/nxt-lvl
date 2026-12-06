@@ -16,7 +16,7 @@
 .deal-total s { color: var(--muted); }
 .deal-total strong { font-size: clamp(1.5rem, 3vw, 1.95rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .deal-pricing .deal-saving { color: var(--deep); }
-.deal-card .deal-select { display: flex; justify-content: space-between; align-self: stretch; margin-top: 12px; }
+.deal-card .deal-select { display: flex; justify-content: space-between; width: 100%; margin-top: 12px; }
 .deal-card .deal-note { margin-top: 9px; font-size: .8rem; }
 .deal-supply { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 18px; margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sea); }
 .deal-supply > div { flex: 1 1 340px; min-width: 0; }

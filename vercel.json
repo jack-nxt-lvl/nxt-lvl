@@ -164,6 +164,14 @@
       ]
     },
     {
+      "source": "/entry.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/entry/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/:page((?!entry(?:/|$)|entry\\.html$|api(?:/|$)|_vercel(?:/|$)|\\.well-known(?:/|$)).*\\.pdf)",
       "headers": [
         {
@@ -202,11 +210,18 @@
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" }
       ]
     }
   ],
   "redirects": [
+    {
+      "source": "/:path((?!api(?:/|$)|entry(?:/|$)|entry\\.html$|approved-checkout\\.html$|reviewed-order\\.html$|_vercel(?:/|$)|\\.well-known(?:/|$)).*)",
+      "has": [{ "type": "host", "value": { "eq": "nxt-lvl-navy.vercel.app" } }],
+      "destination": "https://www.nxtlvl-research.com/:path",
+      "permanent": true
+    },
     {
       "source": "/index.html",
       "destination": "/",
