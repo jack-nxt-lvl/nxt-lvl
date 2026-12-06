@@ -4,6 +4,7 @@ body.storefront-refresh {
   --store-paper: #fff;
   --store-ink: #102525;
   --store-muted: #506661;
+  --store-product-text: #344944;
   --store-line: #d7e1dc;
   --store-teal: #0f5c54;
   --store-teal-dark: #0c483f;
@@ -456,9 +457,12 @@ body.miami-site.storefront-refresh #compoundGrid .compound-card:hover { border-c
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+.storefront-refresh :is(.pro-card-image, .best-deal, .pro-modal-image) .product-packshot {
+  filter: brightness(.94) contrast(1.16);
+}
 .storefront-refresh .pro-card-image .product-packshot {
   max-height: 100%;
-  padding: 7px 16%;
+  padding: 5px 8%;
   transition: transform .2s ease;
 }
 .storefront-refresh .pro-card-image:hover .product-packshot { transform: scale(1.035); }
@@ -474,9 +478,8 @@ body.miami-site.storefront-refresh #compoundGrid .card-name {
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
-.storefront-refresh .card-name a,
-.storefront-refresh .card-name button {
-  color: inherit !important;
+body.miami-site.storefront-refresh #compoundGrid .card-name :is(a, button) {
+  color: var(--store-ink) !important;
   background: transparent;
   border: 0;
   border-radius: 3px;
@@ -486,12 +489,15 @@ body.miami-site.storefront-refresh #compoundGrid .card-name {
   text-decoration: none;
   cursor: pointer;
 }
-.storefront-refresh .card-name :is(a, button):hover { color: var(--store-teal) !important; text-decoration: underline; }
+body.miami-site.storefront-refresh #compoundGrid .card-name :is(a, button):hover {
+  color: var(--store-teal) !important;
+  text-decoration: underline;
+}
 body.miami-site.storefront-refresh #compoundGrid .card-aka {
   display: block !important;
   margin: 0 0 13px !important;
-  color: var(--store-muted) !important;
-  font: 500 13px/1.45 Inter, sans-serif !important;
+  color: var(--store-product-text) !important;
+  font: 550 13px/1.45 Inter, sans-serif !important;
 }
 
 body.miami-site.storefront-refresh #compoundGrid .card-footer {
@@ -514,7 +520,7 @@ body.miami-site.storefront-refresh #compoundGrid .card-price {
   letter-spacing: -.04em;
 }
 .storefront-refresh #compoundGrid .card-price :is(s, span) {
-  color: var(--store-muted) !important;
+  color: var(--store-product-text) !important;
   font: 500 12px/1.4 Inter, sans-serif;
   letter-spacing: 0;
 }
@@ -841,7 +847,7 @@ body.miami-site.storefront-refresh .ai-chat-toggle svg { stroke: currentColor !i
 
 @media (max-width: 480px) {
   .storefront-refresh .home-cart-label { display: none; }
-  .storefront-refresh .pro-card-image { margin-bottom: 11px; aspect-ratio: 1.15; }
+  .storefront-refresh .pro-card-image { margin-bottom: 11px; aspect-ratio: 1; }
   body.miami-site.storefront-refresh #compoundGrid .compound-card { --card-pad: 10px; }
   body.miami-site.storefront-refresh #compoundGrid .card-aka { font-size: 12px !important; }
   body.miami-site.storefront-refresh #compoundGrid .card-atc-row { margin-top: 9px !important; }
