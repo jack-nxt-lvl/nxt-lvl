@@ -109,7 +109,7 @@ function coastalPage(html, isCollection = false) {
    .replace(/[ \t]+$/gm, '')
    .replace(/<meta name="theme-color" content="[^\"]*">/, '<meta name="theme-color" content="#f5f7f5">')
    .replace(/<body class="([^"]+)">/, (tag, classes) => classes.includes('coastal-catalog') ? tag : `<body class="${classes} coastal-catalog${isCollection ? ' coastal-collection' : ''}">`)
-   .replace('</head>', '<link rel="stylesheet" href="/coastal-catalog.css?v=20261206"></head>');
+   .replace('</head>', '<link rel="stylesheet" href="/coastal-catalog.css?v=20261206-print-contrast"></head>');
 }
 function coastalCollection(html) {
  return coastalPage(html.replace(nav, coastalNav(false)).replace(/<p class="crumbs">/, '<p class="crumbs" id="catalog-content" tabindex="-1">'), true);
@@ -119,8 +119,8 @@ function directoryCard(p, category = false) {
  const destination = p.path + (category ? '#purchaseTitle' : '');
  const reference = category ? `<s aria-label="Regular price">${money(Math.round(p.pricing[0].price * 100))}</s>` : 'From';
  return `<article class="directory-card"${attributes}>
-  <div class="directory-card-media"><a class="pro-card-image" href="${p.path}" tabindex="-1" aria-hidden="true">${productImages.image(p,{sizes:'(max-width:600px) 46vw, (max-width:900px) 32vw, 280px'})}</a>${p.badge ? `<div class="directory-card-stock"><p class="eyebrow">${esc(p.badge)}</p></div>` : ''}</div>
-  <div class="directory-card-info"><p class="directory-card-form">${esc(p.form)}</p><h2><a href="${p.path}">${esc(p.name)}</a></h2><p class="directory-card-amount">${esc(p.amount)}</p>
+  <div class="directory-card-media"><a class="pro-card-image" href="${p.path}" tabindex="-1" aria-hidden="true">${productImages.image(p,{sizes:'(max-width:600px) 46vw, (max-width:900px) 32vw, 280px'})}</a></div>
+  <div class="directory-card-info"><p class="directory-card-form">${esc(p.form)}</p><h2><a href="${p.path}">${esc(p.name)}</a></h2><p class="directory-card-amount">${esc(p.amount)}</p>${p.badge ? `<div class="directory-card-stock"><p class="eyebrow">${esc(p.badge)}</p></div>` : ''}
   <div class="directory-card-bottom"><span>${reference} <strong>${money(p.options[0].cents)}</strong> / vial</span><a href="${destination}" aria-label="View ${esc(p.name)} pack options">View options <span aria-hidden="true">→</span></a></div></div>
 </article>`;
 }
