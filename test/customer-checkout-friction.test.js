@@ -132,6 +132,7 @@ function fixture({ draft, empty = false, config = {}, offer } = {}) {
     dispatchEvent(event) { events.push(event); steps.push(event.type); for (const fn of listeners.get(event.type) || []) fn(event); return true; },
     startDirectWalletCheckout:async asset => payments.push({method:'crypto', asset, details:window.nxtCheckoutDetails}),
     NxtGmsCheckout:{start:async (details, items) => payments.push({method:'ach', details, items})},
+    NxtFlytCheckout:{start:async (details, items) => payments.push({method:'card', details, items})},
     resumeDirectWalletCheckout:() => false };
   const sessionStorage = { getItem:key => store.get(key) ?? null, removeItem:key => store.delete(key),
     setItem(key, value) { writes.push({key, value}); store.set(key, value); } };
@@ -346,4 +347,28 @@ test('editing a code invalidates an older coupon response and a cancelled form n
   await cancel(current);
   requests[1]({discountCents:550,discountedSubtotalCents:4950}); await second;
   assert.equal(f.payments.length, 0); assert.equal(f.document.querySelector('.nxt-checkout-overlay'), null);
+});
+
+test('card checkout through Flyt is offered only when configured and starts with the priced cart', async () => {
+  const off = fixture(), o = await open(off);
+  assert.equal(o.overlay.querySelector('[data-payment="card"]'), null);
+  await cancel(o);
+  const f = fixture({config:{flytAvailable:true, flytBase:'https://flyt-vendor-app-staging.fly.dev'}}), current = await open(f);
+  assert.deepEqual(current.overlay.querySelectorAll('.nxt-payment-method').map(el => el.dataset.payment), ['ach','crypto','card']);
+  assert.equal(current.overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
+  await current.overlay.querySelector('[data-payment="card"]').click();
+  assert.equal(current.overlay.querySelector('#nxtWalletFields').hidden, true);
+  assert.match(current.overlay.querySelector('.nxt-checkout-continue').textContent, /card payment/);
+  await fill(current.overlay);
+  await Promise.all([current.overlay.querySelector('.nxt-checkout-continue').click(), current.completion]);
+  assert.equal(f.payments.length, 1);
+  assert.equal(f.payments[0].method, 'card');
+  assert.equal(f.payments[0].details.researchConsent.attestation, true);
+  assert.equal(JSON.stringify(f.payments[0].items), JSON.stringify([{key:'bpc157-10::0', productId:'bpc157-10', pricingIndex:0, qty:1}]));
+});
+
+test('card checkout alone keeps checkout open when ACH and crypto are off', async () => {
+  const f = fixture({config:{achAvailable:false, cryptoAvailable:false, flytAvailable:true, flytBase:'https://pay.flyt-tech.com'}}), current = await open(f);
+  assert.deepEqual(current.overlay.querySelectorAll('.nxt-payment-method').map(el => el.dataset.payment), ['card']);
+  await cancel(current);
 });

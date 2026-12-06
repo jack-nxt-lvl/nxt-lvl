@@ -321,3 +321,20 @@ enable new Plaid payments for this GMS setup.
 Use the private operator command `node scripts/research-review.cjs approve-view RR-reference evidence.json private-link.txt` for a pending order after independent review. Share the resulting link only with the verified purchaser. The link opens on checkout.nxtlvl-research.com. It automatically checks the saved approval, purchaser, fulfillment, price, items and expiry. This link can display an order summary only. Reissue rotates its token and revoke invalidates it. GMS uses a separate token and its existing debit authorization.
 
 On first verified access, the API pins the complete Polygon payout address to the approved order, preserving its expiry and revocation state. Reopening the order cannot replace that address. The checkout resolves private links via `https://api.nxtlvl-research.com/reviewed-order`. The read-only `/status` route checks the dedicated provider directory and shows the configured Polygon wallet suffix. Set `PAYGATE_API_ORIGIN` and `PAYGATE_POLYGON_PAYOUT_ADDRESS` on the Vercel project. Neither setting enables charges or payout transfers.
+
+## Flyt card checkout (December 6, 2026)
+
+Card payments through Flyt (https://pay.flyt-tech.com). The checkout shows a third option, **Debit or credit card**, only when Flyt is configured. The server prices the cart (`api/create-flyt-payment.js`, the same pricing and research-terms checks as direct ACH), stores the order in Redis under `nxt:flyt:v1:order:<order id>` and creates a Flyt payment. The buyer pays in Flyt's overlay (`flyt-checkout.js` loads Flyt's `flyt.js`) without leaving the site. Only Flyt's signed webhook (`api/flyt-webhook.js`) marks the order paid and emails the merchant (`ORDER_NOTIFICATION_EMAIL`) and the buyer. A paid notice that does not match the stored order (amount, payment id, test vs live) sends the merchant a "needs review" email instead.
+
+Vercel environment variables (Production, and Preview for testing):
+
+- `FLYT_API_KEY`: the secret key from Flyt's Developers page. `flyt_sk_test_…` talks to Flyt's test environment (https://flyt-vendor-app-staging.fly.dev); `flyt_sk_live_…` to live Flyt. A test key never switches card checkout on in Production.
+- `FLYT_WEBHOOK_SECRET`: the `flyt_whsec_…` signing secret from the same page.
+- `FLYT_CHECKOUT_ENABLED=true` switches the option on once both are set.
+
+On Flyt's Developers page:
+
+- Webhook URL: `https://www.nxtlvl-research.com/api/flyt-webhook`
+- Checkout overlay sites: `https://www.nxtlvl-research.com` and `https://nxtlvl-research.com` (plus the Preview address for testing).
+
+Limits: Flyt takes $15.00 to $500.00 per payment; outside that the buyer is told to choose another method. When an order ships, add its tracking number to the payment on Flyt's dashboard: the payout for it waits until then.

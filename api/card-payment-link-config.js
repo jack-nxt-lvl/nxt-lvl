@@ -1,6 +1,7 @@
 const ach = require('../lib/gms-ach');
 const cryptoAccess = require('../lib/crypto-checkout-access');
 const { cardLinkCapabilities } = require('../lib/hosted-card-link');
+const flyt = require('../lib/flyt');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -11,5 +12,5 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   const [cryptoAvailable, achAvailable] = await Promise.all([cryptoAccess.ready(), ach.publicAvailable()]);
-  return res.end(JSON.stringify({ ...cardLinkCapabilities(), cryptoAvailable, achAvailable, achProvider: 'gms', researchConsentVersion: cryptoAccess.POLICY_VERSION }));
+  return res.end(JSON.stringify({ ...cardLinkCapabilities(), cryptoAvailable, achAvailable, achProvider: 'gms', flytAvailable: flyt.flytConfigured(), flytBase: flyt.flytConfigured() ? flyt.flytBase() : null, researchConsentVersion: cryptoAccess.POLICY_VERSION }));
 };
