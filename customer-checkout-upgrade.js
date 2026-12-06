@@ -113,6 +113,10 @@
     return loadCheckoutDependency({src:'/gms-checkout.js?v=20261203-ach-first',selector:'script[data-nxt-gms-ach]',marker:'data-nxt-gms-ach',ready:()=>Boolean(window.NxtGmsCheckout),label:'GMS bank checkout'});
   }
 
+  function loadFlytCheckout(){
+    return loadCheckoutDependency({src:'/flyt-checkout.js?v=20261206-flyt-card',selector:'script[data-nxt-flyt-checkout]',marker:'data-nxt-flyt-checkout',ready:()=>Boolean(window.NxtFlytCheckout),label:'Card checkout'});
+  }
+
   function loadPreviousBankCheckout(){
     return loadCheckoutDependency({src:'/plaid-checkout.js?v=20261120-recovery',selector:'script[data-nxt-ach]',marker:'data-nxt-ach',ready:()=>Boolean(window.NxtPlaidCheckout),label:'Previous bank payment'});
   }
@@ -122,8 +126,8 @@
       const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
       cardLinkConfigPromise=fetch('/api/card-payment-link-config',{headers:{Accept:'application/json'},signal:controller.signal})
         .then(response=>response.ok?response.json():Promise.reject(new Error('Unavailable')))
-        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true&&data.achProvider==='gms',achProvider:data.achProvider,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
-        .catch(()=>({cryptoAvailable:false,available:false,email:false,sms:false,both:false}))
+        .then(data=>({cryptoAvailable:data.cryptoAvailable===true,achAvailable:data.achAvailable===true&&data.achProvider==='gms',flytAvailable:data.flytAvailable===true&&typeof data.flytBase==='string',flytBase:data.flytBase,achProvider:data.achProvider,available:Boolean(data.available),email:Boolean(data.email),sms:Boolean(data.sms),both:Boolean(data.both||data.email&&data.sms)}))
+        .catch(()=>({cryptoAvailable:false,flytAvailable:false,available:false,email:false,sms:false,both:false}))
         .finally(()=>clearTimeout(timeout));
     }
     return cardLinkConfigPromise;
@@ -185,7 +189,7 @@
     return new Promise(resolve=>{
       const draft=readCheckoutDraft();
       let fulfillment=Object.prototype.hasOwnProperty.call(rates.OPTIONS,draft.fulfillment)?draft.fulfillment:'shipping';
-      const availableMethods=[...(cardConfig.achAvailable?['ach']:[]),...(cardConfig.cryptoAvailable?['crypto']:[])];
+      const availableMethods=[...(cardConfig.achAvailable?['ach']:[]),...(cardConfig.cryptoAvailable?['crypto']:[]),...(cardConfig.flytAvailable?['card']:[])];
       let paymentMethod=availableMethods.includes(draft.paymentMethod)?draft.paymentMethod:(cardConfig.achAvailable?'ach':availableMethods[0]);
       let paymentAsset=['USDT','BTC','ETH'].includes(draft.paymentAsset)?draft.paymentAsset:'USDT';
       let linkChannel=cardConfig.both?'both':cardConfig.email?'email':'sms';
@@ -204,6 +208,7 @@
           <div class="nxt-payment-methods" role="group" aria-label="Payment method">
             ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>1. Bank account · ACH</b><span>Pay directly from your U.S. checking or savings account.</span><em>Recommended</em></button>' : ''}
             ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>2. Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
+            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>3. Debit or credit card</b><span>Pay by card in a secure window. A card handling fee is shown before you pay. Orders from $15 to $500.</span></button>' : ''}
           </div>
         </section>
         <details class="nxt-shipping-info"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
@@ -247,9 +252,9 @@
         overlay.querySelectorAll('.nxt-link-channel').forEach(btn=>btn.classList.toggle('active',btn.dataset.channel===linkChannel));
         linkOptions?.classList.toggle('show',paymentMethod==='card-link');
         smsConsent?.closest('.nxt-link-consent')?.classList.toggle('show',paymentMethod==='card-link'&&(linkChannel==='sms'||linkChannel==='both'));
-        const bank=paymentMethod==='ach';
-        overlay.querySelector('#nxtWalletFields').hidden=bank;
-        continueButton.textContent=bank ? 'Continue to bank details →' : 'Continue to crypto payment →';
+        const bank=paymentMethod==='ach',card=paymentMethod==='card';
+        overlay.querySelector('#nxtWalletFields').hidden=bank||card;
+        continueButton.textContent=bank ? 'Continue to bank details →' : card ? 'Continue to card payment →' : 'Continue to crypto payment →';
       };
       const promo=overlay.querySelector('#nxtPromo');
       const email=overlay.querySelector('#nxtEmail');
@@ -341,7 +346,7 @@
     try{
       cardLinkConfigPromise=null;
       const config=await loadCardLinkConfig();
-      if(!config.cryptoAvailable && !config.achAvailable){
+      if(!config.cryptoAvailable && !config.achAvailable && !config.flytAvailable){
         const overlay=document.createElement('div');overlay.className='nxt-checkout-overlay';
         overlay.innerHTML='<div class="nxt-checkout-card" role="dialog" aria-modal="true" aria-labelledby="cryptoUnavailableTitle"><div class="nxt-checkout-kicker">Payment service status</div><h2 id="cryptoUnavailableTitle">Checkout is temporarily unavailable</h2><p class="nxt-checkout-intro">We cannot generate verified payment instructions right now. Your cart is saved. Please contact support before sending funds, and do not reuse an old payment address or quote.</p><p><a href="sms:+17542907210">Text 754-290-7210</a> · <a href="tel:+17542907210">Call support</a></p><div class="nxt-checkout-actions"><button type="button" class="nxt-checkout-cancel">Close</button></div></div>';
         overlay.querySelector('button').onclick=()=>overlay.remove();document.body.appendChild(overlay);overlay.querySelector('button').focus();return;
@@ -354,6 +359,11 @@
     if(details.paymentMethod==='ach'){
       try {await loadBankCheckout();await window.NxtGmsCheckout.start(details,compactCart());}
       catch(error){showCardLinkError(error.message || 'Unable to open bank checkout.');}
+      return;
+    }
+    if(details.paymentMethod==='card'){
+      try {await loadFlytCheckout();await window.NxtFlytCheckout.start(details,compactCart());}
+      catch(error){showCardLinkError(error.message || 'Unable to open card checkout.');}
       return;
     }
     window.nxtCheckoutDetails=details;
@@ -402,6 +412,12 @@
       loadBankCheckout().catch(()=>{});
     }
   }catch(_){}
+  if(reviewUrl.searchParams.get('flyt_payment')==='complete'){
+    const orderId=reviewUrl.searchParams.get('order_id')||'';
+    ['flyt_payment','order_id','flyt_payment_id'].forEach(name=>reviewUrl.searchParams.delete(name));
+    window.history.replaceState(null,'',reviewUrl.pathname+reviewUrl.search+reviewUrl.hash);
+    if(/^NXT-[A-Z0-9]+-[A-F0-9]{6}$/.test(orderId))loadFlytCheckout().then(()=>window.NxtFlytCheckout.showReturned(orderId)).catch(()=>{});
+  }
   if(reviewUrl.searchParams.get('cart')==='review'){
     reviewUrl.searchParams.delete('cart');
     window.history.replaceState(null,'',reviewUrl.pathname+reviewUrl.search+reviewUrl.hash);
