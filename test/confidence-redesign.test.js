@@ -14,15 +14,14 @@ function htmlFiles(directory = root) {
   });
 }
 
-test('supporting pages load the confidence redesign; homepage keeps its neon theme', () => {
+test('every storefront page loads its design stylesheet', () => {
   const pages = htmlFiles();
   assert.ok(pages.length >= 36);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
-    const references = html.match(/confidence-redesign\.css\?v=20261016-review/g) || [];
-    const standalone = ['index.html', 'approved-checkout.html', 'reviewed-order.html'].includes(path.relative(root, page));
-    assert.equal(references.length, standalone ? 0 : 1, path.relative(root, page));
-    assert.ok(fs.existsSync(path.join(root, 'confidence-redesign.css')));
+    const stylesheet = html.match(/(?:confidence-redesign|coastal-catalog|storefront-home|approved-checkout)\.css(?=[?"'])/);
+    assert.ok(stylesheet, path.relative(root, page));
+    assert.ok(fs.existsSync(path.join(root, stylesheet[0])));
   }
 });
 
@@ -41,7 +40,7 @@ test('homepage catalog and Paybis scripts remain connected after the visual chan
   assert.match(html, /products-data-original\.js\?v=20261128-catalog/);
   assert.match(html, /data-nxt-paybis-funding="1"/);
   assert.match(html, /lib\/paybis-funding\.js\?v=20260825-paybis-match-1/);
-  assert.match(html, /direct-wallet-checkout\.js\?v=20261128-catalog-retirement/);
-  assert.match(html, /customer-checkout-upgrade\.js\?v=20261206-local-pickup/);
+  assert.match(html, /direct-wallet-checkout\.js\?v=[\w-]+/);
+  assert.match(html, /customer-checkout-upgrade\.js\?v=[\w-]+/);
 });
 

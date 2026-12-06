@@ -50,7 +50,7 @@ test('the nationwide New Year’s peptide sale is linked and readable in initial
   assert.match(page,/all 50 states/);
   assert.doesNotMatch(page,/Washington,? D\.?C\.?|and D\.C\./i);
  }
- assert.match(read('index.html'),/href="\/research-peptides.html">Shop the New Year’s peptide sale/);
+ assert.match(home,/href="\/research-peptides.html">Browse the sale/);
 });
 
 test('sitemap contains only existing canonical indexable pages and real product images',()=>{

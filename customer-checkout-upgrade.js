@@ -20,28 +20,55 @@
     try{sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);}catch(_){}
   });
 
-  const style = document.createElement('style');
-  style.textContent = `
-    .nxt-checkout-overlay [hidden]{display:none!important}.nxt-checkout-card label{display:block;font-size:12px;color:#d9d7e3;line-height:1.6}.nxt-research-fields{margin:16px 0}.nxt-checkout-card textarea{width:100%;box-sizing:border-box;background:#15151f;color:white;border:1px solid #6d6088;border-radius:8px;padding:12px;font:inherit}.nxt-checkout-card a{color:#c4b5fd;text-decoration:underline}.nxt-approval-entry{margin:18px 0;padding:14px;border:1px solid #6d6088;border-radius:12px}.nxt-approval-entry summary{cursor:pointer;padding:8px}.nxt-approval-entry p{font-size:12px}.nxt-checkout-card .nxt-research-attestation{display:flex;gap:12px;margin:18px 0}.nxt-research-attestation input{width:20px!important;height:20px;min-height:20px!important;flex-shrink:0;margin-top:4px}.nxt-checkout-card select{width:100%;min-height:50px;margin:8px 0 10px;padding:12px;background:#15151f;color:white;border:1px solid #7962a7;border-radius:10px;font-size:16px}.nxt-checkout-card [aria-invalid=true]{border-color:#fca5a5}.nxt-checkout-card :focus-visible{outline:3px solid #b9f5cf;outline-offset:3px}
-    .nxt-checkout-overlay{position:fixed;inset:0;z-index:1000000;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .nxt-checkout-card{width:min(680px,96vw);max-height:94vh;overflow:auto;padding:28px;border-radius:22px;border:1px solid rgba(167,139,250,.34);background:radial-gradient(circle at 50% -15%,rgba(124,58,237,.18),transparent 42%),linear-gradient(155deg,#12121b,#090910);box-shadow:0 38px 110px rgba(0,0,0,.72);color:#fff;position:relative}
-    .nxt-checkout-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#2563eb,#8b5cf6,#d946ef)}
-    .nxt-checkout-kicker{color:#c4b5fd;font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:7px}.nxt-checkout-card h2{font-size:28px;margin:0 0 7px}.nxt-checkout-intro{font-size:12px;line-height:1.55;color:#a5a5b5;margin-bottom:18px}
-    .nxt-fulfillment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.nxt-fulfillment{border:1px solid rgba(255,255,255,.10);border-radius:14px;background:#15151f;padding:15px;cursor:pointer;color:#fff;text-align:left}.nxt-fulfillment.active{border-color:#8b5cf6;box-shadow:0 0 0 2px rgba(124,58,237,.14);background:rgba(124,58,237,.14)}.nxt-fulfillment strong{display:block;font-size:13px}.nxt-fulfillment span{display:block;color:#9999aa;font-size:10px;margin-top:4px}.nxt-fulfillment .price{color:#c4b5fd;font-weight:900;font-size:12px;margin-top:7px}
-    .nxt-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nxt-field-grid .wide{grid-column:1/-1}.nxt-checkout-card input{width:100%;min-height:48px;padding:13px 14px;background:#15151f;border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#fff;font-size:13px;outline:none}.nxt-checkout-card input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(124,58,237,.13)}
-    .nxt-order-summary{margin-top:16px;padding:14px 15px;border:1px solid rgba(167,139,250,.20);border-radius:12px;background:rgba(124,58,237,.06)}.nxt-summary-row{display:flex;justify-content:space-between;gap:12px;color:#aaaabd;font-size:11px;padding:4px 0}.nxt-summary-row.total{border-top:1px solid rgba(255,255,255,.08);margin-top:5px;padding-top:10px;color:#fff;font-size:15px;font-weight:900}.nxt-summary-row.total span:last-child{color:#c4b5fd}.nxt-no-tax{color:#858598;font-size:9.5px;margin-top:7px}
-    .nxt-payment-choice{margin:14px 0 16px}.nxt-pay-label{display:block;margin-bottom:8px;font-size:15px;font-weight:800;color:#f5f3ff}.nxt-payment-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nxt-checkout-card .nxt-payment-method{width:100%;min-height:88px;font-size:14px}.nxt-checkout-card .nxt-payment-method b{font-size:14px}.nxt-checkout-card .nxt-payment-method span{font-size:12px;line-height:1.35}.nxt-checkout-card .nxt-payment-method em{font-size:10px}.nxt-payment-method[data-payment="card"]{grid-column:1/-1}.nxt-payment-method:disabled{opacity:.65;cursor:default}.nxt-payment-method[aria-pressed="true"]{outline:2px solid #a78bfa;outline-offset:1px}.nxt-shipping-info{margin:0 0 14px;color:#b8b6c5;font-size:12px;line-height:1.55}.nxt-shipping-info summary{cursor:pointer;min-height:36px;padding:8px 0}.nxt-shipping-info p{margin:4px 0 8px}.nxt-checkout-card .nxt-final-sale{margin:14px 0 6px;font-size:12px;line-height:1.5}.nxt-checkout-card .nxt-research-attestation{font-size:13px;line-height:1.5}
-    #nxtBankFields[hidden],#nxtWalletFields[hidden]{display:none!important}
-    #nxtBankFields label{display:block;margin:12px 0 5px}#nxtBankFields input,#nxtBankFields textarea,#nxtBankFields select,#nxtPaymentMethod{width:100%;box-sizing:border-box;padding:10px;border:1px solid #575165;border-radius:8px;background:#181820;color:white;font:inherit}#nxtBankFields textarea{min-height:80px}.nxt-payment-choice>strong{display:block;margin-bottom:8px;color:#fff;font-size:12px}.nxt-payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nxt-payment-method{min-height:88px;padding:13px;border:1px solid rgba(255,255,255,.10);border-radius:13px;background:#15151f;color:#fff;text-align:left;cursor:pointer}.nxt-payment-method.active{border-color:#8b5cf6;box-shadow:0 0 0 2px rgba(124,58,237,.14);background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(37,99,235,.10))}.nxt-payment-method b{display:block;font-size:12px}.nxt-payment-method span{display:block;margin-top:4px;color:#a5a5b5;font-size:9.5px;line-height:1.4}.nxt-payment-method em{display:inline-block;margin-top:7px;color:#86efac;font-size:8px;font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.55px}
-    .nxt-link-options{display:none;margin-top:9px;padding:12px;border:1px solid rgba(96,165,250,.25);border-radius:12px;background:rgba(37,99,235,.07)}.nxt-link-options.show{display:block}.nxt-link-options>span{display:block;color:#cbd5e1;font-size:9.5px;line-height:1.45}.nxt-link-channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:9px}.nxt-link-channel{min-height:46px;padding:8px 7px;border:1px solid rgba(255,255,255,.10);border-radius:9px;background:#171722;color:#c7c8d1;font-size:10px;font-weight:850;cursor:pointer}.nxt-link-channel.active{border-color:#60a5fa;background:rgba(37,99,235,.18);color:#fff;box-shadow:0 0 0 2px rgba(96,165,250,.10)}.nxt-link-channel.recommended:after{content:'RECOMMENDED';display:block;margin-top:3px;color:#86efac;font-size:6.5px;letter-spacing:.55px}.nxt-link-consent{display:none;align-items:flex-start;gap:8px;margin-top:10px;color:#aab3c2;font-size:8.5px;line-height:1.45}.nxt-link-consent.show{display:flex}.nxt-link-consent input{width:16px!important;min-height:16px!important;height:16px!important;margin-top:1px;padding:0!important;accent-color:#7c3aed}.nxt-link-provider{margin-top:9px;color:#7f8999;font-size:8px;line-height:1.45}.nxt-link-provider b{color:#b6c2d2}
-    .nxt-checkout-actions{display:grid;grid-template-columns:1fr 1.7fr;gap:9px;margin-top:17px}.nxt-checkout-actions button{min-height:50px;border-radius:11px;border:0;font-weight:850;cursor:pointer}.nxt-checkout-cancel{background:#242431;color:#aaa}.nxt-checkout-continue{background:linear-gradient(100deg,#7c3aed,#9f55ff 55%,#6d28d9);color:#fff}.nxt-checkout-error{display:none;color:#fca5a5;font-size:10px;margin-top:10px}.nxt-checkout-error.show{display:block}
-    .nxt-coupon{margin-top:14px}.nxt-coupon summary{cursor:pointer;min-height:44px;padding:12px 0;color:#d9d7e3;font-size:14px}
-    .nxt-link-status-card{text-align:center}.nxt-link-status-icon{width:58px;height:58px;margin:0 auto 15px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#2563eb,#7c3aed);font-size:27px;box-shadow:0 15px 40px rgba(37,99,235,.28)}.nxt-link-status-card h2{margin-bottom:8px}.nxt-link-status-card p{color:#a9a9b7;font-size:12px;line-height:1.6}.nxt-link-status-card .nxt-link-order{margin:16px 0;padding:13px;border:1px solid rgba(167,139,250,.20);border-radius:11px;background:rgba(124,58,237,.07);color:#e9e2ff;font-size:11px}.nxt-link-status-card button{width:100%;min-height:50px;margin-top:15px;border:0;border-radius:11px;background:linear-gradient(100deg,#7c3aed,#9f55ff);color:#fff;font-weight:900;cursor:pointer}
-    .nxt-checkout-overlay,.nxt-checkout-card,.nxt-checkout-card input{box-sizing:border-box}.nxt-checkout-card{max-height:calc(100dvh - 36px);overscroll-behavior:contain}.nxt-field-grid>*{min-width:0}
-    .nxt-bank-payment-recovery{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:9990;max-width:calc(100vw - 32px);min-height:44px;padding:12px 16px;border:1px solid #a78bfa;border-radius:999px;background:#20172f;color:#fff;font-family:inherit;font-size:14px;font-weight:650;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer}.nxt-bank-payment-recovery:focus-visible{outline:3px solid #b9f5cf;outline-offset:3px}
-    @media(max-width:620px){.nxt-checkout-overlay{padding:10px}.nxt-checkout-card{padding:22px 16px;max-height:calc(100dvh - 20px)}.nxt-checkout-card h2{font-size:24px}.nxt-checkout-card input,.nxt-checkout-card textarea{font-size:16px}.nxt-checkout-intro,.nxt-checkout-card label{font-size:14px}.nxt-checkout-error{font-size:13px}.nxt-field-grid{grid-template-columns:1fr;gap:12px}.nxt-field-grid .wide{grid-column:auto}.nxt-payment-methods{grid-template-columns:1fr 1fr}.nxt-payment-method{min-height:96px}.nxt-link-channels{grid-template-columns:repeat(3,1fr)}.nxt-link-channel{font-size:11px}}
-  `;
-  document.head.appendChild(style);
+  if (!document.querySelector('link[data-nxt-checkout-styles]')) {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/store-checkout.css?v=20261206-refresh';
+    stylesheet.setAttribute('data-nxt-checkout-styles', '');
+    document.head.appendChild(stylesheet);
+  }
+
+  const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+
+  function escapeHTML(value) {
+    const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+    return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+  }
+
+  function mountCheckoutDialog(overlay, initialFocus, onDismiss) {
+    const body = document.body;
+    const previousOverflow = body.style?.overflow;
+    const background = [...body.children].filter(node => !node.inert && !['script', 'style', 'link'].includes(node.tagName.toLowerCase()));
+    background.forEach(node => { node.inert = true; });
+    if (body.style) body.style.overflow = 'hidden';
+    body.appendChild(overlay);
+    overlay.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        onDismiss();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const controls = [...overlay.querySelectorAll('a,button,input,select,textarea,summary')]
+        .filter(control => control.getClientRects().length && !control.disabled && control.tabIndex >= 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === initialFocus)) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+    initialFocus.focus();
+    return () => {
+      overlay.remove();
+      background.forEach(node => { node.inert = false; });
+      if (body.style) body.style.overflow = previousOverflow;
+    };
+  }
 
   function cartItems(){
     try { return Array.isArray(window.cart) ? window.cart : (typeof cart !== 'undefined' && Array.isArray(cart) ? cart : []); }
@@ -148,8 +175,10 @@
     overlay.className='nxt-checkout-overlay';
     const destination=data.destination?` to <strong>${String(data.destination).replace(/[<>&]/g,'')}</strong>`:'';
     overlay.innerHTML=`<div class="nxt-checkout-card nxt-link-status-card" role="dialog" aria-modal="true" aria-label="Payment link sent"><div class="nxt-link-status-icon">✓</div><div class="nxt-checkout-kicker">Secure hosted checkout</div><h2>Payment link sent</h2><p>We sent your private payment link${destination}. Open that message to see the eligible payment options on Stripe's secure website. A sent link is not a payment receipt.</p><div class="nxt-link-order">${data.orderId?'Order <strong>'+String(data.orderId).replace(/[<>&]/g,'')+'</strong><br>':''}Check your confirmation email for payment status. Contact support before retrying a payment that is still processing.</div><button type="button">Done</button></div>`;
-    overlay.querySelector('button').onclick=()=>overlay.remove();
-    document.body.appendChild(overlay);
+    const button = overlay.querySelector('button');
+    const close = () => { unmount(); document.getElementById('cartToggle')?.focus(); };
+    const unmount = mountCheckoutDialog(overlay, button, close);
+    button.onclick = close;
   }
 
   function showCardLinkProgress(){
@@ -164,8 +193,10 @@
     const overlay=document.createElement('div');
     overlay.className='nxt-checkout-overlay';
     overlay.innerHTML=`<div class="nxt-checkout-card nxt-link-status-card" role="dialog" aria-modal="true" aria-label="Request error"><div class="nxt-link-status-icon">!</div><div class="nxt-checkout-kicker">Request not completed</div><h2>Please try again</h2><p>${String(message||'Unable to send the secure payment link.').replace(/[<>&]/g,'')}</p><button type="button">Return to checkout</button></div>`;
-    overlay.querySelector('button').onclick=()=>{overlay.remove();runCheckout();};
-    document.body.appendChild(overlay);
+    const button = overlay.querySelector('button');
+    const retry = () => { unmount(); runCheckout(); };
+    const unmount = mountCheckoutDialog(overlay, button, retry);
+    button.onclick = retry;
   }
 
   async function requestCardLink(details){
@@ -200,35 +231,86 @@
       const feeFor=mode=>rates.feeCents(mode,netCents())/100;
       const overlay=document.createElement('div');
       overlay.className='nxt-checkout-overlay';
-      overlay.innerHTML=`<div class="nxt-checkout-card" role="dialog" aria-modal="true" aria-labelledby="researchReviewTitle">
-        <div class="nxt-checkout-kicker">Secure guest checkout · No account needed</div>
-        <h2 id="researchReviewTitle">Checkout</h2>
-        <p class="nxt-checkout-intro">Choose how to pay and receive your order, then review the total. You won't be charged on this screen.</p>
-        <section class="nxt-payment-choice" aria-label="Payment options">
-          <strong class="nxt-pay-label">Choose a payment method</strong>
-          <div class="nxt-payment-methods" role="group" aria-label="Payment method">
-            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>Debit card or credit card</b><span>Pay in a secure window. Review the card handling fee before paying.</span><em>Recommended</em></button>' : ''}
-            ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>Bank account · ACH</b><span>Pay directly from your U.S. checking or savings account.</span><em hidden>Recommended</em></button>' : ''}
-            ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
+      const orderLines = cartItems().map(item => `<li>
+        <div><strong>${escapeHTML(item.name)}</strong><small>Qty ${Number(item.qty)} · ${escapeHTML(item.label)}</small></div>
+        <span>${currency.format(item.price * item.qty)}</span>
+      </li>`).join('');
+      overlay.innerHTML=`<div class="nxt-checkout-card nxt-checkout-page" role="dialog" aria-modal="true" aria-labelledby="researchReviewTitle">
+        <header class="nxt-checkout-header">
+          <div><h2 id="researchReviewTitle" tabindex="-1">Checkout</h2><p class="nxt-checkout-intro">You’ll confirm payment on the next screen.</p></div>
+          <button type="button" class="nxt-checkout-dismiss" aria-label="Back to cart">&times;</button>
+        </header>
+        <div class="nxt-mobile-summary-bar"><button type="button" id="nxtShowSummary" aria-controls="nxtSummaryHeading"><span>Order summary <span aria-hidden="true">↓</span></span><strong id="nxtMobileTotal">${currency.format(base + feeFor(fulfillment))}</strong></button></div>
+        <div class="nxt-checkout-layout">
+          <div class="nxt-checkout-content">
+            <section class="nxt-checkout-section nxt-payment-choice" aria-labelledby="nxtPaymentHeading">
+              <h3 id="nxtPaymentHeading">Payment method</h3>
+              <div class="nxt-payment-methods" role="group" aria-labelledby="nxtPaymentHeading">
+                ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>Debit card or credit card</b><span>Review any card handling fee in the secure payment window.</span><em>Recommended</em></button>' : ''}
+                ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>Bank account (ACH)</b><span>Use your U.S. checking or savings account.</span><em hidden>Recommended</em></button>' : ''}
+                ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
+              </div>
+              <p class="nxt-payment-notice" id="nxtPickupPaymentNote" role="status" hidden></p>
+              <div class="nxt-wallet-fields" id="nxtWalletFields" hidden>
+                <label for="nxtPaymentAsset">Payment currency</label>
+                <select id="nxtPaymentAsset" aria-describedby="nxtAssetNote"><option value="USDT">USDT · Ethereum (ERC-20)</option><option value="BTC">Bitcoin · Bitcoin Mainnet</option><option value="ETH">Ethereum · Ethereum Mainnet</option></select>
+                <p id="nxtAssetNote" class="nxt-checkout-intro">The next screen shows the amount, wallet address and QR code.</p>
+              </div>
+            </section>
+            <section class="nxt-checkout-section" aria-labelledby="nxtFulfillmentHeading">
+              <h3 id="nxtFulfillmentHeading">Shipping, delivery or pickup</h3>
+              <div class="nxt-fulfillment-grid" role="group" aria-labelledby="nxtFulfillmentHeading">
+                ${Object.entries(rates.OPTIONS).map(([mode,option])=>`<button type="button" class="nxt-fulfillment" data-mode="${mode}" aria-pressed="false"><strong>${option.label}</strong><span class="price">${feeFor(mode)===0?'Free':currency.format(feeFor(mode))}</span><span class="nxt-fulfillment-note">${option.note}</span></button>`).join('')}
+              </div>
+              <details class="nxt-shipping-info"><summary>Shipping and pickup details</summary><p>Local pickup is free. <a href="sms:+17542907210">Text 754-290-7210</a> to confirm the location and time. Standard U.S. shipping is free on product totals over $200 after discounts. Overnight and local delivery are free above $475. Confirm overnight and local delivery availability before payment. <a href="/ordering-policy.html#fulfillment" target="_blank" rel="noopener">Full shipping policy</a>.</p></details>
+            </section>
+            <section class="nxt-checkout-section" aria-labelledby="nxtContactHeading">
+              <h3 id="nxtContactHeading">Contact details</h3>
+              <div class="nxt-field-grid">
+                <label class="wide" for="nxtName">Full name<input id="nxtName" autocomplete="name" required></label>
+                <label for="nxtEmail">Email<input id="nxtEmail" type="email" inputmode="email" enterkeyhint="next" autocomplete="email" required></label>
+                <label for="nxtPhone">Phone number<input id="nxtPhone" type="tel" inputmode="tel" enterkeyhint="next" autocomplete="tel" required></label>
+              </div>
+              <div class="nxt-address-fields">
+                <h4 id="nxtAddressHeading">Shipping address</h4>
+                <div class="nxt-field-grid">
+                  <label class="wide" for="nxtAddress">Street address<input id="nxtAddress" autocomplete="address-line1" required></label>
+                  <label for="nxtUnit">Apt. or suite <span class="nxt-field-optional">(optional)</span><input id="nxtUnit" autocomplete="address-line2"></label>
+                  <label for="nxtCity">City<input id="nxtCity" autocomplete="address-level2" required></label>
+                  <label for="nxtState">U.S. state or territory<input id="nxtState" autocomplete="address-level1" autocapitalize="characters" maxlength="2" placeholder="e.g. FL" required></label>
+                  <label for="nxtZip">ZIP code<input id="nxtZip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></label>
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
-        <details class="nxt-shipping-info"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
-        <div class="nxt-fulfillment-grid" role="group" aria-label="Shipping, delivery or pickup">
-          ${Object.entries(rates.OPTIONS).map(([mode,option])=>`<button type="button" class="nxt-fulfillment" data-mode="${mode}" aria-pressed="false"><strong>${option.label}</strong><span>${option.note}</span><span class="price">${feeFor(mode)===0?'Free':'$'+feeFor(mode).toFixed(2)}</span></button>`).join('')}
-        </div><p class="nxt-shipping-info" id="nxtPickupPaymentNote" role="status" hidden></p><details class="nxt-shipping-info"><summary>Shipping, delivery &amp; pickup details</summary><p>Local pickup is free on every order. <a href="sms:+17542907210">Text 754-290-7210</a> to confirm the pickup location and time. Standard U.S. shipping is free above $200 after discounts. Overnight and local delivery are free above $475. Exactly $200 and $475 do not qualify for those thresholds. Local delivery and overnight availability must be confirmed before payment. <a href="/ordering-policy.html#fulfillment" target="_blank" rel="noopener">Full shipping policy</a>.</p></details>
-        <div class="nxt-field-grid"><input id="nxtName" class="wide" autocomplete="name" placeholder="Full name *"><input id="nxtEmail" type="email" inputmode="email" enterkeyhint="next" autocomplete="email" placeholder="Email *"><input id="nxtPhone" type="tel" inputmode="tel" enterkeyhint="next" autocomplete="tel" placeholder="Phone number *"></div>
-        <div class="nxt-address-fields"><div class="nxt-field-grid" style="margin-top:8px"><input id="nxtAddress" class="wide" autocomplete="street-address" placeholder="Street address *"><input id="nxtUnit" autocomplete="address-line2" placeholder="Apt / Unit"><input id="nxtCity" autocomplete="address-level2" placeholder="City *"><input id="nxtState" autocomplete="address-level1" autocapitalize="characters" maxlength="2" placeholder="U.S. state code (FL, NY…) *"><input id="nxtZip" autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="U.S. ZIP code *"></div></div>
-        <details class="nxt-coupon"><summary>Have a discount code?</summary><label for="nxtPromo">Discount code</label><div class="coupon-controls"><input id="nxtPromo" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Code from your email"><button type="button" id="nxtPromoApply">Apply</button></div><p class="coupon-status" role="status"></p></details>
-        <div class="nxt-order-summary"><div class="nxt-summary-row"><span>Subtotal</span><span>$${base.toFixed(2)}</span></div><div class="nxt-summary-row"><span>Email discount (10%)</span><span id="nxtSavings"></span></div><div class="nxt-summary-row"><span id="nxtShippingLabel">Shipping</span><span id="nxtShipping">$${feeFor(fulfillment).toFixed(2)}</span></div><div class="nxt-summary-row total"><span>Total</span><span id="nxtTotal">$${(base+feeFor(fulfillment)).toFixed(2)}</span></div><div class="nxt-no-tax">Amounts are in USD. Confirm fulfillment and any applicable tax with support before payment. This checkout does not calculate sales tax.</div></div>
-        <div class="nxt-payment-choice" id="nxtWalletFields"><label for="nxtPaymentAsset"><strong>Pay directly to our wallet</strong></label><select id="nxtPaymentAsset" aria-describedby="nxtAssetNote"><option value="USDT">USDT · Ethereum (ERC-20)</option><option value="BTC">Bitcoin · Bitcoin Mainnet</option><option value="ETH">Ethereum · Ethereum Mainnet</option></select><p id="nxtAssetNote" class="nxt-checkout-intro">Next: your exact amount, receiving address and QR code. Your wallet asks you to confirm before sending.</p></div>
-        <p class="nxt-checkout-intro nxt-final-sale"><strong>Final sale:</strong> No change-of-mind cancellations or returns after ordering. Your legal rights and required exceptions remain. <a href="/ordering-policy.html#refunds" target="_blank" rel="noopener">Full policy</a>.</p>
-        <label class="nxt-research-attestation"><input id="nxtResearchAttestation" type="checkbox"><span>I am authorized to purchase solely for legitimate laboratory research—not human, veterinary or personal use, administration, diagnosis or treatment. I accept the <a href="/research-eligibility.html" target="_blank" rel="noopener">research eligibility</a> and <a href="/ordering-policy.html" target="_blank" rel="noopener">ordering/final-sale terms</a>, and have read the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label><div class="nxt-checkout-error" role="alert"></div>
-        <div class="nxt-checkout-actions"><button type="button" class="nxt-checkout-cancel">Cancel</button><button type="button" class="nxt-checkout-continue">Continue to payment →</button></div>
+          <aside class="nxt-checkout-review" aria-labelledby="nxtSummaryHeading">
+            <div class="nxt-order-summary">
+              <h3 id="nxtSummaryHeading" tabindex="-1">Order summary</h3>
+              <ul class="nxt-checkout-items">${orderLines}</ul>
+              <div class="nxt-summary-row"><span>Subtotal</span><span>${currency.format(base)}</span></div>
+              <div class="nxt-summary-row"><span>Email discount (10%)</span><span id="nxtSavings"></span></div>
+              <div class="nxt-summary-row"><span id="nxtShippingLabel">Shipping</span><span id="nxtShipping">${currency.format(feeFor(fulfillment))}</span></div>
+              <details class="nxt-coupon"><summary>Have a discount code?</summary><label for="nxtPromo">Discount code</label><div class="coupon-controls"><input id="nxtPromo" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" autocomplete="off"><button type="button" id="nxtPromoApply">Apply</button></div><p class="coupon-status" role="status"></p></details>
+              <div class="nxt-summary-row total" aria-live="polite" aria-atomic="true"><span>Total <small>USD</small></span><span id="nxtTotal">${currency.format(base + feeFor(fulfillment))}</span></div>
+              <p class="nxt-no-tax">This checkout does not calculate sales tax. Confirm any applicable tax with support before payment.</p>
+            </div>
+            <div class="nxt-checkout-policies">
+              <p class="nxt-final-sale"><strong>Final sale.</strong> Orders cannot be canceled or returned for a change of mind. Your legal rights and exceptions remain. <a href="/ordering-policy.html#refunds" target="_blank" rel="noopener">Full policy</a>.</p>
+              <label class="nxt-research-attestation"><input id="nxtResearchAttestation" type="checkbox" required><span>I am authorized to purchase solely for legitimate laboratory research, with no human, veterinary or personal use, administration, diagnosis or treatment. I accept the <a href="/research-eligibility.html" target="_blank" rel="noopener">research eligibility</a> and <a href="/ordering-policy.html" target="_blank" rel="noopener">ordering terms</a>, and have read the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+            </div>
+            <div class="nxt-checkout-error" role="alert"></div>
+            <div class="nxt-checkout-actions"><button type="button" class="nxt-checkout-continue">Continue to payment</button><button type="button" class="nxt-checkout-cancel">Back to cart</button></div>
+            <details class="nxt-shipping-info nxt-reviewed-order"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
+          </aside>
+        </div>
       </div>`;
 
       const shippingLabel=overlay.querySelector('#nxtShippingLabel');
       const shippingEl=overlay.querySelector('#nxtShipping');
       const totalEl=overlay.querySelector('#nxtTotal');
+      const mobileTotal=overlay.querySelector('#nxtMobileTotal');
+      const summaryHeading=overlay.querySelector('#nxtSummaryHeading');
+      overlay.querySelector('#nxtShowSummary')?.addEventListener('click', () => summaryHeading.focus());
       const errorEl=overlay.querySelector('.nxt-checkout-error');
       const linkOptions=overlay.querySelector('.nxt-link-options');
       const smsConsent=overlay.querySelector('#nxtSmsConsent');
@@ -238,6 +320,7 @@
       const contactFields = ['name', 'email', 'phone'];
       const shippingFields = ['address', 'unit', 'city', 'state', 'zip'];
       const addressSection = overlay.querySelector('.nxt-address-fields');
+      const addressHeading = overlay.querySelector('#nxtAddressHeading');
       function readCustomer() {
         const keys = fulfillment === 'pickup' ? contactFields : [...contactFields, ...shippingFields];
         return Object.fromEntries(keys.map(key => [key, overlay.querySelector(fieldMap[key]).value.trim()]));
@@ -251,6 +334,7 @@
       const refresh=()=>{
         const pickup = fulfillment === 'pickup';
         addressSection.hidden = pickup;
+        addressHeading.textContent = fulfillment === 'local-delivery' ? 'Delivery address' : 'Shipping address';
         const fee=feeFor(fulfillment);
         const totalCents = netCents() + Math.round(fee * 100);
         const cardInRange = totalCents >= cardConfig.flytMinCents && totalCents <= cardConfig.flytMaxCents;
@@ -266,9 +350,13 @@
         }
         const savings=overlay.querySelector('#nxtSavings');
         savings.parentElement.hidden=!applied;
-        savings.textContent=applied?'−$'+(applied.discountCents/100).toFixed(2):'';
-        overlay.querySelectorAll('[data-mode] .price').forEach(price=>{const amount=feeFor(price.closest('[data-mode]').dataset.mode);price.textContent=amount?'$'+amount.toFixed(2):'Free';});
-        shippingLabel.textContent=rates.label(fulfillment);shippingEl.textContent='$'+fee.toFixed(2);totalEl.textContent='$'+(netCents()/100+fee).toFixed(2);
+        savings.textContent=applied?'−'+currency.format(applied.discountCents/100):'';
+        overlay.querySelectorAll('[data-mode] .price').forEach(price=>{const amount=feeFor(price.closest('[data-mode]').dataset.mode);price.textContent=amount?currency.format(amount):'Free';});
+        shippingLabel.textContent = rates.label(fulfillment);
+        shippingEl.textContent = currency.format(fee);
+        const total = currency.format(netCents() / 100 + fee);
+        if (totalEl.textContent !== total) totalEl.textContent = total;
+        if (mobileTotal && mobileTotal.textContent !== total) mobileTotal.textContent = total;
         overlay.querySelectorAll('.nxt-fulfillment').forEach(btn=>{const active=btn.dataset.mode===fulfillment;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
         overlay.querySelectorAll('.nxt-payment-method').forEach(btn => {
           const active = btn.dataset.payment === paymentMethod;
@@ -293,6 +381,26 @@
       const promoStatus=overlay.querySelector('.coupon-status');
       const applyButton=overlay.querySelector('#nxtPromoApply');
       let revision=0,pendingOffer=null,continuing=false,finished=false;
+      function clearFieldError() {
+        errorEl.classList.remove('show');
+        overlay.querySelector('.nxt-field-error')?.remove();
+        const field = overlay.querySelector('[aria-invalid]');
+        field?.removeAttribute('aria-invalid');
+        field?.removeAttribute('aria-describedby');
+      }
+      function showFieldError(message, selector) {
+        errorEl.textContent = message;
+        errorEl.classList.add('show');
+        const field = overlay.querySelector(selector);
+        const inlineError = document.createElement('span');
+        inlineError.id = 'nxtCheckoutFieldError';
+        inlineError.className = 'nxt-field-error';
+        inlineError.textContent = message;
+        field.parentElement.appendChild(inlineError);
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', inlineError.id);
+        field.focus();
+      }
       function resetOffer() {
         revision++;applied=null;promoStatus.textContent='';applyButton.disabled=false;refresh();
       }
@@ -325,41 +433,48 @@
       applyButton.onclick=applyOffer;
       promo.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyOffer();}});
       const assetSelect=overlay.querySelector('#nxtPaymentAsset');assetSelect.value=paymentAsset;assetSelect.onchange=()=>{paymentAsset=assetSelect.value;refresh();saveDraft();};
-      overlay.querySelectorAll('.nxt-fulfillment').forEach(btn=>btn.onclick=()=>{fulfillment=btn.dataset.mode;errorEl.classList.remove('show');refresh();saveDraft();});
-      overlay.querySelectorAll('.nxt-payment-method').forEach(btn=>btn.onclick=()=>{preferredMethod=btn.dataset.payment;errorEl.classList.remove('show');refresh();saveDraft();});
+      overlay.querySelectorAll('.nxt-fulfillment').forEach(btn=>btn.onclick=()=>{fulfillment=btn.dataset.mode;clearFieldError();refresh();saveDraft();});
+      overlay.querySelectorAll('.nxt-payment-method').forEach(btn=>btn.onclick=()=>{preferredMethod=btn.dataset.payment;clearFieldError();refresh();saveDraft();});
       overlay.querySelectorAll('.nxt-link-channel').forEach(btn=>btn.onclick=()=>{linkChannel=btn.dataset.channel;errorEl.classList.remove('show');refresh();});
-      overlay.querySelectorAll('input,textarea').forEach(input=>input.addEventListener('input',saveDraft));
-      overlay.querySelector('.nxt-checkout-cancel').onclick=()=>{finished=true;saveDraft();overlay.remove();resolve(null);};
+      overlay.querySelectorAll('input,textarea').forEach(input=>input.addEventListener('input',()=>{
+        if (input.getAttribute('aria-invalid') === 'true') clearFieldError();
+        saveDraft();
+      }));
+      function returnToCart() {
+        finished = true;
+        saveDraft();
+        removeOverlay();
+        resolve(null);
+      }
+      overlay.querySelector('.nxt-checkout-cancel').onclick = returnToCart;
+      overlay.querySelector('.nxt-checkout-dismiss').onclick = returnToCart;
       overlay.querySelector('.nxt-checkout-continue').onclick=async()=>{
         if(continuing||finished||!overlay.isConnected||!paymentMethod)return;
         continuing=true;continueButton.disabled=true;continueButton.setAttribute('aria-busy','true');
         try{
         const customer = readCustomer();
-        overlay.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
-        errorEl.classList.remove('show');
-        const showFieldError=(message,selector)=>{errorEl.textContent=message;errorEl.classList.add('show');const field=overlay.querySelector(selector);field?.setAttribute('aria-invalid','true');field?.focus();field?.scrollIntoView({block:'center',behavior:'smooth'});};
+        clearFieldError();
         const missingKey = Object.keys(customer).find(key => key !== 'unit' && !customer[key]);
         if(missingKey){showFieldError('Please complete this required field.',fieldMap[missingKey]);return;}
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)){showFieldError('Please enter a valid email address.','#nxtEmail');return;}
         if(paymentMethod==='card-link'&&(linkChannel==='sms'||linkChannel==='both')&&!smsConsent?.checked){errorEl.textContent='Please agree to receive the one-time payment-link text.';errorEl.classList.add('show');return;}
-        const researchConsent={attestation:overlay.querySelector('#nxtResearchAttestation').checked,policyVersion:'2026-10-17-final-sale'};
-        if(!researchConsent.attestation){showFieldError('Please read and accept the research-use and ordering terms.','#nxtResearchAttestation');return;}
         if (fulfillment !== 'pickup') {
           const regions='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI AA AE AP'.split(' ');
           customer.state=customer.state.toUpperCase();
           if(!regions.includes(customer.state)){showFieldError('Enter a two-letter U.S. state or territory code, such as FL.','#nxtState');return;}
           if(!/^\d{5}(?:-\d{4})?$/.test(customer.zip)){showFieldError('Enter a valid U.S. ZIP code, such as 33137.','#nxtZip');return;}
         }
+        const researchConsent={attestation:overlay.querySelector('#nxtResearchAttestation').checked,policyVersion:'2026-10-17-final-sale'};
+        if(!researchConsent.attestation){showFieldError('Please read and accept the research-use and ordering terms.','#nxtResearchAttestation');return;}
         if(promo.value.trim() && !applied){await applyOffer();return;}
         const shipping=feeFor(fulfillment);
         finished=true;saveDraft();
-        overlay.remove();resolve({fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
+        removeOverlay();resolve({fulfillment,shipping,total:netCents()/100+shipping,promoCode:applied?.code,customer,researchConsent,paymentMethod,paymentAsset,linkChannel,smsConsent:Boolean(smsConsent?.checked)});
         }finally{continuing=false;if(!finished){continueButton.disabled=!paymentMethod;continueButton.removeAttribute('aria-busy');}}
       };
-      const previousFocus=document.activeElement;
-      overlay.querySelectorAll('.nxt-field-grid > input').forEach(input=>{const label=document.createElement('label');label.className=input.classList.contains('wide')?'wide':'';label.textContent=input.placeholder;input.before(label);label.appendChild(input);});
-      overlay.addEventListener('keydown',event=>{if(event.key==='Escape'){finished=true;saveDraft();overlay.remove();previousFocus?.focus();resolve(null);}if(event.key==='Tab'){const fields=[...overlay.querySelectorAll('a,button,input,select,textarea,summary')].filter(el=>el.getClientRects().length&&!el.disabled);const first=fields[0],last=fields[fields.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
-      document.body.appendChild(overlay);refresh();overlay.querySelector('#nxtName').focus();
+      try { if (typeof closeCart === 'function') closeCart(false); } catch (_) {}
+      const removeOverlay = mountCheckoutDialog(overlay, overlay.querySelector('#researchReviewTitle'), returnToCart);
+      refresh();
     });
   }
 
@@ -381,13 +496,21 @@
       if(!config.cryptoAvailable && !config.achAvailable && !config.flytAvailable){
         const overlay=document.createElement('div');overlay.className='nxt-checkout-overlay';
         overlay.innerHTML='<div class="nxt-checkout-card" role="dialog" aria-modal="true" aria-labelledby="cryptoUnavailableTitle"><div class="nxt-checkout-kicker">Payment service status</div><h2 id="cryptoUnavailableTitle">Checkout is temporarily unavailable</h2><p class="nxt-checkout-intro">We cannot generate verified payment instructions right now. Your cart is saved. Please contact support before sending funds, and do not reuse an old payment address or quote.</p><p><a href="sms:+17542907210">Text 754-290-7210</a> · <a href="tel:+17542907210">Call support</a></p><div class="nxt-checkout-actions"><button type="button" class="nxt-checkout-cancel">Close</button></div></div>';
-        overlay.querySelector('button').onclick=()=>overlay.remove();document.body.appendChild(overlay);overlay.querySelector('button').focus();return;
+        try { if (typeof closeCart === 'function') closeCart(false); } catch (_) {}
+        const button = overlay.querySelector('button');
+        const close = () => { unmount(); if (typeof openCart === 'function') openCart(); };
+        const unmount = mountCheckoutDialog(overlay, button, close);
+        button.onclick = close;
+        return;
       }
-      try{if(typeof closeCart==='function')closeCart();}catch(_){}
       details=await collectCheckoutDetails(config);
     }
     catch(err){alert(err.message||'Unable to open checkout. Please try again.');return;}
-    if(!details)return;
+    if (!details) {
+      if (typeof openCart === 'function') openCart();
+      else checkoutButton?.focus();
+      return;
+    }
     if(details.paymentMethod==='ach'){
       try {await loadBankCheckout();await window.NxtGmsCheckout.start(details,compactCart());}
       catch(error){showCardLinkError(error.message || 'Unable to open bank checkout.');}
@@ -413,7 +536,7 @@
     }
     try{await ensureDirectWallet();await window.startDirectWalletCheckout(details.paymentAsset || 'USDT');}
     catch(err){alert(err.message||'Unable to open direct-wallet checkout. Please try again.');}
-    } finally { checkoutOpening=false;if(checkoutButton){checkoutButton.disabled=false;checkoutButton.textContent=originalLabel;checkoutButton.removeAttribute('aria-busy');} }
+    } finally { checkoutOpening=false;if(checkoutButton){checkoutButton.disabled=cartItems().length===0;checkoutButton.textContent=originalLabel;checkoutButton.removeAttribute('aria-busy');} }
   }
 
   window.proceedToCheckout=runCheckout;
