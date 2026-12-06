@@ -208,7 +208,7 @@
           <div class="nxt-payment-methods" role="group" aria-label="Payment method">
             ${cardConfig.achAvailable ? '<button type="button" class="nxt-payment-method" data-payment="ach" aria-pressed="false"><b>1. Bank account · ACH</b><span>Pay directly from your U.S. checking or savings account.</span><em>Recommended</em></button>' : ''}
             ${cardConfig.cryptoAvailable ? '<button type="button" class="nxt-payment-method" data-payment="crypto" aria-pressed="false"><b>2. Cryptocurrency</b><span>Pay with USDT, Bitcoin or Ethereum.</span></button>' : ''}
-            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>3. Debit or credit card</b><span>Pay by card in a secure window. A card handling fee is shown before you pay. Orders from $15 to $500.</span></button>' : ''}
+            ${cardConfig.flytAvailable ? '<button type="button" class="nxt-payment-method" data-payment="card" aria-pressed="false"><b>3. Debit or credit card</b><span>Pay by card in a secure window. A card handling fee is shown before you pay. Orders from $15 to $1,500.</span></button>' : ''}
           </div>
         </section>
         <details class="nxt-shipping-info"><summary>Have an approved PayGate order?</summary><p>Open the private link in your approval message to view your order. PayGate payments are currently disabled. <a href="https://checkout.nxtlvl-research.com/" target="_blank" rel="noopener noreferrer">Order review and support</a></p></details>
