@@ -20,7 +20,7 @@ const customerFields = { name:'nxtName', email:'nxtEmail', phone:'nxtPhone', add
 function fixture({ draft, empty = false, config = {}, offer } = {}) {
   const store = new Map(draft ? [[draftKey, JSON.stringify(draft)]] : []);
   const local = new Map(), writes = [], calls = [], payments = [], events = [], steps = [], alerts = [];
-  const state = { config:{ cryptoAvailable:true, achAvailable:true, achProvider:'gms', ...config }, cartOpened:0 };
+  const state = { config:{ cryptoAvailable:true, achAvailable:true, achProvider:'gms', flytMinCents:1500, flytMaxCents:150000, ...config }, cartOpened:0 };
   const document = { activeElement:null };
   const decode = value => String(value).replace(/&(?:amp|lt|gt|quot|#039);/g,
     entity => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#039;':"'"})[entity]);
@@ -436,10 +436,12 @@ test('card checkout through Flyt is offered only when configured and starts with
   const off = fixture(), o = await open(off);
   assert.equal(o.overlay.querySelector('[data-payment="card"]'), null);
   await cancel(o);
-  const f = fixture({config:{flytAvailable:true, flytBase:'https://flyt-vendor-app-staging.fly.dev'}}), current = await open(f);
-  assert.deepEqual(current.overlay.querySelectorAll('.nxt-payment-method').map(el => el.dataset.payment), ['ach','crypto','card']);
-  assert.equal(current.overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
-  await current.overlay.querySelector('[data-payment="card"]').click();
+  const f = fixture({config:{flytAvailable:true, flytBase:'https://flyt-vendor-app-staging.fly.dev'}, draft:{paymentMethod:'ach'}}), current = await open(f);
+  assert.deepEqual(current.overlay.querySelectorAll('.nxt-payment-method').map(el => el.dataset.payment), ['card','ach','crypto']);
+  const card = current.overlay.querySelector('[data-payment="card"]');
+  assert.equal(card.getAttribute('aria-pressed'), 'true');
+  assert.equal(card.querySelector('em').hidden, false);
+  assert.equal(current.overlay.querySelector('[data-payment="ach"] em').hidden, true);
   assert.equal(current.overlay.querySelector('#nxtWalletFields').hidden, true);
   assert.match(current.overlay.querySelector('.nxt-checkout-continue').textContent, /card payment/);
   await fill(current.overlay);
@@ -453,5 +455,16 @@ test('card checkout through Flyt is offered only when configured and starts with
 test('card checkout alone keeps checkout open when ACH and crypto are off', async () => {
   const f = fixture({config:{achAvailable:false, cryptoAvailable:false, flytAvailable:true, flytBase:'https://pay.flyt-tech.com'}}), current = await open(f);
   assert.deepEqual(current.overlay.querySelectorAll('.nxt-payment-method').map(el => el.dataset.payment), ['card']);
+  await cancel(current);
+});
+
+test('an order above the Flyt limit falls back to ACH', async () => {
+  const f = fixture({config:{flytAvailable:true, flytBase:'https://pay.flyt-tech.com'}});
+  f.cart[0].price = 1500.01;
+  const current = await open(f);
+  const {overlay} = current;
+  assert.equal(overlay.querySelector('[data-payment="card"]').disabled, true);
+  assert.equal(overlay.querySelector('[data-payment="ach"]').getAttribute('aria-pressed'), 'true');
+  assert.match(overlay.querySelector('#nxtPickupPaymentNote').textContent, /\$1,500/);
   await cancel(current);
 });

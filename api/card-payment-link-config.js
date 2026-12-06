@@ -12,5 +12,5 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   const [cryptoAvailable, achAvailable] = await Promise.all([cryptoAccess.ready(), ach.publicAvailable()]);
-  return res.end(JSON.stringify({ ...cardLinkCapabilities(), cryptoAvailable, achAvailable, achProvider: 'gms', flytAvailable: flyt.flytConfigured(), flytBase: flyt.flytConfigured() ? flyt.flytBase() : null, researchConsentVersion: cryptoAccess.POLICY_VERSION }));
+  return res.end(JSON.stringify({ ...cardLinkCapabilities(), cryptoAvailable, achAvailable, achProvider: 'gms', flytAvailable: flyt.flytConfigured(), flytBase: flyt.flytConfigured() ? flyt.flytBase() : null, flytMinCents: flyt.MIN_CENTS, flytMaxCents: flyt.MAX_CENTS, researchConsentVersion: cryptoAccess.POLICY_VERSION }));
 };
