@@ -11,6 +11,7 @@ const { currentProducts, normalizeOrder, assertAvailableProducts } = require('..
 
 const retiredIds = ['semaglutide', 'tirzepatide', 'retatrutide-10', 'retatrutide-20'];
 const lastActiveVersion = '2026-11-27-ten-vial-kits';
+const retirementVersion = '2026-11-28-catalog-retirement';
 
 // Captured from the pre-retirement commit for every product/quantity/fulfillment
 // combination below. These snapshots include names, labels, prices, totals,
@@ -39,9 +40,9 @@ const unchangedIds = [
   'pack-sermorelin-ipamorelin', 'pack-ghk-cu-kpv', 'pack-aod-mots-c', 'pack-nad-glutathione',
 ];
 
-function samples(ids, version) {
+function samples(ids, version, modes = ['shipping', 'overnight', 'local-delivery', 'pickup']) {
   return ids.flatMap(id => Array.from({ length: 10 }, (_, index) =>
-    ['shipping', 'overnight', 'local-delivery', 'pickup'].map(mode => {
+    modes.map(mode => {
       try { return normalizeOrder([{ key: `${id}::${index}`, qty: 1 }], mode, version); }
       catch (error) { return { error: error.message }; }
     })).flat());
@@ -51,7 +52,6 @@ function hash(value) {
 }
 
 test('retires all four IDs from the current catalog and every new-order quantity', () => {
-  assert.equal(rates.VERSION, '2026-11-28-catalog-retirement');
   assert.deepEqual(currentProducts().map(product => product.id), unchangedIds);
   for (const id of retiredIds) {
     for (let index = 0; index < 10; index++) {
@@ -70,8 +70,10 @@ for (const [version, expectedHash] of Object.entries(historicalHashes)) {
   });
 }
 
-test('keeps all remaining product and package prices, contents and fulfillment unchanged', () => {
-  assert.equal(hash(samples(unchangedIds, rates.VERSION)), 'a1f211a31c44d4676927b2f116ae591769b3699f83e278d95ba5c4d0108059b3');
+test('preserves retirement-era quotes and existing shipping rates after pickup is restored', () => {
+  assert.equal(hash(samples(unchangedIds, retirementVersion)), 'a1f211a31c44d4676927b2f116ae591769b3699f83e278d95ba5c4d0108059b3');
+  const shippedModes = ['shipping', 'overnight', 'local-delivery'];
+  assert.deepEqual(samples(unchangedIds, rates.VERSION, shippedModes), samples(unchangedIds, retirementVersion, shippedModes));
 });
 
 test('preserves the older Tirzepatide markdown and last active ten-vial kit amounts', () => {

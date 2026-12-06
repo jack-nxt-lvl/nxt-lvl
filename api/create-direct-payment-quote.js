@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
     const baseOrder = normalizeOrder(req.body && req.body.items, req.body && req.body.fulfillment);
     const customer = cleanCustomer(req.body && req.body.customer, baseOrder.mode);
     const order = await priceForEmail(baseOrder, customer.email, req.body.promoCode);
-    const acknowledgment = await cryptoAccess.authorize(req, customer);
+    const acknowledgment = await cryptoAccess.authorize(req, customer, order.mode);
     const [usdPrice, localization] = await Promise.all([
       fetchUsdPrice(asset),
       localizeOrderTotal(req, order.totalCents, req.body && req.body.locale),

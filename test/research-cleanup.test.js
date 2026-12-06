@@ -31,15 +31,10 @@ test('AI rejects personal-use requests without invoking a model or suggesting pu
  assert.doesNotMatch(res.body.reply,/retatrutide|checkout|Ready to/);
  assert.equal(chat.isHumanUseRequest([{role:'user',content:'Do you have a batch COA?'}]),false);
 });
-test('public pages and checkout omit pickup while the local delivery inquiry remains available', () => {
- const root = path.join(__dirname, '..');
- for (const directory of ['', 'research']) {
-  for (const name of fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.html'))) {
-   const file = path.join(directory, name);
-   assert.doesNotMatch(read(file), /pick[\s-]?up/i, file);
-  }
+test('published fulfillment options list free pickup and retain the local delivery inquiry', () => {
+ for (const file of ['ordering-policy.html','shipping-and-payments.html','south-florida-research.html']) {
+  assert.match(read(file), /<h3>Local pickup<\/h3><p class="fulfillment-price">Free<\/p>/, file);
  }
- assert.doesNotMatch(read('customer-checkout-upgrade.js'), /pick[\s-]?up/i);
  assert.match(read('south-florida-research.html'), /id="localInquiry"/);
 });
 test('local inquiry prepares an encoded draft without submitting or sending it', () => {

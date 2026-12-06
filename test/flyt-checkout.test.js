@@ -168,6 +168,17 @@ test('a priced cart creates one Flyt payment and stores the order before the buy
   });
 });
 
+test('local pickup never starts a Flyt shipped payment or records a pending card order', async () => {
+  await withServices(async state => {
+    const { name, email, phone } = buyer;
+    const res = await startPayment(body({ fulfillment:'pickup', customer:{ name, email, phone }, confirmedTotalCents:5500 }));
+    assert.equal(res.code, 400);
+    assert.match(res.json().error, /another payment method for local pickup/i);
+    assert.equal(state.flyt.length, 0);
+    assert.equal(state.values.size, 0);
+  });
+});
+
 test('an order is refused before Flyt is called when terms, total or range are wrong', async () => {
   await withServices(async state => {
     const noConsent = await startPayment(body({ researchConsent:{ attestation:false, policyVersion:POLICY_VERSION } }));

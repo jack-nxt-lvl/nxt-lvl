@@ -75,9 +75,9 @@ async function sendPaidNotifications(session) {
   const total = (Number(session.amount_total || 0) / 100).toFixed(2);
   const paymentId = String(session.payment_intent || session.id || '');
   const mode = session.metadata && session.metadata.fulfillment;
-  const deliveryLabel = mode === 'pickup' || Object.hasOwn(fulfillmentRates.OPTIONS, mode)
+  const deliveryLabel = Object.hasOwn(fulfillmentRates.OPTIONS, mode)
     ? fulfillmentRates.label(mode) : 'fulfillment';
-  const merchantHtml = `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#111;"><h2>CARD PAYMENT CONFIRMED</h2><p><strong>Order:</strong> ${escapeHtml(orderId)}<br><strong>Total:</strong> $${total}<br><strong>Stripe payment:</strong> ${escapeHtml(paymentId)}<br><strong>Customer:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Phone:</strong> ${escapeHtml(phone)}</p><p style="color:#166534;font-weight:bold;">Payment receipt is not fulfillment approval. Independently check the research approval record, buyer, batch documents, final terms and delivery address before dispatch. Legacy payments without research approval require manual resolution.</p></div>`;
+  const merchantHtml = `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#111;"><h2>CARD PAYMENT CONFIRMED</h2><p><strong>Order:</strong> ${escapeHtml(orderId)}<br><strong>Total:</strong> $${total}<br><strong>Stripe payment:</strong> ${escapeHtml(paymentId)}<br><strong>Customer:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Phone:</strong> ${escapeHtml(phone)}<br><strong>Fulfillment:</strong> ${escapeHtml(deliveryLabel)}</p><p style="color:#166534;font-weight:bold;">Payment receipt is not fulfillment approval. Independently check the research approval record, buyer, batch documents, final terms and delivery address before dispatch. Legacy payments without research approval require manual resolution.</p></div>`;
   await sendNotificationOnce({
     to: process.env.ORDER_NOTIFICATION_EMAIL || 'payment@nxtlvl-research.com',
     subject: `CARD PAYMENT CONFIRMED — ${orderId} — $${total}`,

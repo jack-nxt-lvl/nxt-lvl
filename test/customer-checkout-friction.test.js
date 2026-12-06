@@ -281,6 +281,89 @@ test('invalid email and missing shipping details block ACH before a bank request
   await cancel(current);
 });
 
+test('pickup removes the shipping fee and sends contact details only through ACH or crypto', async () => {
+  for (const method of ['ach', 'crypto']) {
+    const f = fixture({config:{flytAvailable:true, flytBase:'https://pay.flyt-tech.com'}});
+    const current = await open(f);
+    const {overlay} = current;
+    await fill(overlay);
+    await overlay.querySelector('[data-mode="pickup"]').click();
+    await overlay.querySelector('[data-payment="' + method + '"]').click();
+    assert.equal(overlay.querySelector('.nxt-address-fields').hidden, true);
+    assert.equal(overlay.querySelector('#nxtShippingLabel').textContent, 'Local pickup');
+    assert.equal(overlay.querySelector('#nxtShipping').textContent, '$0.00');
+    assert.equal(overlay.querySelector('#nxtTotal').textContent, '$55.00');
+    await Promise.all([overlay.querySelector('.nxt-checkout-continue').click(), current.completion]);
+    const expectedContact = {name:customer.name, email:customer.email, phone:customer.phone};
+    assert.deepEqual(JSON.parse(f.store.get(draftKey)).customer, expectedContact);
+    assert.equal(f.payments.length, 1);
+    assert.equal(f.payments[0].method, method);
+    const {details} = f.payments[0];
+    assert.equal(details.total, 55);
+    assert.equal(details.fulfillment, 'pickup');
+    assert.deepEqual({...details.customer}, expectedContact);
+  }
+});
+
+test('pickup disables card, explains the restriction and selects an available alternative for current and saved choices', async () => {
+  for (const restored of [false, true]) {
+    const f = fixture({config:{achAvailable:!restored, flytAvailable:true, flytBase:'https://pay.flyt-tech.com'},
+      draft:restored ? {fulfillment:'pickup', paymentMethod:'card'} : {}});
+    const current = await open(f), {overlay} = current;
+    const card = overlay.querySelector('[data-payment="card"]');
+    if (!restored) {
+      await card.click();
+      await overlay.querySelector('[data-mode="pickup"]').click();
+    }
+    const alternative = restored ? 'crypto' : 'ach';
+    const note = overlay.querySelector('#nxtPickupPaymentNote');
+    assert.equal(note.hidden, false);
+    assert.match(note.textContent, /carrier tracking/);
+    assert.equal(card.disabled, true);
+    assert.equal(card.getAttribute('aria-pressed'), 'false');
+    assert.equal(overlay.querySelector('[data-payment="' + alternative + '"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(overlay.querySelector('.nxt-checkout-continue').disabled, false);
+    await cancel(current);
+    assert.equal(JSON.parse(f.store.get(draftKey)).paymentMethod, alternative);
+  }
+});
+
+test('card-only pickup blocks payment and selecting shipping restores card checkout', async () => {
+  const f = fixture({config:{achAvailable:false, cryptoAvailable:false, flytAvailable:true, flytBase:'https://pay.flyt-tech.com'}});
+  const current = await open(f), {overlay} = current;
+  const next = overlay.querySelector('.nxt-checkout-continue');
+  await fill(overlay);
+  await overlay.querySelector('[data-mode="pickup"]').click();
+  assert.equal(next.disabled, true);
+  assert.equal(overlay.querySelector('#nxtWalletFields').hidden, true);
+  assert.match(overlay.querySelector('#nxtPickupPaymentNote').textContent, /Choose shipping to pay by card/);
+  await next.onclick();
+  assert.equal(f.payments.length, 0);
+  await overlay.querySelector('[data-mode="shipping"]').click();
+  assert.equal(overlay.querySelector('[data-payment="card"]').disabled, false);
+  assert.equal(overlay.querySelector('[data-payment="card"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(overlay.querySelector('#nxtPickupPaymentNote').hidden, true);
+  assert.equal(next.disabled, false);
+  await Promise.all([next.click(), current.completion]);
+  assert.equal(f.payments[0].method, 'card');
+  assert.equal(f.payments[0].details.fulfillment, 'shipping');
+});
+
+test('a saved pickup selection reopens without shipping fields and switching to delivery restores its requirements', async () => {
+  const f = fixture({draft:{fulfillment:'pickup', customer:{name:customer.name, email:customer.email, phone:customer.phone}}});
+  const current = await open(f);
+  const {overlay} = current;
+  assert.equal(overlay.querySelector('[data-mode="pickup"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(overlay.querySelector('.nxt-address-fields').hidden, true);
+  await overlay.querySelector('[data-mode="local-delivery"]').click();
+  assert.equal(overlay.querySelector('.nxt-address-fields').hidden, false);
+  assert.equal(overlay.querySelector('#nxtTotal').textContent, '$80.00');
+  await overlay.querySelector('.nxt-checkout-continue').click();
+  assert.equal(f.document.activeElement.id, 'nxtAddress');
+  assert.equal(f.payments.length, 0);
+  await cancel(current);
+});
+
 test('one research acknowledgment and one continuation take an eligible cart directly to ACH', async () => {
   const f = fixture(), current = await open(f);
   await fill(current.overlay, {application:true, consent:false});

@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const rates = require('../fulfillment-rates');
+const { VERSION: discountVersion, discountedOrder } = require('../lib/email-offer');
 const { normalizeOrder, cleanCustomer } = require('../lib/direct-payment');
 const { buildStripeCheckoutForm } = require('../lib/hosted-card-link');
 
@@ -27,12 +28,26 @@ test('trusted merchandise prices determine the free threshold, not client prices
 
 test('unsupported methods and incomplete delivery addresses cannot create orders', () => {
   assert.throws(()=>normalizeOrder([{key:'bpc157-10::0',qty:1}],'free'),/fulfillment/);
-  assert.equal(Object.hasOwn(rates.OPTIONS, 'pickup'), false);
-  assert.throws(()=>normalizeOrder([{key:'bpc157-10::0',qty:1}],'pickup'),/fulfillment/);
-  assert.throws(()=>rates.feeCents('pickup',50000),/fulfillment/);
   assert.throws(()=>rates.feeCents('__proto__',10000),/fulfillment/);
   const buyer={name:'Test Research Buyer',email:'buyer@lab.example',phone:'5555550100'};
   for (const mode of ['shipping','overnight','local-delivery']) assert.throws(()=>cleanCustomer(buyer,mode),/address/);
+});
+
+test('local pickup is free at any subtotal and survives discounts and hosted invoices', () => {
+  const buyer = cleanCustomer({ name:'Example Buyer', email:'buyer@example.org', phone:'5555550100' }, 'pickup');
+  const order = normalizeOrder([{ key:'bac-water-10ml::0', qty:1 }], 'pickup');
+  assert.equal(buyer.address, '');
+  assert.equal(order.mode, 'pickup');
+  assert.equal(order.shippingCents, 0);
+  assert.equal(order.totalCents, order.subtotalCents);
+  assert.equal(rates.label('pickup'), 'Local pickup');
+  for (const cents of [0, 1, 20000, 47500, 50000]) assert.equal(rates.feeCents('pickup', cents), 0);
+  const discounted = discountedOrder(order, discountVersion);
+  assert.equal(discounted.totalCents, order.subtotalCents - discounted.discountCents);
+  const invoice = buildStripeCheckoutForm({ order:discounted, customer:buyer, orderId:'NXT-PICKUP-TEST' });
+  assert.equal(invoice.get('metadata[fulfillment]'), 'pickup');
+  assert.equal(invoice.has('line_items[1][price_data][unit_amount]'), false);
+  assert.equal(invoice.get('billing_address_collection'), 'required');
 });
 
 test('hosted invoices identify the selected method and omit waived fees', () => {
@@ -52,6 +67,8 @@ test('hosted invoices identify the selected method and omit waived fees', () => 
 test('legacy signed-quote reconciliation retains its old fee while new requests use current rates', () => {
   const items=[{key:'bpc157-10::0',qty:2}];
   assert.equal(normalizeOrder(items,'pickup','2026-11-10-pricing').shippingCents,0);
+  assert.throws(()=>normalizeOrder(items,'pickup','2026-11-28-catalog-retirement'),/fulfillment/);
+  assert.deepEqual(normalizeOrder(items,'shipping','2026-11-28-catalog-retirement'),normalizeOrder(items,'shipping'));
   assert.equal(normalizeOrder(items,'shipping','legacy-v1').totalCents,22800);
   assert.equal(normalizeOrder(items,'shipping').totalCents,12200);
   assert.throws(()=>normalizeOrder(items,'overnight','legacy-v1'),/legacy/);
