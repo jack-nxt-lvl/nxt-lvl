@@ -297,7 +297,8 @@
       field(bankFields, 'confirmAccountNumber', 'Confirm account number', {type:'password', maxLength:17, inputMode:'numeric'});
 
       const billingFields = element('div', 'nxt-gms-fields');
-      const customer = details.customer || {};
+      const customer = details.fulfillment === 'pickup' ? {} : (details.customer || {});
+      const hasShippingAddress = Boolean(customer.address && customer.city && customer.state && customer.zip);
       field(billingFields, 'address', 'Bank billing street address', {wide:true, maxLength:160, value:[customer.address, customer.unit].filter(Boolean).join(' '), autocomplete:'billing street-address'});
       field(billingFields, 'city', 'Billing city', {maxLength:80, value:customer.city, autocomplete:'billing address-level2'});
       field(billingFields, 'state', 'Billing state (2-letter code)', {maxLength:2, value:customer.state, autocomplete:'billing address-level1'});
@@ -305,9 +306,10 @@
       field(billingFields, 'zip', 'Billing ZIP code', {maxLength:10, inputMode:'numeric', value:customer.zip, autocomplete:'billing postal-code'});
 
       const billingSection = element('details', 'nxt-gms-billing');
-      const billingSummary = element('summary', '', 'Billing address · Same as shipping (edit if different)');
+      billingSection.open = !hasShippingAddress;
+      const billingSummary = element('summary', '', hasShippingAddress ? 'Billing address · Same as shipping (edit if different)' : 'Bank billing address');
       billingSection.append(billingSummary,
-        element('p', 'nxt-gms-help', 'The billing address should match your bank’s records. Your shipping address is prefilled.'),
+        element('p', 'nxt-gms-help', hasShippingAddress ? 'The billing address should match your bank’s records. Your shipping address is prefilled.' : 'Enter the billing address on file with your bank.'),
         billingFields);
       const authorization = element('div', 'nxt-gms-authorization', prepared.authorization.text);
       authorization.id = form.id + '-authorization';

@@ -65,6 +65,20 @@ test('restored quote uses current shipping, signed buyer/cart and real network r
  });
 });
 
+test('a pickup crypto quote binds the pickup method and excludes freight without a delivery address', async () => {
+ process.env.DIRECT_CRYPTO_CHECKOUT_ENABLED = 'true';
+ await mockNetwork(async () => {
+  const output = res();
+  const { name, email, phone } = customer;
+  await quote(req({fulfillment:'pickup', customer:{name, email, phone}}), output);
+  assert.equal(output.code, 200, output.body.error);
+  assert.equal(output.body.totalUsd, '9.00');
+  const signed = verifyQuote(output.body.quoteToken);
+  assert.equal(signed.fulfillment, 'pickup');
+  assert.equal(signed.totalCents, 900);
+ });
+});
+
 test('readiness verifies the live ledger instead of trusting configured variables',async()=>{
  process.env.DIRECT_CRYPTO_CHECKOUT_ENABLED='true';
  await mockNetwork(async()=>assert.equal(await access.ready(),true));

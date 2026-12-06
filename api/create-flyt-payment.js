@@ -17,9 +17,11 @@ async function prepare(body) {
   let base;
   try { base = normalizeOrder(body.items, body.fulfillment); }
   catch (error) { throw flyt.fail(error.message); }
+  // Flyt requires parcel tracking for physical goods and has no pickup order type.
+  if (base.mode === 'pickup') throw flyt.fail('Card checkout requires a shipped order. Choose another payment method for local pickup.');
   const buyer = cleanCustomer(body.customer, base.mode);
   buyer.state = buyer.state.toUpperCase();
-  if (base.mode !== 'pickup' && (!REGIONS.has(buyer.state) || !/^\d{5}(?:-\d{4})?$/.test(buyer.zip))) {
+  if (!REGIONS.has(buyer.state) || !/^\d{5}(?:-\d{4})?$/.test(buyer.zip)) {
     throw flyt.fail('Enter a valid U.S. state and ZIP code.');
   }
   const priced = await priceForEmail(base, buyer.email, body.promoCode);

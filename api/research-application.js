@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
     const record = await createApplication({ req, body, order, customer });
     let notified = false;
     try {
-      const rows = Object.entries({ Reference: record.reference, Fulfillment: fulfillmentRates.label(order.mode), 'Fulfillment fee (USD)': (order.shippingCents / 100).toFixed(2), 'Estimated total (USD)': (order.totalCents / 100).toFixed(2), Organization: record.research.organization, Website: record.research.website, Role: record.research.role, Purpose: record.research.purpose, Name: customer.name, Email: customer.email, Phone: customer.phone, Address: `${customer.address}, ${customer.city}, ${customer.state} ${customer.zip}` });
+      const rows = Object.entries({ Reference: record.reference, Fulfillment: fulfillmentRates.label(order.mode), 'Fulfillment fee (USD)': (order.shippingCents / 100).toFixed(2), 'Estimated total (USD)': (order.totalCents / 100).toFixed(2), Organization: record.research.organization, Website: record.research.website, Role: record.research.role, Purpose: record.research.purpose, Name: customer.name, Email: customer.email, Phone: customer.phone, ...(order.mode === 'pickup' ? {} : { Address: `${customer.address}, ${customer.city}, ${customer.state} ${customer.zip}` }) });
       await sendEmail({
         to: process.env.ORDER_NOTIFICATION_EMAIL || 'payment@nxtlvl-research.com',
         subject: `RESEARCH REVIEW REQUIRED — ${record.reference}`,

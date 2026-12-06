@@ -212,6 +212,27 @@ test('prefilled buyer details remain editable and focus starts on the first inco
   }
 });
 
+test('pickup opens the separate billing section and requires the bank billing address before submission', async () => {
+  const f = fixture();
+  const {name, email, phone} = details.customer;
+  const {form, completion} = await openForm(f, {total:details.total, fulfillment:'pickup',
+    researchConsent:details.researchConsent, customer:{name, email, phone}});
+  const billing = form.querySelector('.nxt-gms-billing');
+  assert.equal(billing.open, true);
+  assert.equal(billing.querySelector('summary').textContent, 'Bank billing address');
+  assert.equal(form.querySelector('[name="address"]').value, '');
+  fill(form, {address:''});
+  await form.fire('submit');
+  assert.equal(f.document.activeElement.name, 'address');
+  assert.deepEqual(f.calls.map(call => call.body.action), ['prepare']);
+  form.querySelector('[name="address"]').value = bank.address;
+  await form.fire('submit');
+  await completion;
+  assert.equal(f.calls[0].body.fulfillment, 'pickup');
+  assert.deepEqual(f.calls[0].body.customer, {name, email, phone});
+  assert.equal(f.calls[1].body.bank.address, bank.address);
+});
+
 test('cancel and receipt close restore the connected checkout launcher across intermediate dialogs', async () => {
   for (const outcome of ['cancel','submitted']) {
     const f = fixture();

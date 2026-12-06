@@ -11,7 +11,7 @@ const source = fs.readFileSync(file, 'utf8');
 const accessFile = path.join(__dirname, '../lib/research-access.js');
 const accessSource = fs.readFileSync(accessFile, 'utf8');
 const native = createRequire(file);
-const { customerDigest, assertAvailableProducts, normalizeOrder } = native('./direct-payment');
+const { customerDigest, assertAvailableProducts, normalizeOrder, cleanCustomer } = native('./direct-payment');
 const { escapeHtml } = native('./email');
 
 const id = 'NXT-TESTORDER-ABC123';
@@ -38,7 +38,7 @@ function transactionXml({ state = 'Pending', providerId = 'GMS-TEST-001', mercha
     '<transaction_type>ACH</transaction_type><state_reason>' + reason + '</state_reason></OneTimeTransaction>';
 }
 
-function fixture({ normalize = () => ({ ...order }) } = {}) {
+function fixture({ normalize = () => ({ ...order }), clean = () => ({ ...buyer }) } = {}) {
   const cache = new Map(), sorted = new Map(), commands = [], requests = [], emails = [];
   const state = { ledger: true, ping: 'PONG', originationState: 'Pending', pollState: 'Pending',
     providerId: 'GMS-TEST-001', overrideReference: null, overrideAmount: null, failOrigination: null,
@@ -104,7 +104,7 @@ function fixture({ normalize = () => ({ ...order }) } = {}) {
   cache.set(access.PREFIX + 'code:' + access.hash(approvalCode), reference);
   cache.set(access.key(reference), JSON.stringify(approved));
   const deps = { './payment-ledger': ledger, './research-access': access,
-    './direct-payment': { normalizeOrder: normalize, cleanCustomer: () => ({ ...buyer }), assertAvailableProducts, randomOrderId: () => id },
+    './direct-payment': { normalizeOrder: normalize, cleanCustomer: clean, assertAvailableProducts, randomOrderId: () => id },
     './crypto-checkout-access': { POLICY_VERSION: 'test-research-consent' },
     './email-offer': { priceForEmail: async value => value },
     './email': { escapeHtml, sendEmail: async message => {
@@ -593,6 +593,29 @@ test('direct ACH preparation works for explicitly enabled materials without purc
   assert.equal(f.requests.filter(request => request.endpoint === 'InstantResponseACH').length, 1);
   await f.ach.submit(f.submission(receipt), request);
   assert.equal(f.requests.filter(request => request.endpoint === 'InstantResponseACH').length, 1);
+});
+
+test('direct ACH pickup skips the shipping address and still validates the bank billing address', async () => {
+  const f = fixture({ normalize: normalizeOrder, clean: cleanCustomer });
+  f.env.GMS_DIRECT_CHECKOUT_ENABLED = 'true';
+  f.env.GMS_DIRECT_PRODUCT_IDS = 'bac-water-10ml';
+  const { name, email, phone } = buyer;
+  const receipt = await f.ach.prepare({
+    items:[{ key:'bac-water-10ml::0', qty:1 }], fulfillment:'pickup', customer:{ name, email, phone },
+    confirmedTotalCents:900, researchConsent:prepareBody.researchConsent
+  });
+  assert.equal(receipt.totalCents, 900);
+  assert.equal(f.saved().shippingCents, 0);
+  assert.equal(f.saved().mode, 'pickup');
+  assert.equal(f.saved().buyer.address, '');
+  const submission = f.submission(receipt);
+  await assert.rejects(f.ach.submit({ ...submission, bank:{ ...bank, address:'' } }, request), /billing address/);
+  assert.equal(f.requests.length, 0);
+  f.state.overrideAmount = '9.00';
+  assert.equal((await f.ach.submit(submission, request)).status, 'pending');
+  assert.equal(f.requests.length, 1);
+  for (const email of f.emails) assert.match(email.html, /Free local pickup/);
+  assert.equal(f.emails.length, 2);
 });
 
 test('direct ACH is not public without explicit merchant eligibility configuration', async () => {
