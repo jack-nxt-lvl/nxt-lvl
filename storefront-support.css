@@ -1,0 +1,343 @@
+html:has(body.support-refresh) {
+  color-scheme: light;
+  background: #f5f7f5;
+  scroll-padding-top: 28px;
+}
+
+body.miami-site.support-refresh {
+  --support-canvas: #f5f7f5;
+  --support-white: #fff;
+  --support-ink: #102525;
+  --support-muted: #465e58;
+  --support-teal: #0f5c54;
+  --support-tint: #e8f3ef;
+  --support-line: #d3dfd9;
+  --support-navy: #10272b;
+  --support-accent: #aee4d9;
+  --support-skyline: url('/assets/miami-bay-dusk.webp');
+  --bg: var(--support-canvas);
+  --text: var(--support-ink);
+  --muted: var(--support-muted);
+  --light: var(--support-teal);
+  --border: var(--support-line);
+  background: var(--support-canvas) !important;
+  color: var(--support-ink) !important;
+}
+
+body.support-refresh :is(main, footer) a { color: var(--support-teal); }
+body.support-refresh :is(main, footer) :is(h1, h2, h3, h4) { color: var(--support-ink); }
+body.support-refresh :is(main, footer) :is(p, li, small) { color: var(--support-muted); }
+body.support-refresh :is(main, footer) :focus-visible { outline-color: var(--support-teal) !important; }
+body.support-refresh :is(main, footer) :is(p, li, dd) { overflow-wrap: anywhere; }
+body.support-refresh :is(main, nav, footer) a { text-underline-offset: 4px; }
+body.support-refresh :is(.ru-main, .report-wrap, main.wrap) {
+  width: min(1176px, calc(100% - 40px)) !important;
+  max-width: none;
+  padding: 0 !important;
+  margin-inline: auto;
+}
+
+body.miami-site.support-refresh nav {
+  background: transparent !important;
+  border-color: var(--support-line) !important;
+  color: var(--support-ink);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+body.miami-site.support-refresh nav a,
+body.miami-site.support-refresh .wrap nav a,
+body.miami-site.support-refresh nav .back {
+  color: var(--support-ink) !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+body.miami-site.support-refresh nav :is(.brand, .ru-brand, .report-brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--support-ink) !important;
+  -webkit-text-fill-color: var(--support-ink) !important;
+  font: 800 16px/1 Inter, Arial, sans-serif !important;
+  letter-spacing: -.025em !important;
+  white-space: nowrap;
+}
+
+body.miami-site.support-refresh nav :is(.brand, .ru-brand, .report-brand) :is(b, span) {
+  color: var(--support-ink) !important;
+  -webkit-text-fill-color: var(--support-ink) !important;
+}
+
+body.miami-site.support-refresh nav :is(.brand, .ru-brand, .report-brand):has(.support-mark)::before { display: none; }
+
+.support-refresh .support-mark {
+  width: 44px;
+  height: auto;
+  flex: none;
+}
+
+body.miami-site.support-refresh nav a:hover,
+body.miami-site.support-refresh nav a[aria-current="page"] {
+  color: var(--support-teal) !important;
+  text-decoration: underline;
+}
+
+body.support-refresh .ru-nav {
+  width: min(1176px, calc(100% - 40px));
+  max-width: none;
+  min-height: 72px;
+  padding: 8px 0;
+}
+
+body.miami-site.support-refresh .wrap nav { padding: 8px 0 !important; }
+body.support-refresh nav .brand { margin-right: auto; }
+body.support-refresh nav :is(.ru-brand, .report-brand, .brand, a[href="/?cart=review"], .back) { min-height: 44px; }
+
+body.support-refresh.about-page nav.support-site-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0 20px;
+  min-height: 72px;
+}
+
+.support-primary-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 22px;
+}
+
+.support-site-nav details { position: relative; }
+
+.support-site-nav summary {
+  align-content: center;
+  min-height: 44px;
+  color: var(--support-ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.support-site-nav details > div {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: 0;
+  min-width: 160px;
+  padding: 6px 12px;
+  border: 1px solid var(--support-line);
+  border-radius: 11px;
+  background: var(--support-white);
+  box-shadow: 0 12px 24px rgb(9 35 42 / 12%);
+}
+
+body.miami-site.support-refresh .support-site-nav a[href="/?cart=review"] {
+  padding-inline: 12px;
+  border: 1px solid var(--support-teal);
+  border-radius: 10px;
+  color: var(--support-teal) !important;
+  white-space: nowrap;
+}
+
+body.support-refresh :is(.ru-skip, .catalog-skip):focus {
+  color: var(--support-ink);
+  background: var(--support-white);
+}
+
+body.miami-site.support-refresh main > :is(.about-header, .ru-hero, .hero),
+body.support-refresh.report-page main > header {
+  max-width: none;
+  min-height: 0 !important;
+  margin: 20px 0 clamp(28px, 4vw, 52px);
+  padding: clamp(24px, 4.5vw, 64px) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(90deg, rgb(9 35 42 / 98%), rgb(9 35 42 / 69%) 65%, rgb(9 35 42 / 36%)), var(--support-skyline) center 58% / cover !important;
+  color: var(--support-white);
+  text-align: left;
+}
+
+body.miami-site.support-refresh main > .ru-hero::before { display: none; }
+
+body.miami-site.support-refresh main > header h1 {
+  max-width: 18ch;
+  margin: 12px 0 16px !important;
+  color: var(--support-white);
+  font-size: clamp(2.3rem, 5.2vw, 4.1rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.045em !important;
+}
+
+body.miami-site.support-refresh main > header h1 span,
+body.miami-site.support-refresh main > header :is(.home-kicker, .ru-kicker, .eyebrow) {
+  color: var(--support-accent) !important;
+}
+
+body.miami-site.support-refresh main > header p:not(.home-kicker, .ru-kicker),
+body.miami-site.support-refresh main > header p.lead {
+  max-width: 66ch;
+  margin-inline: 0;
+  color: #f0f8f5 !important;
+  font-size: clamp(15px, 1.8vw, 18px) !important;
+  line-height: 1.65;
+}
+
+body.support-refresh main > header :is(.ru-status, .eyebrow) {
+  background: rgb(8 31 35 / 57%);
+  border-color: var(--support-accent);
+}
+
+body.miami-site.support-refresh :is(main a.ru-button, main .button.primary, main .source-link),
+body.miami-site.support-refresh nav .nav-cta {
+  min-height: 44px;
+  border: 1px solid var(--support-teal) !important;
+  border-radius: 10px !important;
+  background: var(--support-teal) !important;
+  color: var(--support-white) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+body.miami-site.support-refresh main > header :is(.ru-button, .button.primary) {
+  border-color: var(--support-accent) !important;
+  background: var(--support-accent) !important;
+  color: var(--support-navy) !important;
+}
+
+body.miami-site.support-refresh main > header :is(.ru-button + .ru-button, .button.secondary) {
+  border: 1px solid #c3d8d4 !important;
+  border-radius: 10px !important;
+  background: rgb(8 31 35 / 52%) !important;
+  color: var(--support-white) !important;
+}
+
+body.support-refresh main > header :is(a, button):focus-visible { outline-color: var(--support-accent) !important; }
+body.miami-site.support-refresh main > header a:not(.ru-button, .button) { color: var(--support-accent); }
+
+body.miami-site.support-refresh :is(.about-section, .ru-main > section, .ru-main details, footer, .ru-footer) {
+  border-color: var(--support-line) !important;
+}
+
+body.miami-site.support-refresh :is(.ru-kicker, .home-kicker, .ru-number) { color: var(--support-teal) !important; }
+
+body.miami-site.support-refresh :is(.ru-grid article, .ru-split aside, .reports article, .fulfillment-cards article, .about-support-links a, .about-note, .destination-guide) {
+  background: var(--support-white) !important;
+  color: var(--support-ink) !important;
+  border-color: var(--support-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+body.support-refresh .about-two-columns { gap: clamp(20px, 4vw, 48px); }
+body.support-refresh .about-note { border: 1px solid; border-left: 4px solid var(--support-teal) !important; }
+body.support-refresh .about-facts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 0;
+  border-block: 1px solid var(--support-line);
+  padding-block: 19px;
+}
+body.support-refresh .about-facts > div { padding-top: 0; border: 0; }
+body.support-refresh .about-facts :is(dt, dd) { color: var(--support-muted); }
+body.support-refresh .about-facts dt { font-size: 12px; font-weight: 700; }
+body.support-refresh .about-support-links span { color: var(--support-muted); }
+body.support-refresh .about-support-links a:hover { background: var(--support-tint) !important; }
+
+body.support-refresh.report-page .report-nav-inner { width: min(1176px, calc(100% - 40px)); }
+body.support-refresh.report-page :is(dt, .portal-note, .report-top p) { color: var(--support-muted); }
+body.support-refresh.report-page :is(.report-wrap dl div, .help) { border-color: var(--support-line); }
+body.support-refresh.report-page .report-top img { object-fit: cover; border-radius: 5px; }
+body.support-refresh.report-page .reports-head { margin: 0 0 18px; }
+
+body.miami-site.support-refresh :is(footer, footer p, .local-footer) { color: var(--support-muted) !important; }
+body.miami-site.support-refresh :is(footer, .local-footer, .research-policy-links) a { color: var(--support-teal) !important; }
+body.miami-site.support-refresh .local-footer a:hover { background: var(--support-tint); }
+
+body.miami-site.support-refresh .fulfillment-section {
+  margin: 0 0 24px;
+  padding: 24px 0 !important;
+  border: 0 !important;
+  background: var(--support-canvas) !important;
+  color: var(--support-ink);
+}
+
+body.miami-site.support-refresh .fulfillment-cards h3 { color: var(--support-ink) !important; }
+body.miami-site.support-refresh :is(.fulfillment-cards p, .fulfillment-note, .fulfillment-offer) { color: var(--support-muted) !important; }
+body.miami-site.support-refresh :is(.fulfillment-cards .fulfillment-price, .fulfillment-eyebrow, .fulfillment-offer strong, .payment-reference > summary) { color: var(--support-teal) !important; }
+body.miami-site.support-refresh :is(.fulfillment-offer, .sendable-rule, .payment-reference, .support-payment-note) {
+  background: var(--support-tint) !important;
+  color: var(--support-muted) !important;
+  border-color: var(--support-line) !important;
+}
+
+body.support-refresh .support-payment-note {
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+body.support-refresh .support-payment-note strong { color: var(--support-ink); }
+body.support-refresh.miami-shipping nav .nav-inner { width: min(1176px, calc(100% - 40px)) !important; padding: 0 !important; height: auto; min-height: 66px; }
+body.support-refresh.miami-shipping nav { position: relative; }
+body.support-refresh.miami-shipping .hero .eyebrow { margin-top: 0; }
+body.support-refresh.miami-shipping .shipping { margin-top: 18px; }
+body.support-refresh.miami-shipping .hero-actions .button { font-size: 14px; }
+
+body.support-refresh.miami-shipping .destination-guide :is(input, select) {
+  background: var(--support-white);
+  color: var(--support-ink);
+  border-color: #849d94;
+  font-size: 16px;
+}
+
+body.support-refresh.miami-shipping .destination-guide button {
+  background: var(--support-teal);
+  color: var(--support-white);
+  border-color: var(--support-teal);
+  font-size: 14px;
+}
+
+body.support-refresh.miami-shipping :is(.why, .wallet-directory, .recommendation, .path, .safety, .shipping, .network-card, .obtain, .note, .why-item, .research-pick, .obtain-card, .wallet-link, .wallet-rule, .safety-item, .cost-summary, .cost-row, .status > div) {
+  background: var(--support-white) !important;
+  border-color: var(--support-line) !important;
+  color: var(--support-ink) !important;
+  box-shadow: none !important;
+}
+
+body.support-refresh.miami-shipping :is(.why-item > span, .path-head > span, .status span, .pill, .steps li::before) {
+  background: var(--support-tint);
+  color: var(--support-teal);
+  border-color: var(--support-line);
+}
+
+body.support-refresh.miami-shipping :is(.payment-reference strong, .payment-reference b, .payment-reference .pill, .payment-reference .section-label, .note strong) { color: var(--support-ink); }
+body.support-refresh.miami-shipping :is(.payment-reference p, .payment-reference small, .payment-reference .cost-row span, .research-date, .wallet-link small, .wallet-rule, .obtain-warning, .note p) { color: var(--support-muted) !important; }
+body.support-refresh.miami-shipping :is(.payment-reference .research-pick span, .payment-reference .path-head small) { color: var(--support-teal); }
+
+@media (max-width: 760px) {
+  body.miami-site.support-refresh { --support-skyline: url('/assets/miami-bay-dusk-mobile.webp'); }
+  body.support-refresh :is(.ru-main, .report-wrap, main.wrap, .ru-nav) { width: calc(100% - 32px) !important; }
+  body.support-refresh .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body.miami-site.support-refresh :is(.ru-main > section, .about-section) { padding-block: 24px; }
+  body.support-refresh .fulfillment-cards article { padding: 17px; }
+  body.support-refresh .report-nav-inner { min-height: 64px; }
+  body.support-refresh.about-page nav.support-site-nav { grid-template-columns: 1fr auto auto; column-gap: 12px; }
+  .support-primary-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; column-gap: 8px; }
+}
+
+@media (max-width: 390px) {
+  body.miami-site.support-refresh nav a { font-size: 13px; }
+  body.support-refresh .ru-nav div { gap: 0 14px; }
+  body.support-refresh.miami-shipping .payment-reference { padding: 14px; }
+}
+
+@media (max-width: 340px) {
+  body.support-refresh .about-facts { grid-template-columns: 1fr; }
+  body.miami-site.support-refresh .support-primary-links a { font-size: 12px; }
+}

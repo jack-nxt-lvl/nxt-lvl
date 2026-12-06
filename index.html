@@ -2520,17 +2520,15 @@
   </style>
   <link rel="stylesheet" href="/nxt-responsive-redesign.css?v=20260821-1">
   <link rel="stylesheet" href="/confidence-redesign.css?v=20260825-exact-labels-3">
-<link rel="stylesheet" href="/local-research.css?v=20261017-inquiries">
-<link rel="stylesheet" href="/miami-research.css?v=20261017-night-1"><meta name="theme-color" content="#080e10"><link rel="stylesheet" href="/atelier-layout.css?v=20261017-1">
-<meta property="og:image:alt" content="Miami-inspired skyline with coral and turquoise reflections across the bay at dusk">
-<link rel="stylesheet" href="/catalog-experience.css?v=20261020-1">
-<link rel="stylesheet" href="/package-supply-reminder.css?v=20261020-1">
-<link rel="stylesheet" href="/conversion-experience.css?v=20261102-references">
-  <link rel="stylesheet" href="/storefront-pro.css?v=20261020-miami-restored-1">
-<link rel="stylesheet" href="/business-presentation.css?v=20261127-bay">
-<link rel="stylesheet" href="/catalog-deals.css?v=1"><link rel="stylesheet" href="/email-offer.css?v=1"><script src="/email-offer.js?v=20261128-checkout" defer></script><!-- visitor-entry-assets:start --><link rel="stylesheet" href="/visitor-entry.css?v=20261116"><script src="/visitor-entry.js?v=20261116" defer></script><!-- visitor-entry-assets:end --></head>
+  <link rel="stylesheet" href="/miami-research.css?v=20261017-night-1">
+  <meta name="theme-color" content="#080e10">
+  <meta property="og:image:alt" content="Miami-inspired skyline with coral and turquoise reflections across the bay at dusk">
+  <link rel="stylesheet" href="/atelier-layout.css?v=20261017-1">
+  <link rel="stylesheet" href="/storefront-home.css?v=20261206-refresh">
+  <link rel="stylesheet" href="/store-checkout.css?v=20261206-refresh" data-nxt-checkout-styles>
+  <link rel="stylesheet" href="/catalog-deals.css?v=1"><link rel="stylesheet" href="/email-offer.css?v=1"><script src="/email-offer.js?v=20261128-checkout" defer></script><!-- visitor-entry-assets:start --><link rel="stylesheet" href="/visitor-entry.css?v=20261116"><script src="/visitor-entry.js?v=20261116" defer></script><!-- visitor-entry-assets:end --></head>
 
-<body class="miami-site miami-home catalog-pro storefront-focused"><!-- visitor-entry:start -->
+<body class="miami-site miami-home catalog-pro storefront-focused storefront-refresh"><!-- visitor-entry:start -->
 <dialog id="nxt-entry" open aria-labelledby="nxt-entry-title" aria-describedby="nxt-entry-intro" data-nosnippet>
   <div class="nxt-entry-card" data-nosnippet>
     <p class="nxt-entry-brand">NXT LVL RESEARCH</p>
@@ -2556,61 +2554,54 @@
   <!-- MOLECULAR BACKGROUND CANVAS -->
   <canvas id="molBg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
 
-  <!-- NAV -->
-  <nav id="mainNav">
+  <a class="miami-skip" href="#menu">Skip to products</a>
+  <nav id="mainNav" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="#home" class="home-brand" aria-label="NXT LVL Research home">
         <img src="/assets/nxt-lvl-bay-mark.png" width="240" height="116" alt="">
         <span class="home-brand-type"><strong>NXT <span>LVL</span></strong><small>Research</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
-        onclick="const menu=document.querySelector('nav ul');const open=menu.classList.toggle('open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')"><span></span><span></span><span></span></button>
-      <ul>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="storeNavigation"><span></span><span></span><span></span></button>
+      <ul id="storeNavigation">
+        <li><a href="#menu">Shop products</a></li>
         <li><a href="#best-deals">Best Deals</a></li>
         <li><a href="/10-pack-kits.html">10-Pack Kits</a></li>
-        <li><a href="/about.html">About</a></li>
         <li><a href="/coa.html">Lab reports</a></li>
-        <li><a href="/handbook.pdf" target="_blank" rel="noopener" aria-label="Handbook (PDF, opens in a new tab)">Handbook</a></li>
-        <li><a href="/about.html#support">Contact &amp; support</a></li>
-        <li><a href="#menu" class="nav-cta">Shop now</a></li>
+        <li><a href="/about.html#support">Support</a></li>
       </ul>
-      <button class="cart-toggle" id="cartToggle" onclick="openCart()" aria-label="Open cart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      <button class="cart-toggle" id="cartToggle" type="button" onclick="openCart()" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 8.5h15l1 12h-17zM8.5 9V7a3.5 3.5 0 0 1 7 0v2"></path>
         </svg>
-        <span class="cart-count" id="cartCount">0</span>
+        <span class="home-cart-label" aria-hidden="true">Cart</span>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
       </button>
     </div>
   </nav>
 
-  <!-- Compact storefront introduction -->
-  <a class="miami-skip" href="#menu">Skip to products</a>
+  <main id="storefrontMain">
   <section class="home-intro" id="home" aria-labelledby="homeTitle">
     <div class="home-intro-inner">
-      <p class="home-kicker">New Year’s Sale · 25% off or more on every product</p>
+      <p class="home-kicker">New Year’s Sale &nbsp;·&nbsp; 25% off or more</p>
       <h1 id="homeTitle">Start your 2027<br><span>research early.</span></h1>
-      <p class="home-intro-lead">Stock your lab for the new year with at least 25% off research peptides, multipacks, bundles and supplies. Sale prices apply automatically. We ship to eligible labs in all 50 states.</p>
-      <!-- catalog-origin:start --><div class="catalog-provenance" role="group" aria-label="Product origin and testing"><a href="/about.html#manufacturing">Manufactured in the USA</a><a href="/about.html#aboutBusinessTitle">U.S. company</a><a href="/coa.html#reports-title">Select samples tested by BTLabs in Florida, USA ↗</a></div><!-- catalog-origin:end -->
+      <p class="home-intro-lead">Research peptides, kits and lab supplies. Sale prices apply automatically. Shipping to eligible labs in all 50 states.</p>
       <div class="home-intro-actions">
-        <a class="home-primary" href="/research-peptides.html">Shop the New Year’s peptide sale</a>
-        <a class="home-secondary" href="#best-deals">See best deals</a>
+        <a class="home-primary" href="#menu">Shop the catalog <span aria-hidden="true">↓</span></a>
+        <a class="home-secondary" href="/research-peptides.html">Browse the sale</a>
       </div>
       <p class="home-use-note">For laboratory research only. Not for human or veterinary use.</p>
     </div>
-    <div class="home-service-line" role="group" aria-label="Ordering information">
-      <a href="/shipping-and-payments.html"><strong>Nationwide shipping rates</strong><span>Free standard U.S. shipping over $200 after discounts</span></a>
-      <a href="/ordering-policy.html#refunds"><strong>Order policies</strong><span>Final sales and refunds</span></a>
-      <a href="/about.html#support"><strong>Contact support</strong><span>Company and contact details</span></a>
-    </div>
   </section>
+  <div class="home-service-line" role="group" aria-label="Ordering information">
+    <a href="/shipping-and-payments.html"><strong>Nationwide shipping</strong><span>Free standard shipping over $200 after discounts</span></a>
+    <a href="/south-florida-research.html"><strong>South Florida fulfillment</strong><span>Local delivery and free pickup by confirmation</span></a>
+    <a href="/coa.html"><strong>Batch documentation</strong><span>Lab reports and how to review them</span></a>
+  </div>
   <!-- COMPOUND MENU -->
   <section id="menu">
-    <!-- best-deals:start --><section id="best-deals" class="home-best-deals" aria-labelledby="bestDealsTitle"><h2 id="bestDealsTitle">Best Deals</h2><p>Our largest percentage discounts on a single vial or package.</p><div class="best-deal-grid"><a class="best-deal" href="/research/mots-c.html#purchaseTitle"><img class="product-packshot" src="/assets/products/mots-c-480-v1.webp" srcset="/assets/products/mots-c-480-v1.webp 480w, /assets/products/mots-c-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL MOTS-c — 10mg box and vial — product mockup" loading="lazy" decoding="async"><span class="deal-details"><span class="deal-discount">58% off</span><strong>MOTS-c — 10mg</strong><span class="deal-prices"><s aria-label="Regular price">$129.00</s> <b>$54.00</b></span><small>Save $75.00 per vial</small></span></a><a class="best-deal" href="/research-package-deals.html#pack-mots-c-nad"><div class="product-pair"><img class="product-packshot" src="/assets/products/mots-c-480-v1.webp" srcset="/assets/products/mots-c-480-v1.webp 480w, /assets/products/mots-c-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL MOTS-c — 10mg box and vial — product mockup" loading="lazy" decoding="async"><img class="product-packshot" src="/assets/products/nad-500-480-v1.webp" srcset="/assets/products/nad-500-480-v1.webp 480w, /assets/products/nad-500-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL NAD+ — 500mg box and vial — product mockup" loading="lazy" decoding="async"></div><span class="deal-details"><span class="deal-discount">51% off</span><strong>MOTS-c 10mg + NAD+ 500mg — research pack</strong><span class="deal-prices"><s aria-label="Regular price">$207.10</s> <b>$100.70</b></span><small>Save $106.40 per package</small></span></a><a class="best-deal" href="/research/selank-11mg.html#purchaseTitle"><img class="product-packshot" src="/assets/products/selank-480-v1.webp" srcset="/assets/products/selank-480-v1.webp 480w, /assets/products/selank-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL Selank — 11mg box and vial — product mockup" loading="lazy" decoding="async"><span class="deal-details"><span class="deal-discount">50% off</span><strong>Selank — 11mg</strong><span class="deal-prices"><s aria-label="Regular price">$79.00</s> <b>$39.00</b></span><small>Save $40.00 per vial</small></span></a></div></section><!-- best-deals:end -->
-    <div class="section-header home-catalog-heading"><h2>Research catalog</h2><a href="/catalog.html">View full catalog</a></div>
+    <div class="section-header home-catalog-heading"><h2>Research catalog</h2><a href="/catalog.html">Full catalog <span aria-hidden="true">↗</span></a></div>
     <div class="home-catalog-tools"><div class="home-search-slot"></div><div class="home-sort-slot"></div></div>
-    <div class="filter-bar" id="filterBar" aria-label="Filter products by category"><a class="filter-btn" href="/10-pack-kits.html">10-Pack Kits</a></div>
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter products by category"><a class="filter-btn" href="/10-pack-kits.html">10-Pack Kits</a></div>
     <noscript><p>JavaScript is needed for the cart. You can still <a href="/catalog.html">browse all products and prices</a>, or <a href="sms:+17542907210">text us for ordering help</a>.</p></noscript><div class="compound-grid" id="compoundGrid"><!-- featured-products:start -->
 <article class="compound-card">
     <a class="pro-card-image" href="/research/bpc-157.html" aria-label="View BPC-157 — 10mg"><img class="product-packshot" src="/assets/products/bpc157-10-480-v1.webp" srcset="/assets/products/bpc157-10-480-v1.webp 480w, /assets/products/bpc157-10-960-v1.webp 960w" sizes="(max-width:600px) 45vw, (max-width:1000px) 45vw, 380px" width="960" height="960" alt="NXT LVL BPC-157 — 10mg box and vial — product mockup" loading="lazy" decoding="async"></a>
@@ -2648,45 +2639,62 @@
     <p class="card-aka">10mg per vial · Lyophilized Powder</p>
     <div class="card-footer"><span class="card-price"><small><s aria-label="Regular price">$99.00</s></small> $54.00 <span>per vial</span></span><a href="/research/ipamorelin.html#purchaseTitle">View options</a></div>
   </article>
-<!-- featured-products:end --></div><div class="miami-catalog-more"><button type="button" id="catalogShowAll" hidden>View all products</button><a href="/catalog.html">Browse the complete catalog ↗</a></div>
+<!-- featured-products:end --></div><div class="miami-catalog-more"><button type="button" id="catalogShowAll" aria-controls="compoundGrid" hidden>View all products</button></div>
     <details class="home-savings"><summary>New Year’s Sale · At least 25% off all pack prices</summary><p>Choose a pack to apply its quantity savings: 2 vials save 2%, 3–4 save 5%, 5–9 save 8%, and 10-vial kits have a separate price for each product. Each option shows the pack total and price per vial. Two-vial research packages save 5%. Mixed 10-packs contain five vials of each product. The New Year’s Sale saves you at least 25% on each regular pack price.</p><div><a href="/research-multipacks.html">Compare multipacks ↗</a><a href="/research-package-deals.html">View research packages ↗</a><a href="/research-purchasing-guide.html">Understand pack pricing ↗</a><a href="/ghk-cu-vial-comparison.html">Compare GHK-Cu 50 mg and 100 mg vial costs ↗</a></div></details>
   </section>
 
-<section class="home-business" id="order" aria-labelledby="homeBusinessTitle">
-  <div><p class="home-kicker">THE BUSINESS BEHIND YOUR ORDER</p><h2 id="homeBusinessTitle">Meet NXT LVL Research.</h2><p>Operated by BLUE LIGHT VENTURES LLC, NXT LVL is an online research supply business based in South Florida. We offer U.S. shipping and confirmed local delivery.</p><a class="home-text-link" href="/about.html">About our business <span aria-hidden="true">↗</span></a></div>
-  <div class="home-contact-card"><h3>Questions before or after an order?</h3><p>Contact us about availability, lot documentation, shipping or an existing order.</p><a class="home-contact-phone" href="sms:+17542907210">Text 754-290-7210 <span aria-hidden="true">↗</span></a><a href="mailto:payment@nxtlvl-research.com">payment@nxtlvl-research.com</a><div><a href="https://wa.me/17542907210">WhatsApp ↗</a><a href="/about.html#support">Contact &amp; support details ↗</a></div></div>
-</section>
-<section class="local-panel miami-local" id="local-research" aria-labelledby="localResearchTitle">
-<figure class="home-local-photo"><picture><source media="(max-width:760px)" srcset="/assets/miami-skyline-night-mobile.webp"><img src="/assets/miami-skyline-night.webp" width="1672" height="941" alt="Miami skyline across the water at dusk" loading="lazy" decoding="async"></picture><figcaption>Based in South Florida. Shipping across the U.S.</figcaption></figure><div class="miami-local-copy"><p class="eyebrow">Online nationwide. Local in South Florida.</p><h2 id="localResearchTitle">Research peptide shipping<br>across the United States.</h2><p>Check standard and overnight shipping for your city or ZIP code. Orders normally leave in 1–2 business days after acceptance and payment. <a href="/south-florida-research.html#delivery-areas">Local delivery in Miami and Fort Lauderdale</a> is also available by confirmation.</p><a class="miami-text-link" href="/shipping-and-payments.html#destinations">Check U.S. shipping for your destination <span aria-hidden="true">↗</span></a></div>
-<div><div class="miami-rate-grid"><div><span>Same-day local delivery</span><strong>$25</strong><small>Subject to local availability</small></div><div><span>U.S. Priority Mail</span><strong>$12</strong><small>Dispatch in 1–2 business days*</small></div><div><span>U.S. overnight option</span><strong>$30</strong><small>Confirm cutoff and availability</small></div><div><span>Local pickup</span><strong>Free</strong><small>Confirm location and time by text</small></div></div><p class="miami-rate-note">Free standard U.S. shipping on product totals over $200 after discounts. Overnight and local delivery are free above $475 where available. *After acceptance and payment; carrier transit is additional.</p></div>
-<div class="miami-contact-strip"><span>Contact us</span><strong>754-290-7210</strong><a href="sms:+17542907210">Text Now ↗</a><a href="https://wa.me/17542907210">WhatsApp Now ↗</a></div></section>
-<section class="buyer-faq" aria-labelledby="buyerFaqTitle"><p class="eyebrow">Before your first order</p><h2 id="buyerFaqTitle">Common questions</h2>
-<details><summary>Who can order?</summary><p>These listings are for qualified laboratories and research organizations conducting lawful laboratory research. They are not consumer health products and are not offered for human or veterinary use. Review the <a href="/research-eligibility.html">purchaser requirements</a> before ordering.</p></details>
-<details><summary>How do I check the documentation for my product?</summary><p>Review the <a href="/coa.html">available batch reports</a> and confirm that the report matches the product and batch you are ordering. If a matching report is not available, contact us before payment. Download our <a href="/how-to-review-a-coa.html">free COA review worksheet</a> to record what you checked; a listing or report alone does not establish suitability for your research.</p></details>
-<details><summary>When will my order ship, and what does it cost?</summary><p>U.S. standard Priority Mail is $12; the overnight option is $30, subject to destination, cutoff and availability. Dispatch is in 1–2 business days after acceptance and payment; carrier transit is additional. Standard shipping is free when your product total is over $200 after discounts. Overnight and local delivery are free above $475. <a href="/shipping-and-payments.html">View shipping &amp; delivery details</a>.</p></details>
-<details><summary>Can I arrange delivery in Miami or Fort Lauderdale?</summary><p>Yes, by confirmation. Local delivery is $25. We cover Miami, Brickell, Edgewater, Wynwood, Miami Beach, Fort Lauderdale and the <a href="/south-florida-research.html#delivery-areas">listed nearby communities</a>. Confirm your address and delivery window before payment; we do not operate a walk-in storefront.</p></details>
-<details><summary>How do I pay?</summary><p>Choose BTC, ETH or USDT, or select GMS bank payment when available for eligible materials. Bank payment requires your one-time debit authorization. For help with your payment, see the <a href="/how-to-order.html">payment guide</a> or <a href="/about.html#support">contact support</a>.</p></details></section>
+  <div class="home-deals-shelf">
+    <!-- best-deals:start --><section id="best-deals" class="home-best-deals" aria-labelledby="bestDealsTitle"><h2 id="bestDealsTitle">Best Deals</h2><p>Our largest percentage discounts on a single vial or package.</p><div class="best-deal-grid"><a class="best-deal" href="/research/mots-c.html#purchaseTitle"><img class="product-packshot" src="/assets/products/mots-c-480-v1.webp" srcset="/assets/products/mots-c-480-v1.webp 480w, /assets/products/mots-c-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL MOTS-c — 10mg box and vial — product mockup" loading="lazy" decoding="async"><span class="deal-details"><span class="deal-discount">58% off</span><strong>MOTS-c — 10mg</strong><span class="deal-prices"><s aria-label="Regular price">$129.00</s> <b>$54.00</b></span><small>Save $75.00 per vial</small></span></a><a class="best-deal" href="/research-package-deals.html#pack-mots-c-nad"><div class="product-pair"><img class="product-packshot" src="/assets/products/mots-c-480-v1.webp" srcset="/assets/products/mots-c-480-v1.webp 480w, /assets/products/mots-c-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL MOTS-c — 10mg box and vial — product mockup" loading="lazy" decoding="async"><img class="product-packshot" src="/assets/products/nad-500-480-v1.webp" srcset="/assets/products/nad-500-480-v1.webp 480w, /assets/products/nad-500-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL NAD+ — 500mg box and vial — product mockup" loading="lazy" decoding="async"></div><span class="deal-details"><span class="deal-discount">51% off</span><strong>MOTS-c 10mg + NAD+ 500mg — research pack</strong><span class="deal-prices"><s aria-label="Regular price">$207.10</s> <b>$100.70</b></span><small>Save $106.40 per package</small></span></a><a class="best-deal" href="/research/selank-11mg.html#purchaseTitle"><img class="product-packshot" src="/assets/products/selank-480-v1.webp" srcset="/assets/products/selank-480-v1.webp 480w, /assets/products/selank-960-v1.webp 960w" sizes="76px" width="960" height="960" alt="NXT LVL Selank — 11mg box and vial — product mockup" loading="lazy" decoding="async"><span class="deal-details"><span class="deal-discount">50% off</span><strong>Selank — 11mg</strong><span class="deal-prices"><s aria-label="Regular price">$79.00</s> <b>$39.00</b></span><small>Save $40.00 per vial</small></span></a></div></section><!-- best-deals:end -->
+  </div>
+  <!-- catalog-origin:start --><div class="catalog-provenance" role="group" aria-label="Product origin and testing"><a href="/about.html#manufacturing">Manufactured in the USA</a><a href="/about.html#aboutBusinessTitle">U.S. company</a><a href="/coa.html#reports-title">Select samples tested by BTLabs in Florida, USA ↗</a></div><!-- catalog-origin:end -->
 
-  <!-- DISCLAIMER -->
-  <section class="disclaimer-section">
-    <div class="disclaimer-box">
-      <h4>Research Chemical Disclaimer</h4>
-      <p>All products sold by NXT LVL are intended for laboratory research use only and are not for human consumption,
-        medical, veterinary, or diagnostic purposes.
-        By purchasing from NXT LVL, you agree that all products will be handled in accordance with applicable laws. NXT
-        LVL assumes no liability for misuse.</p>
+  <section class="home-fulfillment" id="local-research" aria-labelledby="localResearchTitle">
+    <div class="home-fulfillment-inner">
+      <div class="home-fulfillment-info">
+        <h2 id="localResearchTitle">Shipping &amp; local pickup</h2>
+        <p>Orders normally dispatch in 1–2 business days after acceptance and payment. Confirm pickup or local delivery in Miami and Fort Lauderdale before payment.</p>
+        <dl class="home-rate-list">
+          <div><dt>U.S. Priority Mail</dt><dd>$12</dd></div>
+          <div><dt>U.S. overnight, where available</dt><dd>$30</dd></div>
+          <div><dt>South Florida local delivery</dt><dd>$25</dd></div>
+          <div><dt>South Florida local pickup</dt><dd>Free</dd></div>
+        </dl>
+        <p class="home-rate-note">Standard shipping is free on product totals over $200 after discounts. Overnight and local delivery are free above $475 where available.</p>
+        <a class="home-text-link" href="/shipping-and-payments.html#destinations">Check rates and delivery areas <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="home-local-photo">
+        <picture><source media="(max-width:760px)" srcset="/assets/miami-skyline-night-mobile.webp"><img src="/assets/miami-skyline-night.webp" width="1672" height="941" alt="Miami skyline across the water at dusk" loading="lazy" decoding="async"></picture>
+        <figcaption>Based in South Florida. Shipping across the U.S.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <section class="home-buying-help" id="order" aria-labelledby="buyerFaqTitle">
+    <div class="buyer-faq">
+      <h2 id="buyerFaqTitle">Before you order</h2>
+      <details><summary>Who can order?</summary><p>These listings are for qualified laboratories and research organizations conducting lawful laboratory research. Review the <a href="/research-eligibility.html">purchaser requirements</a> before ordering.</p></details>
+      <details><summary>Where can I find lab reports?</summary><p>Review the <a href="/coa.html">available batch reports</a> and confirm that the report matches your product and batch. If a matching report is unavailable, contact us before payment. You can record your checks in the <a href="/how-to-review-a-coa.html">COA review worksheet</a>.</p></details>
+      <details><summary>How do I pay?</summary><p>Checkout displays available payment methods for your order, including card, bank payment or crypto when eligible. See the <a href="/how-to-order.html">payment guide</a> for details.</p></details>
+      <details><summary>What is the refund policy?</summary><p>See the <a href="/ordering-policy.html#refunds">final-sale and refund policy</a> for terms and available remedies.</p></details>
+    </div>
+    <aside class="home-contact-card" aria-labelledby="homeContactTitle">
+      <h3 id="homeContactTitle">Contact support</h3>
+      <p>Get help with availability, batch documentation, shipping or an existing order.</p>
+      <a href="sms:+17542907210">Text 754-290-7210 <span aria-hidden="true">↗</span></a>
+      <a href="mailto:payment@nxtlvl-research.com">payment@nxtlvl-research.com</a>
+      <a href="https://wa.me/17542907210">WhatsApp <span aria-hidden="true">↗</span></a>
+    </aside>
+  </section>
+  </main>
+
   <footer class="atelier-footer">
     <div class="atelier-footer-grid">
-      <div class="atelier-footer-brand"><a class="footer-logo" href="#home">NXT <span>LVL.</span></a><p>Research peptides &amp; laboratory supplies.<br>Based in South Florida.</p><small>Online across the USA.<br>Local in Miami &amp; Fort Lauderdale.</small></div>
-      <div class="atelier-footer-column"><h3>Explore</h3><a href="#menu">Shop products</a><a href="/research-peptides.html">Research peptides</a><a href="/research-supplies.html">Laboratory supplies</a><a href="/coa.html">Batch documentation</a><a href="/how-to-review-a-coa.html">Free COA review worksheet</a><a href="/research-purchasing-guide.html">Compare vial sizes &amp; pack pricing</a><a href="/ghk-cu-vial-comparison.html">GHK-Cu 50 mg vs. 100 mg prices</a></div>
-      <div class="atelier-footer-column"><h3>Order information</h3><a href="/about.html">About NXT LVL</a><a href="/about.html#support">Contact &amp; support</a><a href="/how-to-order.html">How to order &amp; pay</a><a href="/shipping-and-payments.html">Shipping &amp; delivery</a><a href="/south-florida-research.html">Florida research peptide delivery</a><a href="/research-eligibility.html">Research eligibility</a></div>
-      <div class="atelier-footer-column"><h3>Personal support</h3><span class="atelier-footer-phone">754-290-7210</span><a href="sms:+17542907210">Text Now</a><a href="https://wa.me/17542907210">WhatsApp Now</a><a href="mailto:payment@nxtlvl-research.com">Email support</a></div>
+      <div class="atelier-footer-brand"><a class="footer-logo" href="#home">NXT <span>LVL</span></a><p>Research peptides and laboratory supplies.<br>Based in South Florida.</p></div>
+      <div class="atelier-footer-column"><h3>Catalog</h3><a href="/catalog.html">All products</a><a href="/research-peptides.html">Research peptides</a><a href="/research-supplies.html">Lab supplies</a><a href="/10-pack-kits.html">10-pack kits</a></div>
+      <div class="atelier-footer-column"><h3>Ordering</h3><a href="/how-to-order.html">How to order and pay</a><a href="/shipping-and-payments.html">Shipping and delivery</a><a href="/south-florida-research.html">South Florida delivery</a><a href="/about.html#support">Contact support</a></div>
+      <div class="atelier-footer-column"><h3>Research resources</h3><a href="/research-eligibility.html">Research eligibility</a><a href="/coa.html">Batch documentation</a><a href="/research-purchasing-guide.html">Vial sizes and pack pricing</a><a href="/handbook.pdf" target="_blank" rel="noopener" aria-label="Handbook (PDF, opens in a new tab)">Handbook (PDF)</a></div>
     </div>
-    <div class="atelier-footer-bottom"><p>&copy; 2026 NXT LVL Research · BLUE LIGHT VENTURES LLC.<br>For laboratory research only. Not for human or veterinary use.</p><div><a href="/ordering-policy.html#refunds">Final-sale policy</a><a href="/ordering-policy.html">Ordering terms</a><a href="/privacy.html">Privacy</a></div></div>
+    <div class="atelier-footer-bottom"><p>&copy; 2026 NXT LVL Research · BLUE LIGHT VENTURES LLC.<br>For laboratory research only. Not for human, veterinary, medical or diagnostic use.</p><div><a href="/about.html">About</a><a href="/ordering-policy.html#refunds">Final-sale policy</a><a href="/ordering-policy.html">Ordering terms</a><a href="/privacy.html">Privacy</a></div></div>
   </footer>
 
   <!-- MODAL -->
@@ -2695,21 +2703,20 @@
   </div>
 
   <!-- CART DRAWER -->
-  <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
-    <div class="cart-drawer" id="cartDrawer">
+  <div class="cart-overlay" id="cartOverlay" inert onclick="if(event.target===this)closeCart()">
+    <div class="cart-drawer" id="cartDrawer" role="dialog" aria-labelledby="cartDrawerTitle">
       <div class="cart-drawer-header">
-        <h3>Your Cart</h3>
-        <button class="cart-close" aria-label="Close cart" onclick="closeCart()">&times;</button>
+        <h3 id="cartDrawerTitle">Your cart</h3>
+        <button type="button" class="cart-close" aria-label="Close cart" onclick="closeCart()">&times;</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
-      <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-drawer-footer" id="cartFooter" hidden>
         <div class="cart-subtotal-row">
           <span>Subtotal</span>
-          <span id="cartSubtotal">$0.00</span>
+          <span id="cartSubtotal" aria-live="polite" aria-atomic="true">$0.00</span>
         </div>
-        <p class="cart-note">New Year’s Sale · At least 25% off merchandise, already included. Shipping is calculated separately.</p>
-        <button class="btn-primary cart-checkout-btn" id="cartCheckoutBtn">Proceed to
-          Checkout</button>
+        <p class="cart-note">Shipping and any additional discounts are calculated at checkout.</p>
+        <button type="button" class="btn-primary cart-checkout-btn" id="cartCheckoutBtn" disabled>Continue to checkout</button>
       </div>
     </div>
   </div>
@@ -2760,11 +2767,27 @@
   <script defer src="/premium-enhancements.js?v=20261128-gms"></script>
 
   <script>
-    // Nav scroll
-    window.addEventListener('scroll', () => { document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); });
+    const mainNav = document.getElementById('mainNav');
+    const navToggle = mainNav.querySelector('.nav-toggle');
+    const navLinks = document.getElementById('storeNavigation');
 
-    // Close mobile nav on link click
-    document.querySelectorAll('nav ul li a').forEach(a => a.addEventListener('click', () => { document.querySelector('nav ul').classList.remove('open'); const toggle=document.querySelector('.nav-toggle'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open navigation menu'); }));
+    function setMobileNav(open) {
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    navToggle.addEventListener('click', () => setMobileNav(!navLinks.classList.contains('open')));
+    navLinks.addEventListener('click', (event) => { if (event.target.closest('a')) setMobileNav(false); });
+    mainNav.querySelector('#cartToggle').addEventListener('click', () => setMobileNav(false));
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+      setMobileNav(false);
+      navToggle.focus();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!mainNav.contains(event.target) && navLinks.classList.contains('open')) setMobileNav(false);
+    });
 
     // Render Protocols
     function renderProtocols() {}
@@ -2772,7 +2795,7 @@
     // Render Filters
     function renderFilters() {
       document.getElementById('filterBar').innerHTML = categories.map(c =>
-        `<button class="filter-btn${c.id === 'all' ? ' active' : ''}" onclick="filterByCategory('${c.id}',this)">${c.name}</button>`
+        `<button type="button" class="filter-btn${c.id === 'all' ? ' active' : ''}" data-category="${c.id}" aria-pressed="${c.id === 'all'}" onclick="filterByCategory('${c.id}',this)">${c.name}</button>`
       ).join('') + '<a class="filter-btn" href="/10-pack-kits.html">10-Pack Kits</a>';
     }
 
@@ -2820,49 +2843,55 @@
 };
 
     function cardTemplate(p) {
-      const startPrice = p.pricing[0].price;
-      const catName = categories.find(c => c.id === p.category)?.name || p.category;
+      const detailsPath = researchPagePaths[p.id] || p.path;
+      const name = detailsPath
+        ? `<a href="${detailsPath}">${p.name}</a>`
+        : `<button type="button" onclick="openModal('${p.id}')">${p.name}</button>`;
+      const image = NxtProductImages.image(p, { sizes: '(max-width:355px) 90vw, (max-width:820px) 46vw, 390px' });
       return `
-    <div class="compound-card" data-product-id="${p.id}">
-      <a class="pro-card-image" href="${researchPagePaths[p.id] || p.path}" aria-label="View ${p.name}">${NxtProductImages.image(p)}</a>
-      <div class="card-top">
-        <span class="catalog-index" aria-hidden="true">${String(compounds.indexOf(p) + 1).padStart(2, '0')}</span><span class="card-category">${catName}</span>
-        ${p.badge ? `<span class="card-badge ${p.badge === 'New' ? 'new-badge' : ''}">${p.badge}</span>` : ''}
-      </div>
-      <h3 class="card-name">${(researchPagePaths[p.id] || p.path) ? `<a href="${researchPagePaths[p.id] || p.path}" onclick="event.stopPropagation()">${p.name}</a>` : `<button type="button" onclick="event.stopPropagation();openModal('${p.id}')">${p.name}</button>`}</h3>
-      <div class="card-aka">${p.amount} · ${p.category === 'research-packages' ? 'Separate labeled vials' : p.form}</div>
-      <div class="card-desc">${p.shortDesc}</div>
-      ${['equipoise','deca','npp','tren-ace'].includes(p.id) ? `<div style="margin-top:10px;padding:8px 10px;border:1px solid rgba(167,139,250,.16);border-radius:7px;color:#c4b5fd;font-size:.72rem;font-weight:700;letter-spacing:.3px;">Available quantities: 1–5 vials</div>` : ''}
-      <div class="card-tags">${p.tags.slice(0, 4).map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
+    <article class="compound-card" data-product-id="${p.id}">
+      ${detailsPath ? `<a class="pro-card-image" href="${detailsPath}" tabindex="-1" aria-hidden="true">${image}</a>` : `<div class="pro-card-image">${image}</div>`}
+      <h3 class="card-name">${name}</h3>
+      <p class="card-aka">${p.category === 'research-packages' ? 'Separate labeled vials' : p.form}</p>
       <div class="card-footer">
-        <div class="card-price">${p.pricing[0].regularPrice != null ? '<small><s aria-label="Regular price">$'+p.pricing[0].regularPrice.toFixed(2)+'</s></small> ' : ''}$${startPrice.toFixed(2)} <span>${p.category === 'research-packages' ? 'per package' : 'per vial'}</span></div>
-        <button type="button" class="card-arrow" aria-label="Quick view ${p.name}" onclick="event.stopPropagation();openModal('${p.id}')">↗</button>
+        <div class="card-price" aria-live="polite">${cardPrice(p, 0)}</div>
       </div>
-      <div class="card-atc-row" onclick="event.stopPropagation()">
-        <div class="custom-select card-atc-dropdown" id="atc-select-${p.id}" data-value="0">
-          <select class="native-pack-select" aria-label="Pack size for ${p.name}" onchange="selectDropdownOption(event,'atc-select-${p.id}',Number(this.value),this.options[this.selectedIndex].text)">
-            ${p.pricing.map((pr,i)=>`<option value="${i}">${pr.label} · $${pr.price.toFixed(2)}${p.category === 'research-packages' ? '' : ' · $'+(pr.price/(i+1)).toFixed(2)+'/vial'}</option>`).join('')}
+      <div class="card-atc-row">
+        <div class="card-atc-dropdown" id="atc-select-${p.id}" data-value="0">
+          <select class="native-pack-select" aria-label="Pack size for ${p.name}" onchange="setCardPack('${p.id}', Number(this.value))">
+            ${p.pricing.map((option, index) => `<option value="${index}">${option.label} · $${option.price.toFixed(2)}</option>`).join('')}
           </select>
-          <button type="button" class="custom-select-trigger" onclick="toggleDropdown(event, 'atc-select-${p.id}')">
-            <span class="custom-select-label">${p.pricing[0].label} — $${p.pricing[0].price.toFixed(2)}</span>
-            <svg class="chev" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="custom-select-menu" id="atc-select-${p.id}-menu">
-            ${p.pricing.map((pr, i) => `
-            <div class="custom-select-option${i === 0 ? ' selected' : ''}" data-value="${i}" onclick="selectDropdownOption(event,'atc-select-${p.id}', ${i}, '${pr.label.replace(/'/g, "\\'")} — $${pr.price.toFixed(2)}')">
-              <span>${pr.label} — $${pr.price.toFixed(2)}</span>
-              <svg class="opt-check" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>`).join('')}
-          </div>
         </div>
-        <button class="card-atc-btn" id="atc-btn-${p.id}" onclick="quickAddToCart('${p.id}')">Add to cart</button>
+        <button class="card-atc-btn" type="button" id="atc-btn-${p.id}" aria-label="Add to cart — ${p.name}" onclick="quickAddToCart('${p.id}')">Add to cart</button>
       </div>
-    </div>`;
+    </article>`;
+    }
+
+    function cardPrice(product, index) {
+      const option = product.pricing[index];
+      const units = Number(option.label.match(/^\d+/)?.[0]);
+      const unitPrice = product.category === 'research-packages' ? 'per package'
+        : units > 1 ? `$${(option.price / units).toFixed(2)} per vial` : 'per vial';
+      const regular = option.regularPrice > option.price
+        ? `<small><s aria-label="Regular price $${option.regularPrice.toFixed(2)}">$${option.regularPrice.toFixed(2)}</s></small>` : '';
+      return `${regular}$${option.price.toFixed(2)} <span>${unitPrice}</span>`;
+    }
+
+    function setCardPack(productId, index) {
+      const product = compounds.find(item => item.id === productId);
+      const selector = document.getElementById('atc-select-' + productId);
+      if (!product?.pricing[index] || !selector || selector.dataset.value === String(index)) return;
+      selector.dataset.value = String(index);
+      selector.querySelector('select').value = String(index);
+      selector.closest('.compound-card').querySelector('.card-price').innerHTML = cardPrice(product, index);
     }
 
     function filterByCategory(cat, el) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
+      document.querySelectorAll('#filterBar button').forEach(button => {
+        const selected = button === el;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
       renderGrid(cat);
     }
 
@@ -3055,6 +3084,19 @@
     // at two different pack sizes is tracked as separate lines.
     // =====================================================
     let cart = [];
+    const addFeedbackTimers = new WeakMap();
+
+    function showAddedFeedback(button, label) {
+      if (!button) return;
+      clearTimeout(addFeedbackTimers.get(button));
+      button.textContent = 'Added ✓';
+      button.classList.add('added');
+      addFeedbackTimers.set(button, setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('added');
+        addFeedbackTimers.delete(button);
+      }, 1200));
+    }
 
     function findCartLine(key) {
       return cart.find(line => line.key === key);
@@ -3080,13 +3122,7 @@
       const idx = select ? parseInt(select.dataset.value, 10) : 0;
       addLineToCart(p, idx, 1);
 
-      const btn = document.getElementById('atc-btn-' + productId);
-      if (btn) {
-        const original = btn.textContent;
-        btn.textContent = 'Added ✓';
-        btn.classList.add('added');
-        setTimeout(() => { btn.textContent = original; btn.classList.remove('added'); }, 1200);
-      }
+      showAddedFeedback(document.getElementById('atc-btn-' + productId), 'Add to cart');
       pulseCartIcon();
     }
 
@@ -3107,13 +3143,7 @@
       const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
       addLineToCart(p, idx, qty);
 
-      const btn = document.getElementById('modal-atc-btn-' + productId);
-      if (btn) {
-        const original = btn.textContent;
-        btn.textContent = 'Added ✓';
-        btn.classList.add('added');
-        setTimeout(() => { btn.textContent = original; btn.classList.remove('added'); }, 1200);
-      }
+      showAddedFeedback(document.getElementById('modal-atc-btn-' + productId), 'Add to Cart');
       pulseCartIcon();
     }
 
@@ -3153,46 +3183,110 @@
 
       const itemsEl = document.getElementById('cartItems');
       const checkoutBtn = document.getElementById('cartCheckoutBtn');
+      const footer = document.getElementById('cartFooter');
+      const activeAction = document.activeElement?.closest('[data-cart-action]');
+      const activeRow = activeAction?.closest('[data-cart-key]');
+      const previousIndex = activeRow ? [...itemsEl.children].indexOf(activeRow) : -1;
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="cart-empty">Your cart is empty.<br>Browse the collection to add compounds.</div>`;
+        itemsEl.innerHTML = `<div class="cart-empty"><p>Your cart is empty.</p><a href="#menu" onclick="continueShopping()">Continue shopping</a></div>`;
         checkoutBtn.disabled = true;
       } else {
         itemsEl.innerHTML = cart.map(line => `
-      <div class="cart-item">
+      <div class="cart-item" data-cart-key="${line.key}">
         <div class="pro-cart-image">${NxtProductImages.image(compounds.find(p=>p.id===line.key.split('::')[0]) || {id:'',name:line.name}, {sizes:'58px'})}</div>
         <div class="cart-item-info">
           <div class="cart-item-name">${line.name}</div>
           <div class="cart-item-variant">${line.label}</div>
           <div class="cart-item-controls">
             <div class="cart-item-qty">
-              <button aria-label="Decrease quantity of ${line.name}" onclick="changeCartQty('${line.key}',-1)">&minus;</button>
+              <button type="button" data-cart-action="decrease" aria-label="Decrease quantity of ${line.name}" onclick="changeCartQty('${line.key}',-1)">&minus;</button>
               <span>${line.qty}</span>
-              <button aria-label="Increase quantity of ${line.name}" onclick="changeCartQty('${line.key}',1)">+</button>
+              <button type="button" data-cart-action="increase" aria-label="Increase quantity of ${line.name}" onclick="changeCartQty('${line.key}',1)" ${line.qty >= 20 ? 'disabled' : ''}>+</button>
             </div>
-            <button class="cart-item-remove" onclick="removeCartLine('${line.key}')">Remove</button>
+            <button type="button" class="cart-item-remove" data-cart-action="remove" aria-label="Remove ${line.name} from cart" onclick="removeCartLine('${line.key}')">Remove</button>
           </div>
         </div>
         <div class="cart-item-price">$${(line.qty * line.price).toFixed(2)}</div>
       </div>
     `).join('');
-        checkoutBtn.disabled = false;
+        checkoutBtn.disabled = checkoutBtn.getAttribute('aria-busy') === 'true';
       }
 
-      document.getElementById('cartSubtotal').textContent = '$' + cartSubtotal().toFixed(2);
+      footer.hidden = cart.length === 0;
+      const subtotal = document.getElementById('cartSubtotal');
+      subtotal.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cartSubtotal());
+      if (activeRow) {
+        const rows = [...itemsEl.querySelectorAll('[data-cart-key]')];
+        const row = rows.find(item => item.dataset.cartKey === activeRow.dataset.cartKey) || rows[Math.min(previousIndex, rows.length - 1)];
+        const action = row?.querySelector(`[data-cart-action="${activeAction.dataset.cartAction}"]:not(:disabled)`);
+        (action || row?.querySelector('[data-cart-action]') || itemsEl.querySelector('.cart-empty a'))?.focus();
+      }
     }
 
+    let cartReturnFocus = null;
+    let previousCartOverflow = '';
+    let cartInertNodes = [];
     function openCart() {
-      document.getElementById('cartOverlay').classList.add('active');
+      const overlay = document.getElementById('cartOverlay');
+      if (overlay.classList.contains('active')) return;
+      const drawer = document.getElementById('cartDrawer');
+      const active = document.activeElement;
+      if (active && active !== document.body && !overlay.contains(active)) cartReturnFocus = active;
+      previousCartOverflow = document.body.style.overflow;
+      cartInertNodes = [...document.body.children].filter(node => node !== overlay && !node.inert && !node.matches('script, style, link'));
+      cartInertNodes.forEach(node => { node.inert = true; });
+      overlay.inert = false;
+      overlay.classList.add('active');
+      drawer.setAttribute('aria-modal', 'true');
       document.body.style.overflow = 'hidden';
+      drawer.querySelector('.cart-close').focus();
     }
 
-    function closeCart() {
-      document.getElementById('cartOverlay').classList.remove('active');
-      document.body.style.overflow = '';
+    function closeCart(restoreFocus = true) {
+      const overlay = document.getElementById('cartOverlay');
+      if (!overlay.classList.contains('active')) return;
+      overlay.inert = true;
+      overlay.classList.remove('active');
+      document.getElementById('cartDrawer').removeAttribute('aria-modal');
+      document.body.style.overflow = previousCartOverflow;
+      cartInertNodes.forEach(node => { node.inert = false; });
+      cartInertNodes = [];
+      if (restoreFocus) {
+        const target = cartReturnFocus?.getClientRects().length ? cartReturnFocus : document.getElementById('cartToggle');
+        target?.focus();
+        cartReturnFocus = null;
+      }
     }
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+    function continueShopping() {
+      closeCart(false);
+      cartReturnFocus = null;
+      const catalog = document.getElementById('menu');
+      catalog.tabIndex = -1;
+      catalog.focus({ preventScroll: true });
+    }
+
+    document.getElementById('cartOverlay').addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeCart();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const controls = [...event.currentTarget.querySelectorAll('button:not(:disabled), a[href]')]
+        .filter(control => control.getClientRects().length);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
 
     // =====================================================
     // AI CHAT
@@ -3647,10 +3741,10 @@
   <script src="quantity-pricing.js?v=20261128-catalog"></script>
   <script src="research-packages.js?v=20261127-kits"></script>
   <script src="catalog-matcher.js?v=20261109"></script>
-  <script src="catalog-search-quantity.js?v=20261120-deals"></script>
+  <script src="catalog-search-quantity.js?v=20261206-refresh"></script>
   <script data-nxt-paybis-funding="1" src="lib/paybis-funding.js?v=20260825-paybis-match-1"></script>
   <script data-nxt-direct-wallet="1" src="direct-wallet-checkout.js?v=20261128-catalog-retirement"></script>
-  <script src="customer-checkout-upgrade.js?v=20261206-debit-first"></script>
+  <script src="customer-checkout-upgrade.js?v=20261206-refresh"></script>
   <script src="ai-cart-bridge.js?v=20260822-4"></script>
   <script src="mobile-app-upgrade.js?v=20261102-home-about"></script>
 <aside class="local-footer" aria-label="Research customer support"><a href="/south-florida-research.html">Miami / Fort Lauderdale local delivery</a> · <a href="tel:+17542907210">754-290-7210</a> · <a href="sms:+17542907210">Text</a> · <a href="https://wa.me/17542907210">WhatsApp</a></aside><div class="research-policy-links"><a href="/research-eligibility.html">Purchaser eligibility</a><a href="/ordering-policy.html">Ordering &amp; support</a><a href="/ordering-policy.html#refunds">Returns &amp; refunds</a><a href="/privacy.html">Privacy</a></div></body>
