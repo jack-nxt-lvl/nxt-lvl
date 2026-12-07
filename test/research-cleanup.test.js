@@ -33,7 +33,7 @@ test('AI rejects personal-use requests without invoking a model or suggesting pu
 });
 test('published fulfillment options list free pickup and retain the local delivery inquiry', () => {
  for (const file of ['ordering-policy.html','shipping-and-payments.html','south-florida-research.html']) {
-  assert.match(read(file), /<h3>Local pickup<\/h3><p class="fulfillment-price">Free<\/p>/, file);
+  assert.match(read(file), /<h3>Local pickup<\/h3>\s*<p class="fulfillment-price(?: regional-number)?">Free<\/p>/, file);
  }
  assert.match(read('south-florida-research.html'), /id="localInquiry"/);
 });
@@ -53,7 +53,7 @@ test('local inquiry preserves material details in WhatsApp, text and email draft
   let handler;
   const field={value:''};
   const window={location:{href:'',search:'?material=GHK-Cu%2050mg'}};
-  const values={city:'Fort Lauderdale & 33315',organization:'A&B Lab',material:'GHK-Cu 50mg',quantity:'2 vials',channel};
+  const values={city:'Fort Lauderdale & 33315',organization:'A&B Lab',material:'GHK-Cu 50mg',quantity:'2 vials',fulfillment:'pickup',channel};
   const form={querySelector(){return field;},addEventListener(event,fn){handler=fn;}};
   vm.runInNewContext(read('local-research.js'),{window,URLSearchParams,encodeURIComponent,FormData:class{get(k){return values[k];}},document:{getElementById(){return form;}}});
   assert.equal(field.value,'GHK-Cu 50mg');
@@ -68,19 +68,25 @@ test('local inquiry preserves material details in WhatsApp, text and email draft
   assert.match(body,/A&B Lab/);
   assert.match(body,/GHK-Cu 50mg/);
   assert.match(body,/2 vials/);
+  assert.match(body,/Fulfillment preference: Appointment pickup/);
   assert.match(body,/not a confirmed order/);
  }
 });
-test('local structured data uses the owner-supplied business address without inventing a local branch or hours', () => {
+test('local structured data describes fulfillment without presenting a mailing address as a storefront', () => {
  const html=read('south-florida-research.html');
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
   const schema=JSON.parse(match[1]);
   assert.equal(schema['@graph'][0].telephone,'+1-754-290-7210');
   assert.equal(schema['@graph'][0].legalName,'BLUE LIGHT VENTURES LLC');
-  assert.deepEqual(schema['@graph'][0].address,{'@type':'PostalAddress',streetAddress:'30 N Gould St, Ste R',addressLocality:'Sheridan',addressRegion:'WY',postalCode:'82801',addressCountry:'US'});
-  assert.doesNotMatch(match[1],/openingHours|aggregateRating|LocalBusiness/);
+  assert.doesNotMatch(match[1],/PostalAddress|openingHours|aggregateRating|LocalBusiness/);
+  const service=schema['@graph'].find(node=>node['@type']==='Service');
+  assert.deepEqual(service.areaServed.slice(0,2).map(city=>city.name),['Miami','Miami Beach']);
+  assert.ok(service.areaServed.some(city=>city.name==='Fort Lauderdale'));
+  assert.equal(service.url,'https://www.nxtlvl-research.com/south-florida-research.html#delivery-areas');
  }
  assert.match(html,/tel:\+17542907210/);assert.match(html,/sms:\+17542907210/);
+ assert.match(html,/id="receiving-checklist"/);
+ assert.match(html,/href="#local-inquiry">Ask about your ZIP code/);
  assert.match(read('robots.txt'),/https:\/\/www\.nxtlvl-research\.com\/sitemap.xml/);
  assert.doesNotMatch(read('sitemap.xml'),/hgh-10iu|oral-research-compounds/);
 });
