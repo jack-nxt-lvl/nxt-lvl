@@ -19,7 +19,7 @@ test('every storefront page loads its design stylesheet', () => {
   assert.ok(pages.length >= 36);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
-    const stylesheet = html.match(/(?:confidence-redesign|coastal-catalog|storefront-home|approved-checkout)\.css(?=[?"'])/);
+    const stylesheet = html.match(/(?:confidence-redesign|coastal-catalog|storefront-home|approved-checkout|south-florida-page)\.css(?=[?"'])/);
     assert.ok(stylesheet, path.relative(root, page));
     assert.ok(fs.existsSync(path.join(root, stylesheet[0])));
   }
